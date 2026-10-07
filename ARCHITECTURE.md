@@ -62,20 +62,22 @@ Pehle frontend ka hazaron lines ka code ek hi file me bhara hua tha jisse projec
 
 * **Sections Folder (`frontend/sections/`)**:
   Is folder me har ek screen ka alag HTML fragment rakha gaya hai:
-  - `sidebar.html`: Collapsible left navigation aur branding logo.
-  - `dashboard.html`: Quick statistics, daily quote aur quick subject cards.
-  - `chat.html`: Alpha AI streaming chat window aur input bar.
+  - `sidebar.html`: Collapsible left navigation with professional stroke SVGs (Dashboard, Assistant, YouTube Analyzer, Subjects, Assignments, Progress) aur branding logo.
+  - `dashboard.html`: Quick statistics (Assistant Chats, Subjects, Flashcards, Study Progress), Daily Motivation banner, Ask Assistant composer, Study Flashcard Creator banner, Timetable Creator banner, aur horizontal Quick Actions ribbon (Daily Goals section relocated completely off the dashboard for a cleaner layout).
+  - `chat.html`: Alpha Assistant streaming chat window, multi-turn history, aur dual-composer support.
+  - `youtube.html`: Dedicated YouTube Video Analyzer & Concept Tutor with professional stroke SVGs, formalities (Language, Grade, Subject, Content Type, Timestamps), transcript synthesis, interactive practice quiz, and doubt resolution bar.
   - `subjects.html`: Subject syllabus tracker aur chapter checklists.
   - `assignments.html`: Homework CRUD manager aur due-date badges.
-  - `goals.html`: Daily study targets aur interactive completion meter.
-  - `progress.html`: Learning analytics aur performance bar charts.
-  - `modals.html`: Naye subject ya homework add karne wale dialog popups.
+  - `goals.html`: Dedicated Daily study targets aur interactive completion meter.
+  - `progress.html`: Learning analytics aur curriculum mastery performance bar charts.
+  - `modals.html`: Global dialog popups including Study Flashcard Studio (`#flashcard-modal` with 3D flip card stage), Timetable Creator (`#timetable-modal`), Research Paper Studio, Quiz Generator, and custom action shortcuts.
+  - `auth.html`: Student profile viewer, edit modal, and local authentication dialogs.
 
 * **CSS Folder (`frontend/css/`)**:
-  Har section ki styling alag file me rakhi gayi hai (`chat.css`, `dashboard.css`, `layout.css`, etc.) aur unhe master `style.css` ke zariye import kiya jata hai.
+  Har section ki styling alag file me rakhi gayi hai (`chat.css`, `dashboard.css`, `layout.css`, `youtube.css`, `auth.css`, `modals.css`, etc.) aur unhe master `style.css` ke zariye import kiya jata hai.
 
 * **JavaScript Modules (`frontend/js/`)**:
-  Har feature ka logic alag decoupled JS file me hai (`chat.js`, `subjects.js`, `goals.js`, `navigation.js`, etc.) jo global scope ko pollute kiye bina kaam karta hai.
+  Har feature ka logic alag decoupled JS file me hai (`chat.js`, `dashboard.js` with Flashcards & Quick Actions, `youtube.js`, `subjects.js`, `goals.js`, `auth.js`, `navigation.js`, etc.) jo global scope ko pollute kiye bina kaam karta hai.
 
 * **Automated Node.js Bundler (`build.js`)**:
   Ek custom compiler script banayi gayi hai. Jab developer `node frontend/build.js` chalata hai, toh yeh script sabhi `sections/*.html` files ko read karke automatically ek single production-ready `index.html` file generate kar deti hai. Isme `--watch` mode bhi hai jisse file save karte hi page live auto-compile ho jata hai.
@@ -104,10 +106,23 @@ Backend dwara provide kiye jane wale sabhi active API routes:
 * `POST /quiz/generate`: Kisi bhi subject aur topic ke upar 5 MCQs, unke options aur explanations ka JSON return karta hai.
 * `POST /goals/plan`: Exam date aur study hours ke hisab se daily routine timetable banata hai.
 * `POST /progress/audit`: Completed topics aur homework scores ko analyze karke academic report deta hai.
+* `POST /youtube/analyze`: YouTube video link aur demanded formalities ke hisab se modular concept notes aur quiz generate karta hai.
 
 ---
 
-## 7. 🔒 Security, Isolation & Environment Protection
+## 7. 🗂️ Active Recall Flashcard Architecture & Engine
+
+Alpha AI ka Flashcard System cognitive science ke **Active Recall** aur **Spaced Repetition** siddhanton par kaam karta hai:
+* **Topic Synthesis Engine (`synthesizeFlashcardKeyPoints`)**: Jab student koi bhi topic ya point enter karta hai, system automatically 3 key elements generate karta hai:
+  1. *Prompt Cue / Question* (Front of card for retrieval practice)
+  2. *Structured Learning Points* (Back of card with core principle, formulas, traps)
+  3. *Mnemonic / Memory Anchor* (Memorable cognitive trick for retention)
+* **3D Hardware-Accelerated Flip Stage**: CSS3 3D perspective (`perspective: 1000px`, `transform-style: preserve-3d`) use karke smooth 60fps card flipping render karta hai bina kisi external framework ke.
+* **Mastery Tracking**: Har card ka status `mastered: boolean` ke sath track hota hai aur Dashboard ke KPI badges ke sath live sync rehta hai.
+
+---
+
+## 8. 🔒 Security, Isolation & Environment Protection
 
 * **Secret Keys Ki Suraksha**:
   Supabase ki secret database key (`SUPABASE_SECRET_KEY`) sirf aur sirf `backend/.env` file me rehti hai. Is key ko kabhi bhi frontend ke kisi JavaScript code me nahi daala gaya hai taaki koi browser inspect karke database access na chura sake.

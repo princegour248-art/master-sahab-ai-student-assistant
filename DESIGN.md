@@ -58,11 +58,11 @@ Padhai ke app me fonts sabse critical element hote hain taaki complex mathematic
 ## 4. 📐 Layout, Spacing & Elevation System
 
 * **Sidebar Navigation (280px Fixed Width)**:
-  Left side me ek clean 280px ka drawer hai jisme Alpha AI ka logo aur saare section icons vertically aligned hain. Isme active page par blue indicator highlight rehta hai.
+  Left side me ek clean 280px ka drawer hai jisme Alpha AI ka logo aur saare section icons vertically aligned hain (Dashboard, Assistant, YouTube Analyzer, Subjects, Assignments, Progress). Sabhi icons professional stroke SVGs me render hote hain bina dated emojis ke, aur active page par blue indicator highlight rehta hai.
 * **Corner Radius Hierarchy**:
   - Small Elements (`--radius-sm: 8px`): Input boxes, search bars aur status badges ke liye.
   - Medium Components (`--radius-md: 12px`): Action buttons, chat message bubbles aur subject cards ke liye.
-  - Large Containers (`--radius-lg: 18px`): Main widgets, dashboard analytics blocks aur modal popups ke liye.
+  - Large Containers (`--radius-lg: 18px`): Main widgets, dashboard analytics blocks, flashcard stage aur modal popups ke liye.
 * **Layered Drop Shadows**:
   - Small Shadow (`--shadow-sm`): Resting card par halka sa lift deta hai (`rgba(15, 23, 42, 0.06)`).
   - Medium Shadow (`--shadow-md`): Card par mouse le jane (hover) par card thoda upar utha hua dikhta hai.
@@ -72,14 +72,23 @@ Padhai ke app me fonts sabse critical element hote hain taaki complex mathematic
 
 ## 5. 🧩 Component Design Details
 
-* **AI Chat Bubbles**:
+* **Assistant Chat Bubbles**:
   - Student Message (Right-aligned): Vibrant blue gradient background (`linear-gradient(135deg, #2563EB, #1D4ED8)`) aur crisp white text ke sath right side me align hota hai.
-  - AI Assistant Message (Left-aligned): Pure white background card with light gray border, jisme formatted markdown, bullet points aur syntax-highlighted code blocks hote hain.
-  - Live Blinking Cursor: Jab AI answer stream kar raha hota hai, toh ek vertical blue line `|` typewriter ki tarah blink karti rehti hai, jisse student ko pata chalta hai ki AI live soch raha hai aur likh raha hai.
-* **Subject Cards & Topic Checklists**:
-  Har subject card par academic icon, completed percentage bar aur total topics ka count dikhta hai. Card kholne par syllabus ke topics ki interactive checklist khul jaati hai.
-* **Interactive Goals Meter**:
-  Student ke daily study hours ka circular/bar meter banta hai jo topic complete hote hi green progress bar fill karta hai.
+  - Assistant Message (Left-aligned): Pure white background card with light gray border, jisme formatted markdown, bullet points aur syntax-highlighted code blocks hote hain.
+  - Live Blinking Cursor: Jab Assistant answer stream kar raha hota hai, toh ek vertical blue line `|` typewriter ki tarah blink karti rehti hai, jisse student ko pata chalta hai ki AI live soch raha hai aur likh raha hai.
+* **Active Recall Flashcard Studio (3D Flip Card)**:
+  - Hardware-Accelerated 3D Flipping: CSS `perspective: 1000px` aur `transform: rotateY(180deg)` ke sath interactive card stage.
+  - Front Face: Clean academic styling with subject tag, concept prompt/topic, and click-to-flip cue.
+  - Back Face: High-contrast emerald-tinted surface with structured bullet points and dashed memory anchor (mnemonic) box.
+  - Stage Controls: Prev/Next buttons, Flip trigger, Mastered toggle badge (`✓ Mastered`), and auto-generate tool.
+* **YouTube Video Analyzer UI System**:
+  - Professional Stroke SVGs: Lecture samples (Neural nets, Atom, Chemistry flask, Calculus, DNA) aur formality headers completely stroke SVGs se powered hain.
+  - Compact Subject & Content Pills: Smooth interactive selection states with soft rose accents (`#E11D48`, `#FFF1F2`).
+  - In-place AI Doubt Bar: Integrated doubt resolver with real-time feedback.
+* **Dashboard Quick Actions Ribbon**:
+  - Horizontal scrollable ribbon with fixed 280px uniform cards and smooth left/right arrow navigation.
+  - Integrated Study Timetable Creator banner aur Study Flashcard Creator banner.
+  - Daily Goals section cleanly removed from dashboard to eliminate visual clutter.
 
 ---
 
@@ -88,6 +97,6 @@ Padhai ke app me fonts sabse critical element hote hain taaki complex mathematic
 * **Smooth Hover Effects**:
   Buttons aur cards par mouse le jane par wo 2 pixel upar uth te hain (`transform: translateY(-2px)`) aur unki shadow soft expand hoti hai, jisse tactile feel milta hai.
 * **Screen Breakpoints Adaptability**:
-  - Desktop Screens (> 1024px): Full 2-column view jisme open 280px sidebar aur expansive dashboard rehta hai.
+  - Desktop Screens (> 1024px): Full 2-column view jisme open 280px sidebar, expansive dashboard aur horizontal quick actions ribbon rehta hai.
   - Tablet Screens (768px se 1023px): Sidebar compact mode me chala jata hai aur icons primary ho jate hain.
-  - Mobile Screens (< 768px): Sidebar completely hide ho jata hai aur top bar par ☰ hamburger menu aa jata hai. Chat box 100% full-width le leta hai taaki mobile keyboard khulne par bhi typing aasan rahe.
+  - Mobile Screens (< 768px): Sidebar completely hide ho jata hai aur top bar par ☰ hamburger menu aa jata hai. Chat box aur flashcard studio 100% full-width le lete hain taaki mobile par learning comfortable rahe.

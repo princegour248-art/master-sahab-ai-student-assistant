@@ -373,7 +373,931 @@
 </div>
 
 
-<!-- 4. DYNAMIC & CHAT FILE INPUTS -->
+<!-- 3.5 FLASHCARD STUDY STUDIO MODAL -->
+<div id="flashcard-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="flashcard-modal-title">
+    <div class="modal-content flashcard-modal-content">
+        <!-- Modal Header -->
+        <div class="modal-header">
+            <div>
+                <span class="modal-badge">✨ ACTIVE RECALL &amp; MEMORY RETENTION</span>
+                <h2 id="flashcard-modal-title">Study Flashcard Studio</h2>
+            </div>
+            <div class="flashcard-modal-header-actions">
+                <div class="fc-deck-stats-pill">
+                    <span id="fc-modal-card-counter">Card 1 of 4</span>
+                    <span class="fc-stats-divider">•</span>
+                    <span id="fc-modal-mastered-counter">1 Mastered</span>
+                </div>
+                <button class="modal-close" onclick="closeFlashcardModal()" title="Close Flashcards">×</button>
+            </div>
+        </div>
+
+        <!-- Mode Toggle (Practice Deck vs Add Card) -->
+        <div class="fc-mode-tabs">
+            <button type="button" id="fc-tab-practice" class="fc-mode-tab active" onclick="switchFlashcardTab('practice')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m7 15 3-3 2 2 4-4"/><rect x="7" y="2" width="14" height="14" rx="2" stroke-opacity="0.5"/></svg>
+                <span>Study &amp; Flip Deck</span>
+            </button>
+            <button type="button" id="fc-tab-create" class="fc-mode-tab" onclick="switchFlashcardTab('create')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add New Flashcard</span>
+            </button>
+        </div>
+
+        <!-- Modal Body: PRACTICE MODE -->
+        <div id="fc-view-practice" class="modal-body fc-practice-view">
+            <!-- Filter & Progress Bar -->
+            <div class="fc-top-controls">
+                <div class="fc-filter-wrap">
+                    <label for="fc-subject-filter">Filter Subject:</label>
+                    <select id="fc-subject-filter" onchange="handleFlashcardFilterChange(this.value)">
+                        <option value="all">All Subjects</option>
+                    </select>
+                </div>
+                <div class="fc-progress-container">
+                    <div class="fc-progress-bar-bg">
+                        <div id="fc-progress-bar-fill" class="fc-progress-bar-fill" style="width: 25%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Flip Card Container -->
+            <div class="fc-card-stage" onclick="flipCurrentFlashcard()">
+                <div id="fc-interactive-card" class="fc-flipper">
+                    <!-- Front Face -->
+                    <div class="fc-card-face fc-card-front">
+                        <div class="fc-face-header">
+                            <span id="fc-front-subject" class="fc-subject-badge">Physics</span>
+                            <span class="fc-face-cue">Prompt / Topic</span>
+                        </div>
+                        <div class="fc-face-body">
+                            <h3 id="fc-front-topic">Newton's Third Law of Motion</h3>
+                            <p class="fc-front-subtext">Active Recall Question / Concept</p>
+                        </div>
+                        <div class="fc-face-footer">
+                            <span class="fc-flip-hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                                <span>Click card or press spacebar to flip &amp; reveal answer</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Back Face -->
+                    <div class="fc-card-face fc-card-back">
+                        <div class="fc-face-header">
+                            <span id="fc-back-subject" class="fc-subject-badge">Physics</span>
+                            <span class="fc-face-cue">Answer &amp; Key Points</span>
+                        </div>
+                        <div class="fc-face-body">
+                            <h4 id="fc-back-title">Key Points to Learn:</h4>
+                            <div id="fc-back-explanation" class="fc-explanation-content">
+                                <!-- Explanation text and bullet points -->
+                            </div>
+                            <div id="fc-back-mnemonic-box" class="fc-mnemonic-box">
+                                <span class="fc-mnemonic-label">💡 Memory Anchor:</span>
+                                <span id="fc-back-mnemonic-text">Action = -Reaction (Opposite &amp; Equal)</span>
+                            </div>
+                        </div>
+                        <div class="fc-face-footer">
+                            <span id="fc-back-mastery-tag" class="fc-mastery-tag">Status: In Progress</span>
+                            <span class="fc-flip-back-hint">Click to flip front</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Bottom Navigation Controls -->
+            <div class="fc-stage-controls">
+                <button type="button" class="fc-ctrl-btn secondary" onclick="prevFlashcard(event)" title="Previous Card (←)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Prev</span>
+                </button>
+
+                <button type="button" class="fc-ctrl-btn flip-btn" onclick="flipCurrentFlashcard(event)" title="Flip Card (Space)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
+                    <span>Flip Card</span>
+                </button>
+
+                <button type="button" class="fc-ctrl-btn secondary" onclick="nextFlashcard(event)" title="Next Card (→)">
+                    <span>Next</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <div class="fc-ctrl-actions">
+                    <button type="button" id="fc-mastery-toggle-btn" class="fc-action-btn mastery-btn" onclick="toggleCurrentFlashcardMastery(event)" title="Toggle Mastered">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span id="fc-mastery-btn-text">Mark Mastered</span>
+                    </button>
+                    <button type="button" class="fc-action-btn delete-btn" onclick="deleteCurrentFlashcard(event)" title="Delete this card">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Body: CREATE NEW FLASHCARD MODE -->
+        <div id="fc-view-create" class="modal-body fc-create-view" style="display: none;">
+            <form id="fc-create-modal-form" onsubmit="handleModalCreateFlashcard(event)">
+                <div class="form-group">
+                    <label for="fc-modal-topic-input">Topic or Point to Learn <span class="required-star">*</span></label>
+                    <input id="fc-modal-topic-input" type="text" placeholder="e.g. Bernoulli's Principle, Mitosis Stages, Kirchhoff's Laws..." required autocomplete="off">
+                </div>
+
+                <div class="form-row-grid">
+                    <div class="form-group">
+                        <label for="fc-modal-subject-input">Subject Area</label>
+                        <input id="fc-modal-subject-input" type="text" placeholder="e.g. Physics, Math, CS, Chemistry" value="General Study">
+                    </div>
+                    <div class="form-group">
+                        <label for="fc-modal-mnemonic-input">Memory Trick / Mnemonic (Optional)</label>
+                        <input id="fc-modal-mnemonic-input" type="text" placeholder="e.g. Acronym, rhyme, or memory shortcut">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="fc-label-with-action">
+                        <label for="fc-modal-explanation-input">Key Points &amp; Answer Explanation <span class="required-star">*</span></label>
+                        <button type="button" class="fc-auto-generate-btn" onclick="handleAutoGenerateFlashcardPoints()">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1-1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
+                            <span>Alpha Auto-Generate</span>
+                        </button>
+                    </div>
+                    <textarea id="fc-modal-explanation-input" rows="4" placeholder="Enter the definitions, formulas, or key bullet points to memorize..." required></textarea>
+                </div>
+
+                <div class="fc-create-actions">
+                    <button type="button" class="dialog-btn-secondary" onclick="switchFlashcardTab('practice')">Cancel</button>
+                    <button type="submit" class="dialog-btn-primary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Save Flashcard to Deck</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- 4. STUDY TIMETABLE MODAL -->
+<div id="timetable-modal" class="modal">
+    <div class="modal-content professional-dialog-content">
+        <!-- Dialog Header -->
+        <div class="dialog-header">
+            <div class="dialog-header-left">
+                <div class="dialog-icon-box bg-blue-subtle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                </div>
+                <div>
+                    <span class="dialog-badge">AI ROUTINE PLANNER</span>
+                    <h2 class="dialog-title">Create Study Timetable</h2>
+                    <p class="dialog-subtitle">Alpha AI will generate an adaptive daily schedule based on your goals and exam timelines.</p>
+                </div>
+            </div>
+            <button type="button" class="dialog-close-btn" onclick="closeTimetableModal()" title="Close dialog" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Dialog Form -->
+        <form id="timetable-form" onsubmit="handleGenerateTimetable(event)">
+            <div class="dialog-body">
+                <div class="dialog-field">
+                    <label for="timetable-exam-name">Exam / Target Milestone <span class="required-star">*</span></label>
+                    <input id="timetable-exam-name" type="text" placeholder="e.g. CBSE Class 12 Boards / Midterms / Final Exams" required class="dialog-input">
+                </div>
+
+                <div class="dialog-field">
+                    <label for="timetable-subjects">Focus Subjects <span class="required-star">*</span></label>
+                    <input id="timetable-subjects" type="text" placeholder="e.g. Physics, Chemistry, Mathematics, English" required class="dialog-input">
+                </div>
+
+                <div class="dialog-field">
+                    <label>Daily Study Time Allocation</label>
+                    <input type="hidden" id="timetable-daily-hours" value="4-5 hours">
+                    <div class="dialog-pill-group" id="timetable-hours-pills">
+                        <button type="button" class="dialog-pill" data-value="2-3 hours" onclick="selectTimetablePill('hours', this)">2 - 3 Hours <small>(Light)</small></button>
+                        <button type="button" class="dialog-pill active" data-value="4-5 hours" onclick="selectTimetablePill('hours', this)">4 - 5 Hours <small>(Standard)</small></button>
+                        <button type="button" class="dialog-pill" data-value="6+ hours" onclick="selectTimetablePill('hours', this)">6+ Hours <small>(Intensive)</small></button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label>Routine Focus Style</label>
+                    <input type="hidden" id="timetable-routine-style" value="Balanced with regular breaks">
+                    <div class="dialog-pill-group" id="timetable-style-pills">
+                        <button type="button" class="dialog-pill active" data-value="Balanced with regular breaks" onclick="selectTimetablePill('style', this)">Balanced Slots</button>
+                        <button type="button" class="dialog-pill" data-value="Early morning deep work slots" onclick="selectTimetablePill('style', this)">Early Morning</button>
+                        <button type="button" class="dialog-pill" data-value="Late night focus sessions" onclick="selectTimetablePill('style', this)">Night Sessions</button>
+                        <button type="button" class="dialog-pill" data-value="Pomodoro Technique (25m study + 5m break)" onclick="selectTimetablePill('style', this)">Pomodoro (25/5)</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label for="timetable-notes">Specific Weak Areas or Instructions <small>(Optional)</small></label>
+                    <textarea id="timetable-notes" rows="2" placeholder="e.g. Need extra revision time for Calculus formulas and Organic Chemistry reactions..." class="dialog-textarea"></textarea>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="dialog-btn-secondary" onclick="closeTimetableModal()">Cancel</button>
+                <button type="submit" class="dialog-btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
+                    <span>Generate Timetable</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 5. RESEARCH PAPER WRITER & STUDIO MODAL -->
+<div id="research-paper-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="research-paper-modal-title">
+    <div class="modal-content professional-dialog-content research-paper-modal-content" onclick="event.stopPropagation()">
+        
+        <!-- ==============================================
+             PANEL 1: RESEARCH CONFIGURATION & PROMPT INPUT
+             ============================================== -->
+        <div id="research-config-panel">
+            <!-- Dialog Header -->
+            <div class="dialog-header">
+                <div class="dialog-header-left">
+                    <div class="dialog-icon-box bg-indigo-subtle">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h6"/><circle cx="16" cy="16" r="3"/><line x1="18.2" y1="18.2" x2="21" y2="21"/></svg>
+                    </div>
+                    <div>
+                        <span class="dialog-badge" style="color: #4F46E5; background: #EEF2FF;">ACADEMIC AI AGENT</span>
+                        <h2 id="research-paper-modal-title" class="dialog-title">Research Paper Writer &amp; Studio</h2>
+                        <p class="dialog-subtitle">Alpha AI acts as your academic research scientist to formulate, draft, and cite publication-grade papers.</p>
+                    </div>
+                </div>
+                <button type="button" class="dialog-close-btn" onclick="closeResearchPaperModal()" title="Close dialog" aria-label="Close dialog">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Dialog Form -->
+            <form id="research-paper-form" onsubmit="handleGenerateResearchPaper(event)">
+                <div class="dialog-body">
+                    <div class="dialog-field">
+                        <label for="research-topic-input">Research Topic, Thesis Question, or Full Prompt <span class="required-star">*</span></label>
+                        <textarea id="research-topic-input" rows="3" placeholder="Enter any topic or comprehensive prompt (e.g. 'Investigating the efficacy of deep reinforcement learning in dynamic traffic flow optimization with low-latency edge computing')..." required class="dialog-textarea"></textarea>
+                    </div>
+
+                    <div class="dialog-field">
+                        <label>Academic Field / Domain</label>
+                        <input type="hidden" id="research-field" value="Computer Science &amp; AI">
+                        <div class="dialog-pill-group" id="research-field-pills">
+                            <button type="button" class="dialog-pill active" data-value="Computer Science &amp; AI" onclick="selectModalPill('research-field', this)">Computer Science &amp; AI</button>
+                            <button type="button" class="dialog-pill" data-value="Biomedical &amp; Life Sciences" onclick="selectModalPill('research-field', this)">Biomedical &amp; Life Sciences</button>
+                            <button type="button" class="dialog-pill" data-value="Physical Sciences &amp; Math" onclick="selectModalPill('research-field', this)">Physics &amp; Math</button>
+                            <button type="button" class="dialog-pill" data-value="Engineering &amp; Robotics" onclick="selectModalPill('research-field', this)">Engineering &amp; Robotics</button>
+                            <button type="button" class="dialog-pill" data-value="Economics &amp; Social Sciences" onclick="selectModalPill('research-field', this)">Economics &amp; Social Sciences</button>
+                        </div>
+                    </div>
+
+                    <div class="dialog-field">
+                        <label>Paper Type &amp; Methodology</label>
+                        <input type="hidden" id="research-type" value="Original Empirical Research Paper">
+                        <div class="dialog-pill-group" id="research-type-pills">
+                            <button type="button" class="dialog-pill active" data-value="Original Empirical Research Paper" onclick="selectModalPill('research-type', this)">Original Research Paper</button>
+                            <button type="button" class="dialog-pill" data-value="Comprehensive Literature Survey / Review" onclick="selectModalPill('research-type', this)">Literature Survey</button>
+                            <button type="button" class="dialog-pill" data-value="Methodology &amp; Grant Proposal" onclick="selectModalPill('research-type', this)">Methodology &amp; Proposal</button>
+                            <button type="button" class="dialog-pill" data-value="Experimental Benchmark &amp; Case Study" onclick="selectModalPill('research-type', this)">Case Study &amp; Analysis</button>
+                        </div>
+                    </div>
+
+                    <div class="dialog-grid-2">
+                        <div class="dialog-field">
+                            <label>Drafting Scope</label>
+                            <input type="hidden" id="research-scope" value="Complete Research Paper (All Sections)">
+                            <div class="dialog-pill-group" id="research-scope-pills">
+                                <button type="button" class="dialog-pill active" data-value="Complete Research Paper (All Sections)" onclick="selectModalPill('research-scope', this)">Full Paper Draft <small>(All Sections)</small></button>
+                                <button type="button" class="dialog-pill" data-value="Abstract &amp; Introduction Focus" onclick="selectModalPill('research-scope', this)">Abstract &amp; Intro</button>
+                            </div>
+                        </div>
+
+                        <div class="dialog-field">
+                            <label>Citation &amp; Bibliography Style</label>
+                            <input type="hidden" id="research-citation" value="IEEE Format">
+                            <div class="dialog-pill-group" id="research-citation-pills">
+                                <button type="button" class="dialog-pill active" data-value="IEEE Format" onclick="selectModalPill('research-citation', this)">IEEE Format [1]</button>
+                                <button type="button" class="dialog-pill" data-value="APA 7th Edition" onclick="selectModalPill('research-citation', this)">APA 7th Edition</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dialog-field">
+                        <label for="research-notes">Key Hypotheses, Datasets or Specific Instructions <small>(Optional)</small></label>
+                        <input id="research-notes" type="text" placeholder="e.g. Include baseline comparison with SOTA, sample size N=10,000, emphasize latency reduction..." class="dialog-input">
+                    </div>
+                </div>
+
+                <div class="dialog-footer">
+                    <button type="button" class="dialog-btn-secondary" onclick="closeResearchPaperModal()">Cancel</button>
+                    <button type="submit" class="dialog-btn-primary" style="background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h6"/><circle cx="16" cy="16" r="3"/><line x1="18.2" y1="18.2" x2="21" y2="21"/></svg>
+                        <span>Generate Research Paper</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ==============================================
+             PANEL 2: ACTIVE VIEWER & ACADEMIC DOCUMENT
+             ============================================== -->
+        <div id="research-viewer-panel" style="display: none; height: 100%; flex-direction: column;">
+            <!-- Document Action Toolbar -->
+            <div class="research-viewer-header">
+                <div class="research-viewer-meta">
+                    <button type="button" class="paper-tool-btn back-btn" onclick="showResearchConfig()" title="Edit prompt / new paper">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Edit Prompt</span>
+                    </button>
+                    <span id="research-paper-status-badge" class="research-status-pill">
+                        <span class="status-pulse-dot"></span> Generating...
+                    </span>
+                    <span id="research-paper-word-count" class="paper-word-badge">0 words</span>
+                </div>
+
+                <div class="research-viewer-actions">
+                    <button type="button" class="paper-tool-btn" onclick="copyResearchPaper()" title="Copy entire paper to clipboard">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span id="copy-paper-btn-text">Copy Paper</span>
+                    </button>
+                    <button type="button" class="paper-tool-btn" onclick="downloadResearchPaper()" title="Download paper as markdown (.md) file">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download (.md)</span>
+                    </button>
+                    <button type="button" class="paper-tool-btn highlight" onclick="discussPaperInChat()" title="Transfer paper into chat to discuss with Alpha">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Discuss in Chat</span>
+                    </button>
+                    <button type="button" class="dialog-close-btn" onclick="closeResearchPaperModal()" title="Close dialog">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Progression State -->
+            <div id="research-loading-state" class="research-loading-box">
+                <div class="research-spinner"></div>
+                <h3 id="research-loading-title">Alpha Academic Agent is Drafting Your Research Paper...</h3>
+                <p id="research-loading-step">Synthesizing domain literature &amp; formulation framework...</p>
+                <div class="research-progress-track">
+                    <div id="research-progress-bar" class="research-progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Formatted Academic Paper Reader -->
+            <div id="research-paper-reader-scroll" class="research-paper-reader-scroll" style="display: none;">
+                <div id="research-paper-document" class="academic-paper-document">
+                    <!-- Populated dynamically with formatted research paper -->
+                </div>
+            </div>
+
+            <!-- In-place Revision Bar -->
+            <div id="research-revision-bar" class="research-revision-bar" style="display: none;">
+                <input id="research-revision-input" type="text" placeholder="Need to add more citations, expand methodology, or add mathematical proofs? Ask Alpha..." class="dialog-input">
+                <button type="button" class="dialog-btn-primary" onclick="handleRefineResearchPaper()" style="background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
+                    <span>Refine Paper</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- 5. YOUTUBE VIDEO ANALYZER MODAL & STUDIO -->
+<div id="youtube-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="youtube-modal-title">
+    <div class="modal-content professional-dialog-content youtube-modal-content" onclick="event.stopPropagation()">
+        
+        <!-- ==============================================
+             PANEL 1: YOUTUBE CONFIGURATION & FORMALITIES
+             ============================================== -->
+        <div id="youtube-config-panel">
+            <!-- Dialog Header -->
+            <div class="dialog-header">
+                <div class="dialog-header-left">
+                    <div class="dialog-icon-box bg-rose-subtle">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9 10 15" fill="currentColor"/></svg>
+                    </div>
+                    <div>
+                        <span class="dialog-badge" style="color: #E11D48; background: #FFF1F2;">AI VIDEO INTELLIGENCE</span>
+                        <h2 id="youtube-modal-title" class="dialog-title">YouTube Video Analyzer &amp; Studio</h2>
+                        <p class="dialog-subtitle">Alpha AI analyzes any educational YouTube video, explains core concepts in simple Hinglish or English, and generates tailored lessons, quizzes, or topic deep-dives.</p>
+                    </div>
+                </div>
+                <button type="button" class="dialog-close-btn" onclick="closeYoutubeModal()" title="Close dialog" aria-label="Close dialog">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Dialog Form -->
+            <form id="youtube-form" onsubmit="handleGenerateYoutubeAnalysis(event)">
+                <div class="dialog-body">
+                    <!-- URL Input with Paste Helper -->
+                    <div class="dialog-field">
+                        <label for="youtube-url-input">YouTube Video URL <span class="required-star">*</span></label>
+                        <div class="youtube-url-input-wrap">
+                            <input
+                                id="youtube-url-input"
+                                type="url"
+                                placeholder="Paste video link (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...)"
+                                required
+                                class="dialog-input"
+                                oninput="handleYoutubeUrlInput(this.value)"
+                                autocomplete="off"
+                            >
+                            <button type="button" class="youtube-paste-btn" onclick="handlePasteYoutubeClipboard()" title="Paste from clipboard">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/></svg>
+                                <span>Paste</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Video Preview Card -->
+                    <div id="youtube-preview-card" class="youtube-preview-card" style="display: none;">
+                        <div class="youtube-preview-thumb-wrap">
+                            <img id="youtube-preview-thumb-img" src="" alt="Video thumbnail" class="youtube-preview-thumb">
+                            <span class="youtube-preview-play-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="white" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            </span>
+                        </div>
+                        <div class="youtube-preview-info">
+                            <span id="youtube-preview-status" class="youtube-preview-badge">✓ Valid Video Detected</span>
+                            <h4 id="youtube-preview-title" class="youtube-preview-title">Educational YouTube Video</h4>
+                            <span id="youtube-preview-id" class="youtube-preview-id">ID: dQw4w9WgXcQ</span>
+                        </div>
+                    </div>
+
+                    <!-- Formalities 1: Content Type -->
+                    <div class="dialog-field">
+                        <label>What content type would you like Alpha to generate?</label>
+                        <input type="hidden" id="youtube-content-type" value="Comprehensive Lesson &amp; Notes">
+                        <div class="dialog-pill-group" id="youtube-content-type-pills">
+                            <button type="button" class="dialog-pill active" data-value="Comprehensive Lesson &amp; Notes" onclick="selectModalPill('youtube-content-type', this)">Comprehensive Lesson &amp; Notes</button>
+                            <button type="button" class="dialog-pill" data-value="Interactive Practice Quiz (MCQs)" onclick="selectModalPill('youtube-content-type', this)">Interactive Quiz <small>(5 MCQs)</small></button>
+                            <button type="button" class="dialog-pill" data-value="Deep Dive on a Particular Topic" onclick="selectModalPill('youtube-content-type', this)">Deep Dive Topic Focus</button>
+                            <button type="button" class="dialog-pill" data-value="Executive Summary &amp; Key Takeaways" onclick="selectModalPill('youtube-content-type', this)">Quick Summary &amp; Takeaways</button>
+                            <button type="button" class="dialog-pill" data-value="Formula &amp; Key Terms Sheet" onclick="selectModalPill('youtube-content-type', this)">Formula &amp; Terms Sheet</button>
+                        </div>
+                    </div>
+
+                    <!-- Formalities 2 & 3: Grade Level & Language Grid -->
+                    <div class="dialog-grid-2">
+                        <!-- Formalities 2: Target Grade Level -->
+                        <div class="dialog-field">
+                            <label>Target Grade / Learning Level</label>
+                            <input type="hidden" id="youtube-grade-level" value="Class 11th - 12th / JEE / NEET">
+                            <div class="dialog-pill-group" id="youtube-grade-level-pills">
+                                <button type="button" class="dialog-pill active" data-value="Class 11th - 12th / JEE / NEET" onclick="selectModalPill('youtube-grade-level', this)">11th - 12th <small>(Board / JEE / NEET)</small></button>
+                                <button type="button" class="dialog-pill" data-value="Class 9th - 10th (Secondary Foundation)" onclick="selectModalPill('youtube-grade-level', this)">9th - 10th <small>(Foundation)</small></button>
+                                <button type="button" class="dialog-pill" data-value="Undergraduate / College Degree" onclick="selectModalPill('youtube-grade-level', this)">College / Undergrad</button>
+                                <button type="button" class="dialog-pill" data-value="Graduate / Competitive Exams" onclick="selectModalPill('youtube-grade-level', this)">Graduate / Advanced</button>
+                            </div>
+                        </div>
+
+                        <!-- Formalities 3: Explanation Language (Hinglish vs English) -->
+                        <div class="dialog-field">
+                            <label>Explanation Language</label>
+                            <input type="hidden" id="youtube-language" value="Simple Hinglish (आसान बोलचाल)">
+                            <div class="dialog-pill-group" id="youtube-language-pills">
+                                <button type="button" class="dialog-pill active" data-value="Simple Hinglish (आसान बोलचाल)" onclick="selectModalPill('youtube-language', this)">Simple Hinglish <small>(आसान बोलचाल)</small></button>
+                                <button type="button" class="dialog-pill" data-value="Clear English (Academic &amp; Structured)" onclick="selectModalPill('youtube-language', this)">Clear English <small>(Formal)</small></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formalities 4: Subject Area -->
+                    <div class="dialog-field">
+                        <label>Subject / Academic Area</label>
+                        <input type="hidden" id="youtube-subject-area" value="Physics &amp; Physical Sciences">
+                        <div class="dialog-pill-group" id="youtube-subject-area-pills">
+                            <button type="button" class="dialog-pill active" data-value="Physics &amp; Physical Sciences" onclick="selectModalPill('youtube-subject-area', this)">Physics &amp; Science</button>
+                            <button type="button" class="dialog-pill" data-value="Chemistry &amp; Materials" onclick="selectModalPill('youtube-subject-area', this)">Chemistry</button>
+                            <button type="button" class="dialog-pill" data-value="Mathematics &amp; Calculus" onclick="selectModalPill('youtube-subject-area', this)">Mathematics</button>
+                            <button type="button" class="dialog-pill" data-value="Computer Science &amp; Coding" onclick="selectModalPill('youtube-subject-area', this)">Computer Science &amp; AI</button>
+                            <button type="button" class="dialog-pill" data-value="Biology &amp; Medical Sciences" onclick="selectModalPill('youtube-subject-area', this)">Biology &amp; Medical</button>
+                            <button type="button" class="dialog-pill" data-value="Commerce &amp; Economics" onclick="selectModalPill('youtube-subject-area', this)">Commerce &amp; Economics</button>
+                            <button type="button" class="dialog-pill" data-value="General Knowledge &amp; Skills" onclick="selectModalPill('youtube-subject-area', this)">General Studies</button>
+                        </div>
+                    </div>
+
+                    <!-- Formalities 5: Focus / Particular Topic or Doubts (Optional) -->
+                    <div class="dialog-field">
+                        <label for="youtube-focus-input">Specific Topic, Timestamp, or Doubts to Emphasize <small>(Optional)</small></label>
+                        <input id="youtube-focus-input" type="text" placeholder="e.g. Focus especially on the derivation at minute 08:30, or explain the core intuition simply..." class="dialog-input">
+                    </div>
+                </div>
+
+                <div class="dialog-footer">
+                    <button type="button" class="dialog-btn-secondary" onclick="closeYoutubeModal()">Cancel</button>
+                    <button type="submit" class="dialog-btn-primary" style="background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Analyze Video &amp; Generate</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ==============================================
+             PANEL 2: ACTIVE VIEWER & VIDEO LEARNING STUDIO
+             ============================================== -->
+        <div id="youtube-viewer-panel" style="display: none; height: 100%; flex-direction: column;">
+            <!-- Document Action Toolbar -->
+            <div class="youtube-viewer-header">
+                <div class="youtube-viewer-meta">
+                    <button type="button" class="paper-tool-btn back-btn" onclick="showYoutubeConfig()" title="Edit video URL or parameters">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Edit Video &amp; Options</span>
+                    </button>
+                    <span id="youtube-status-badge" class="youtube-status-pill">
+                        <span class="status-pulse-dot"></span> Analyzing...
+                    </span>
+                    <span id="youtube-meta-pill" class="paper-word-badge">Class 12th • Hinglish</span>
+                </div>
+
+                <div class="youtube-viewer-actions">
+                    <button type="button" class="paper-tool-btn" onclick="copyYoutubeNotes()" title="Copy entire analysis notes to clipboard">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span id="copy-yt-btn-text">Copy Notes</span>
+                    </button>
+                    <button type="button" class="paper-tool-btn" onclick="downloadYoutubeNotes()" title="Download notes as markdown (.md) file">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download (.md)</span>
+                    </button>
+                    <button type="button" class="paper-tool-btn highlight" onclick="discussYoutubeInChat()" title="Transfer video concepts into chat to ask follow-up doubts">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Discuss in Chat</span>
+                    </button>
+                    <button type="button" class="dialog-close-btn" onclick="closeYoutubeModal()" title="Close dialog">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Progression State -->
+            <div id="youtube-loading-state" class="youtube-loading-box">
+                <div class="youtube-spinner"></div>
+                <h3 id="youtube-loading-title">Alpha AI Video Tutor is Analyzing Video...</h3>
+                <p id="youtube-loading-step">Validating YouTube URL &amp; extracting transcript timeline...</p>
+                <div class="youtube-progress-track">
+                    <div id="youtube-progress-bar" class="youtube-progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Formatted Video Learning Document Reader -->
+            <div id="youtube-reader-scroll" class="youtube-reader-scroll" style="display: none;">
+                <div id="youtube-analysis-document" class="youtube-study-document">
+                    <!-- Populated dynamically with formatted video breakdown and notes -->
+                </div>
+            </div>
+
+            <!-- In-place Follow-up Question Bar -->
+            <div id="youtube-revision-bar" class="youtube-revision-bar" style="display: none;">
+                <input id="youtube-revision-input" type="text" placeholder="Have a doubt about this video? Ask Alpha (e.g. 'Explain timestamp 08:15 again' or 'Give 2 more numericals')..." class="dialog-input">
+                <button type="button" class="dialog-btn-primary" onclick="handleRefineYoutubeVideo()" style="background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
+                    <span>Ask Alpha</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- 6. INSTANT EXAM QUIZ MODAL -->
+<div id="quiz-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-content professional-dialog-content" onclick="event.stopPropagation()">
+        <!-- Dialog Header -->
+        <div class="dialog-header">
+            <div class="dialog-header-left">
+                <div class="dialog-icon-box bg-emerald-subtle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div>
+                    <span class="dialog-badge" style="color: #059669; background: #ECFDF5;">KNOWLEDGE CHECK</span>
+                    <h2 id="quiz-modal-title" class="dialog-title">Instant Exam Quiz</h2>
+                    <p class="dialog-subtitle">Generate tailored practice questions with instant feedback and step-by-step solutions.</p>
+                </div>
+            </div>
+            <button type="button" class="dialog-close-btn" onclick="closeQuizModal()" title="Close dialog" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Dialog Form -->
+        <form id="quiz-form" onsubmit="handleGenerateQuiz(event)">
+            <div class="dialog-body">
+                <div class="dialog-field">
+                    <label for="quiz-topic-input">Subject &amp; Target Topic <span class="required-star">*</span></label>
+                    <input id="quiz-topic-input" type="text" placeholder="e.g. Physics: Wave Optics / Organic Chemistry: Biomolecules" required class="dialog-input">
+                </div>
+
+                <div class="dialog-field">
+                    <label>Question Count</label>
+                    <input type="hidden" id="quiz-count" value="5 Questions">
+                    <div class="dialog-pill-group" id="quiz-count-pills">
+                        <button type="button" class="dialog-pill active" data-value="5 Questions" onclick="selectModalPill('quiz-count', this)">5 Questions <small>(Recommended)</small></button>
+                        <button type="button" class="dialog-pill" data-value="10 Questions" onclick="selectModalPill('quiz-count', this)">10 Questions <small>(Full Test)</small></button>
+                        <button type="button" class="dialog-pill" data-value="3 Questions" onclick="selectModalPill('quiz-count', this)">3 Questions <small>(Rapid Check)</small></button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label>Difficulty Level</label>
+                    <input type="hidden" id="quiz-difficulty" value="Standard / Medium">
+                    <div class="dialog-pill-group" id="quiz-difficulty-pills">
+                        <button type="button" class="dialog-pill active" data-value="Standard / Medium" onclick="selectModalPill('quiz-difficulty', this)">Standard <small>(Exam Level)</small></button>
+                        <button type="button" class="dialog-pill" data-value="Foundation / Easy" onclick="selectModalPill('quiz-difficulty', this)">Foundation <small>(Basic)</small></button>
+                        <button type="button" class="dialog-pill" data-value="Advanced / Hard" onclick="selectModalPill('quiz-difficulty', this)">Advanced <small>(High Yield)</small></button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label>Question Format</label>
+                    <input type="hidden" id="quiz-style" value="Multiple Choice (MCQ)">
+                    <div class="dialog-pill-group" id="quiz-style-pills">
+                        <button type="button" class="dialog-pill active" data-value="Multiple Choice (MCQ)" onclick="selectModalPill('quiz-style', this)">Multiple Choice (MCQ)</button>
+                        <button type="button" class="dialog-pill" data-value="Conceptual & Numerical Problems" onclick="selectModalPill('quiz-style', this)">Numerical &amp; Conceptual</button>
+                        <button type="button" class="dialog-pill" data-value="Assertion-Reason & True/False" onclick="selectModalPill('quiz-style', this)">Assertion &amp; Reason</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label for="quiz-notes">Specific Weak Areas or Instructions <small>(Optional)</small></label>
+                    <input id="quiz-notes" type="text" placeholder="e.g. Focus on numerical calculations and previous year question patterns..." class="dialog-input">
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="dialog-btn-secondary" onclick="closeQuizModal()">Cancel</button>
+                <button type="submit" class="dialog-btn-primary" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    <span>Start Practice Quiz</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 6. FORMULA CHEAT SHEET MODAL -->
+<div id="formula-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="formula-modal-title">
+    <div class="modal-content professional-dialog-content" onclick="event.stopPropagation()">
+        <!-- Dialog Header -->
+        <div class="dialog-header">
+            <div class="dialog-header-left">
+                <div class="dialog-icon-box bg-amber-subtle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-2 2.5h3L11 8l5-1-4 6h3l-6 9 1.5-7h-3l2-4.5h-3L13 2z"/></svg>
+                </div>
+                <div>
+                    <span class="dialog-badge" style="color: #D97706; background: #FFFBEB;">QUICK REVISION</span>
+                    <h2 id="formula-modal-title" class="dialog-title">Formula Cheat Sheet</h2>
+                    <p class="dialog-subtitle">Alpha AI will summarize high-frequency formulas, theorems, and key mnemonics for rapid revision.</p>
+                </div>
+            </div>
+            <button type="button" class="dialog-close-btn" onclick="closeFormulaModal()" title="Close dialog" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Dialog Form -->
+        <form id="formula-form" onsubmit="handleGenerateFormula(event)">
+            <div class="dialog-body">
+                <div class="dialog-field">
+                    <label for="formula-topic-input">Subject &amp; Chapter / Unit <span class="required-star">*</span></label>
+                    <input id="formula-topic-input" type="text" placeholder="e.g. Mathematics: Differential Calculus / Physics: Thermodynamics" required class="dialog-input">
+                </div>
+
+                <div class="dialog-field">
+                    <label>Content Scope</label>
+                    <input type="hidden" id="formula-scope" value="Core High-Yield Formulas">
+                    <div class="dialog-pill-group" id="formula-scope-pills">
+                        <button type="button" class="dialog-pill active" data-value="Core High-Yield Formulas" onclick="selectModalPill('formula-scope', this)">Core Formulas <small>(Exam Focus)</small></button>
+                        <button type="button" class="dialog-pill" data-value="Comprehensive All-Formula Sheet" onclick="selectModalPill('formula-scope', this)">Full Chapter <small>(Comprehensive)</small></button>
+                        <button type="button" class="dialog-pill" data-value="Definitions, Laws & Theorems" onclick="selectModalPill('formula-scope', this)">Laws &amp; Theorems</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label>Format Style</label>
+                    <input type="hidden" id="formula-format" value="Tabular Summary with Variable Explanations">
+                    <div class="dialog-pill-group" id="formula-format-pills">
+                        <button type="button" class="dialog-pill active" data-value="Tabular Summary with Variable Explanations" onclick="selectModalPill('formula-format', this)">Tabular Summary</button>
+                        <button type="button" class="dialog-pill" data-value="Formula + Solved Application Examples" onclick="selectModalPill('formula-format', this)">With Solved Examples</button>
+                        <button type="button" class="dialog-pill" data-value="With Memory Mnemonics & Traps" onclick="selectModalPill('formula-format', this)">Mnemonics &amp; Traps</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label for="formula-notes">Important Focus or Sub-topics <small>(Optional)</small></label>
+                    <input id="formula-notes" type="text" placeholder="e.g. Include SI units, dimensional formulas, and common exam traps..." class="dialog-input">
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="dialog-btn-secondary" onclick="closeFormulaModal()">Cancel</button>
+                <button type="submit" class="dialog-btn-primary" style="background: linear-gradient(135deg, #D97706 0%, #B45309 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-2 2.5h3L11 8l5-1-4 6h3l-6 9 1.5-7h-3l2-4.5h-3L13 2z"/></svg>
+                    <span>Generate Sheet</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 7. DEEP CONCEPT EXPLAINER MODAL -->
+<div id="concept-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="concept-modal-title">
+    <div class="modal-content professional-dialog-content" onclick="event.stopPropagation()">
+        <!-- Dialog Header -->
+        <div class="dialog-header">
+            <div class="dialog-header-left">
+                <div class="dialog-icon-box bg-violet-subtle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                </div>
+                <div>
+                    <span class="dialog-badge" style="color: #7C3AED; background: #F5F3FF;">CONCEPT CLARITY</span>
+                    <h2 id="concept-modal-title" class="dialog-title">Deep Concept Explainer</h2>
+                    <p class="dialog-subtitle">Demystify challenging topics with intuitive real-world analogies, mental models, and clear takeaways.</p>
+                </div>
+            </div>
+            <button type="button" class="dialog-close-btn" onclick="closeConceptModal()" title="Close dialog" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Dialog Form -->
+        <form id="concept-form" onsubmit="handleGenerateConcept(event)">
+            <div class="dialog-body">
+                <div class="dialog-field">
+                    <label for="concept-topic-input">Concept or Topic to Master <span class="required-star">*</span></label>
+                    <input id="concept-topic-input" type="text" placeholder="e.g. Photoelectric Effect, Dijkstra's Algorithm, Keynesian Economics" required class="dialog-input">
+                </div>
+
+                <div class="dialog-field">
+                    <label>Explanation Approach</label>
+                    <input type="hidden" id="concept-approach" value="Intuitive Real-World Analogy">
+                    <div class="dialog-pill-group" id="concept-approach-pills">
+                        <button type="button" class="dialog-pill active" data-value="Intuitive Real-World Analogy" onclick="selectModalPill('concept-approach', this)">Real-World Analogy</button>
+                        <button type="button" class="dialog-pill" data-value="Step-by-Step Logic Breakdown" onclick="selectModalPill('concept-approach', this)">Step-by-Step Breakdown</button>
+                        <button type="button" class="dialog-pill" data-value="First Principles Understanding" onclick="selectModalPill('concept-approach', this)">First Principles</button>
+                        <button type="button" class="dialog-pill" data-value="Exam-Oriented Answer Format" onclick="selectModalPill('concept-approach', this)">Exam Focused</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label>Depth Level</label>
+                    <input type="hidden" id="concept-depth" value="Standard Undergraduate / High School">
+                    <div class="dialog-pill-group" id="concept-depth-pills">
+                        <button type="button" class="dialog-pill active" data-value="Standard Undergraduate / High School" onclick="selectModalPill('concept-depth', this)">Standard Level</button>
+                        <button type="button" class="dialog-pill" data-value="Absolute Beginner (Explain Like I'm 10)" onclick="selectModalPill('concept-depth', this)">Beginner (ELI10)</button>
+                        <button type="button" class="dialog-pill" data-value="Advanced Deep Dive" onclick="selectModalPill('concept-depth', this)">Advanced Deep Dive</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label for="concept-notes">Any Specific Doubts or Confusion? <small>(Optional)</small></label>
+                    <input id="concept-notes" type="text" placeholder="e.g. I always get confused about why energy is quantized..." class="dialog-input">
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="dialog-btn-secondary" onclick="closeConceptModal()">Cancel</button>
+                <button type="submit" class="dialog-btn-primary" style="background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                    <span>Explain Concept</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 8. ACTION RUNNER MODAL (FOR CUSTOM & DYNAMIC ACTIONS) -->
+<div id="action-runner-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="action-runner-title">
+    <div class="modal-content professional-dialog-content" onclick="event.stopPropagation()">
+        <!-- Dialog Header -->
+        <div class="dialog-header">
+            <div class="dialog-header-left">
+                <div id="action-runner-icon-box" class="dialog-icon-box bg-blue-subtle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div>
+                    <span id="action-runner-badge" class="dialog-badge">ACTION SHORTCUT</span>
+                    <h2 id="action-runner-title" class="dialog-title">Launch Action</h2>
+                    <p id="action-runner-desc" class="dialog-subtitle">Alpha AI will process this task with your custom guidelines.</p>
+                </div>
+            </div>
+            <button type="button" class="dialog-close-btn" onclick="closeActionRunnerModal()" title="Close dialog" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Dialog Form -->
+        <form id="action-runner-form" onsubmit="handleRunAction(event)">
+            <input type="hidden" id="action-runner-id">
+            <div class="dialog-body">
+                <div class="dialog-field">
+                    <label>Action Instructions Preview</label>
+                    <div id="action-runner-preview" class="dialog-preview-box"></div>
+                </div>
+
+                <div class="dialog-field">
+                    <label for="action-runner-extra">Specific Topic, Problem, or Text to Apply <small>(Optional)</small></label>
+                    <textarea id="action-runner-extra" rows="3" placeholder="Paste your question, essay draft, code snippet, or topic here..." class="dialog-textarea"></textarea>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="dialog-btn-secondary" onclick="closeActionRunnerModal()">Cancel</button>
+                <button type="submit" class="dialog-btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>Run Shortcut</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 9. ADD CUSTOM QUICK ACTION MODAL -->
+<div id="custom-action-modal" class="modal">
+    <div class="modal-content professional-dialog-content">
+        <!-- Dialog Header -->
+        <div class="dialog-header">
+            <div class="dialog-header-left">
+                <div class="dialog-icon-box bg-violet-subtle">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <div>
+                    <span class="dialog-badge" style="color: #7C3AED; background: #F5F3FF;">CUSTOM SHORTCUT</span>
+                    <h2 class="dialog-title">Add Quick Action</h2>
+                    <p class="dialog-subtitle">Create a dedicated one-click AI action or revision shortcut for your dashboard.</p>
+                </div>
+            </div>
+            <button type="button" class="dialog-close-btn" onclick="closeAddActionModal()" title="Close dialog" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <!-- Dialog Form -->
+        <form id="custom-action-form" onsubmit="handleSaveCustomAction(event)">
+            <div class="dialog-body">
+                <div class="dialog-grid-2">
+                    <div class="dialog-field">
+                        <label for="custom-action-title">Action Title <span class="required-star">*</span></label>
+                        <input id="custom-action-title" type="text" placeholder="e.g. Essay Reviewer, Math Solver" required maxlength="36" class="dialog-input">
+                    </div>
+                    <div class="dialog-field">
+                        <label for="custom-action-category">Category / Tag <span class="required-star">*</span></label>
+                        <input id="custom-action-category" type="text" placeholder="e.g. Writing, Practice, Review" required maxlength="18" class="dialog-input">
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label>Choose Icon Preset</label>
+                    <input type="hidden" id="custom-action-icon" value="📝">
+                    <div class="dialog-icon-pills" id="custom-icon-pills">
+                        <button type="button" class="icon-pill active" data-icon="📝" onclick="selectCustomIconPill(this)">📝 Notes</button>
+                        <button type="button" class="icon-pill" data-icon="🧮" onclick="selectCustomIconPill(this)">🧮 Math</button>
+                        <button type="button" class="icon-pill" data-icon="🔬" onclick="selectCustomIconPill(this)">🔬 Science</button>
+                        <button type="button" class="icon-pill" data-icon="💡" onclick="selectCustomIconPill(this)">💡 Concepts</button>
+                        <button type="button" class="icon-pill" data-icon="💻" onclick="selectCustomIconPill(this)">💻 Coding</button>
+                        <button type="button" class="icon-pill" data-icon="🎯" onclick="selectCustomIconPill(this)">🎯 Target</button>
+                        <button type="button" class="icon-pill" data-icon="⚡" onclick="selectCustomIconPill(this)">⚡ Speed</button>
+                        <button type="button" class="icon-pill" data-icon="📚" onclick="selectCustomIconPill(this)">📚 Study</button>
+                    </div>
+                </div>
+
+                <div class="dialog-field">
+                    <label for="custom-action-desc">Short Description <span class="required-star">*</span></label>
+                    <input id="custom-action-desc" type="text" placeholder="Brief 1-sentence explanation of what this tool does" required maxlength="85" class="dialog-input">
+                </div>
+
+                <div class="dialog-field">
+                    <label for="custom-action-prompt">Alpha AI Instructions / Prompt <span class="required-star">*</span></label>
+                    <textarea id="custom-action-prompt" rows="3" placeholder="What should Alpha do when you click this? (e.g. 'Act as a senior essay coach. Review my draft for structure, clarity and thesis development.')" required class="dialog-textarea"></textarea>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="dialog-btn-secondary" onclick="closeAddActionModal()">Cancel</button>
+                <button type="submit" class="dialog-btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    <span>Save Action Shortcut</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- 7. DYNAMIC & CHAT FILE INPUTS -->
 <input
     type="file"
     id="subject-dynamic-file-input"

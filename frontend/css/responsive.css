@@ -1,0 +1,25 @@
+/* =========================================================
+   AI STUDENT ASSISTANT - GLOBAL & LANDING RESPONSIVE STYLES
+   File: frontend/css/responsive.css
+   ========================================================= */
+
+/* Desktop & Laptop layout adjustments */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 20px;
+    }
+}
+
+/* Tablet view adjustments */
+@media (max-width: 960px) {
+    .main-content {
+        padding: 16px;
+    }
+}
+
+/* Mobile viewport adjustments */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+}

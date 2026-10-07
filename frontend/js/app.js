@@ -60,6 +60,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (typeof renderProgressPage === "function") {
         renderProgressPage();
     }
+    // 8. Render User Profile
+    if (typeof renderUserProfileUI === "function") {
+        renderUserProfileUI();
+    }
 });
 
 // Window Load Safety Update
@@ -72,5 +76,8 @@ window.addEventListener("load", function () {
     }
     if (typeof renderHistory === "function") {
         renderHistory();
+    }
+    if (typeof renderUserProfileUI === "function") {
+        renderUserProfileUI();
     }
 });

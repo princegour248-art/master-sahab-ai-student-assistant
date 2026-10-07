@@ -22,7 +22,7 @@
     top: 0;
     display: flex;
     flex-direction: column;
-    background: #FFFFFF;
+    background: #EDF6F3;
     border-right: 1px solid var(--border);
     z-index: 1000;
     overflow-x: hidden;
@@ -33,7 +33,7 @@
 .sidebar:hover {
     width: 250px;
     min-width: 250px;
-    box-shadow: 6px 0 28px rgba(15, 23, 42, 0.09);
+    box-shadow: 6px 0 28px rgba(22, 48, 46, 0.08);
 }
 
 /* Logo */
@@ -84,9 +84,10 @@
 }
 
 .logo-text h2 {
-    font-size: 17px;
+    font-family: var(--font-display);
+    font-size: 18px;
     line-height: 1.2;
-    font-weight: 750;
+    font-weight: 700;
     color: var(--text-primary);
 }
 
@@ -94,7 +95,7 @@
     display: block;
     margin-top: 3px;
     color: var(--text-light);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 500;
 }
 
@@ -118,7 +119,7 @@
     justify-content: center;
     padding: 0;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
     color: var(--text-secondary);
     text-align: left;
@@ -139,13 +140,14 @@
 
 .nav-item:hover {
     background: var(--surface-soft);
-    color: var(--primary);
+    color: var(--primary-dark);
 }
 
 .nav-item.active {
     background: var(--primary);
     color: #FFFFFF;
     border-color: var(--primary);
+    box-shadow: 0 4px 14px rgba(40, 122, 116, 0.28);
 }
 
 .nav-item.active .nav-icon {
@@ -187,15 +189,15 @@
     left: calc(100% + 12px);
     top: 50%;
     transform: translateY(-50%);
-    background: #0F172A;
-    color: #FFFFFF;
+    background: #16302E;
+    color: #EDF6F3;
     padding: 6px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.2px;
     white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 4px 14px rgba(22, 48, 46, 0.16);
     pointer-events: none;
     z-index: 1050;
     animation: sidebarTooltipIn 0.15s ease-out;
@@ -209,7 +211,7 @@
     transform: translateY(-50%);
     border-width: 5px;
     border-style: solid;
-    border-color: transparent #0F172A transparent transparent;
+    border-color: transparent #16302E transparent transparent;
     pointer-events: none;
     z-index: 1050;
 }
@@ -232,10 +234,11 @@
     justify-content: center;
     gap: 10px;
     padding: 10px;
-    background: var(--surface-soft);
+    background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
     transition: all 0.25s ease;
     white-space: nowrap;
 }
@@ -301,7 +304,7 @@
     width: calc(100% - 72px);
     min-height: 100vh;
     margin-left: 72px;
-    background: #FFFFFF;
+    background: var(--background);
     transition: margin-left 0.4s cubic-bezier(0.25, 1, 0.5, 1), width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     min-width: 0;
 }

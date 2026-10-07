@@ -8,6 +8,16 @@ function showPage(pageId, button = null) {
         pageId = "assignments";
     }
 
+    if (pageId === "goals") {
+        pageId = "dashboard";
+        setTimeout(() => {
+            const goalsSec = document.getElementById("dashboard-goals-section");
+            if (goalsSec) {
+                goalsSec.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }, 100);
+    }
+
     const actualPageId = pageId + "-page";
 
     document.querySelectorAll(".page").forEach(page => {
@@ -60,6 +70,13 @@ function showPage(pageId, button = null) {
     }
 
 
+    // YouTube Video Analyzer page
+
+    if (pageId === "youtube") {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
     // Refresh subjects when opened
 
     if (
@@ -70,23 +87,14 @@ function showPage(pageId, button = null) {
     }
 
 
-    // Refresh dashboard
-
-    if (
-        pageId === "dashboard" &&
-        typeof updateDashboard === "function"
-    ) {
-        updateDashboard();
-    }
-
-
-    // Refresh goals
-
-    if (
-        pageId === "goals" &&
-        typeof renderGoalsPage === "function"
-    ) {
-        renderGoalsPage();
+    // Refresh dashboard & goals
+    if (pageId === "dashboard") {
+        if (typeof updateDashboard === "function") {
+            updateDashboard();
+        }
+        if (typeof renderGoalsPage === "function") {
+            renderGoalsPage();
+        }
     }
 
 

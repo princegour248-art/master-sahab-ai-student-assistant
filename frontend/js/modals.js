@@ -6,35 +6,71 @@ document.addEventListener(
     "click",
     function(event) {
 
-        const subjectModal =
-            document.getElementById(
-                "subject-modal"
-            );
+        const subjectModal = document.getElementById("subject-modal");
+        const detailsModal = document.getElementById("subject-details-modal");
+        const assignmentModal = document.getElementById("assignment-modal");
+        const authModal = document.getElementById("auth-modal");
+        const profileModal = document.getElementById("profile-modal");
+        const timetableModal = document.getElementById("timetable-modal");
+        const researchPaperModal = document.getElementById("research-paper-modal");
+        const youtubeModal = document.getElementById("youtube-modal");
+        const quizModal = document.getElementById("quiz-modal");
+        const formulaModal = document.getElementById("formula-modal");
+        const conceptModal = document.getElementById("concept-modal");
+        const actionRunnerModal = document.getElementById("action-runner-modal");
+        const customActionModal = document.getElementById("custom-action-modal");
 
-
-        const detailsModal =
-            document.getElementById(
-                "subject-details-modal"
-            );
-
-
-        if (
-            event.target ===
-            subjectModal
-        ) {
-
+        if (event.target === subjectModal && typeof closeSubjectModal === "function") {
             closeSubjectModal();
         }
 
-
-        if (
-            event.target ===
-            detailsModal
-        ) {
-
+        if (event.target === detailsModal && typeof closeSubjectDetails === "function") {
             closeSubjectDetails();
         }
 
+        if (event.target === assignmentModal && typeof closeAssignmentModal === "function") {
+            closeAssignmentModal();
+        }
+
+        if (event.target === authModal && typeof closeAuthModal === "function") {
+            closeAuthModal();
+        }
+
+        if (event.target === profileModal && typeof closeProfileModal === "function") {
+            closeProfileModal();
+        }
+
+        if (event.target === timetableModal && typeof closeTimetableModal === "function") {
+            closeTimetableModal();
+        }
+
+        if (event.target === researchPaperModal && typeof closeResearchPaperModal === "function") {
+            closeResearchPaperModal();
+        }
+
+        if (event.target === youtubeModal && typeof closeYoutubeModal === "function") {
+            closeYoutubeModal();
+        }
+
+        if (event.target === quizModal && typeof closeQuizModal === "function") {
+            closeQuizModal();
+        }
+
+        if (event.target === formulaModal && typeof closeFormulaModal === "function") {
+            closeFormulaModal();
+        }
+
+        if (event.target === conceptModal && typeof closeConceptModal === "function") {
+            closeConceptModal();
+        }
+
+        if (event.target === actionRunnerModal && typeof closeActionRunnerModal === "function") {
+            closeActionRunnerModal();
+        }
+
+        if (event.target === customActionModal && typeof closeAddActionModal === "function") {
+            closeAddActionModal();
+        }
     }
 );
 
@@ -51,12 +87,20 @@ document.addEventListener(
             return;
         }
 
-
-        closeSubjectModal();
-
-        closeSubjectDetails();
-
-        closePlusMenu();
+        if (typeof closeSubjectModal === "function") closeSubjectModal();
+        if (typeof closeSubjectDetails === "function") closeSubjectDetails();
+        if (typeof closeAssignmentModal === "function") closeAssignmentModal();
+        if (typeof closeAuthModal === "function") closeAuthModal();
+        if (typeof closeProfileModal === "function") closeProfileModal();
+        if (typeof closeTimetableModal === "function") closeTimetableModal();
+        if (typeof closeResearchPaperModal === "function") closeResearchPaperModal();
+        if (typeof closeYoutubeModal === "function") closeYoutubeModal();
+        if (typeof closeQuizModal === "function") closeQuizModal();
+        if (typeof closeFormulaModal === "function") closeFormulaModal();
+        if (typeof closeConceptModal === "function") closeConceptModal();
+        if (typeof closeActionRunnerModal === "function") closeActionRunnerModal();
+        if (typeof closeAddActionModal === "function") closeAddActionModal();
+        if (typeof closePlusMenu === "function") closePlusMenu();
     }
 );
 
@@ -67,8 +111,7 @@ document.addEventListener(
 // Dark / Obsidian theme completely removed
 // =====================================================
 
-const MASTER_SAHAB_THEME =
-    "sage";
+const MASTER_SAHAB_THEME = "teal-mint";
 
 
 function setAppTheme() {
@@ -103,7 +146,7 @@ function setAppTheme() {
 
             if (
                 onclickAttr.includes(
-                    "'sage'"
+                    "'teal-mint'"
                 )
             ) {
 
@@ -136,12 +179,7 @@ function setAppTheme() {
         );
 
 
-    if (
-        savedTheme === "obsidian" ||
-        savedTheme === "dark" ||
-        savedTheme === "royal"
-    ) {
-
+    if (savedTheme !== MASTER_SAHAB_THEME) {
         localStorage.setItem(
             "master_sahab_theme",
             MASTER_SAHAB_THEME

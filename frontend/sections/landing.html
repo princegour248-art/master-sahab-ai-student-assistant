@@ -1,0 +1,1104 @@
+<!-- ============================================================
+     AI STUDENT ASSISTANT — LANDING PAGE
+     File: frontend/sections/landing.html
+     Pixel-perfect reproduction of alpha-landing-page
+     Palette: Primary #287A74 | Bg #F6FAF8 | Secondary #FFF8B0
+     ============================================================ -->
+
+<section id="landing-page" class="landing-page-root" role="region" aria-label="AI Student Assistant Landing Page">
+
+    <!-- Accessibility Skip Link -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- =====================================================
+         1. NAVBAR
+         ===================================================== -->
+    <header class="nav" id="landing-navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="AI Student Assistant — home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                        <path d="M6 12v5c3 2.5 9 2.5 12 0v-5" />
+                        <path d="M22 10v6" />
+                    </svg>
+                </span>
+                <span>AI Student Assistant</span>
+            </a>
+
+            <nav aria-label="Primary" class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#product">Product</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-ghost" onclick="openAuthModal('login')">Login</button>
+                <button type="button" class="btn btn-primary" onclick="openAuthModal('signup')">Sign Up</button>
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    id="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav"
+                    aria-label="Open menu"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav" class="nav-mobile" aria-hidden="true">
+            <nav aria-label="Mobile">
+                <a href="#home" onclick="closeLandingMobileMenu()">Home</a>
+                <a href="#features" onclick="closeLandingMobileMenu()">Features</a>
+                <a href="#how-it-works" onclick="closeLandingMobileMenu()">How It Works</a>
+                <a href="#product" onclick="closeLandingMobileMenu()">Product</a>
+                <a href="#benefits" onclick="closeLandingMobileMenu()">Benefits</a>
+                <a href="#about" onclick="closeLandingMobileMenu()">About</a>
+                <a href="#contact" onclick="closeLandingMobileMenu()">Contact</a>
+            </nav>
+            <div class="mobile-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeLandingMobileMenu(); openAuthModal('login')">
+                    Login
+                </button>
+                <button type="button" class="btn btn-primary" onclick="closeLandingMobileMenu(); openAuthModal('signup')">
+                    Sign Up
+                </button>
+            </div>
+            <div style="margin-top: 10px; text-align: center;">
+                <button type="button" class="btn btn-ghost" onclick="closeLandingMobileMenu(); exploreAsGuest()" style="width: 100%; font-size: 13.5px;">
+                    Explore Dashboard as Guest ➔
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         MAIN CONTENT AREA
+         ===================================================== -->
+    <main id="main">
+
+        <!-- =================================================
+             2. HERO SECTION
+             ================================================= -->
+        <section id="home" class="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow fade-up">AI-powered learning workspace</span>
+                    <h1 id="hero-title" class="fade-up" style="animation-delay: 80ms; margin-top: 20px;">
+                        Your Personal AI Assistant for <em>Smarter Learning</em>
+                    </h1>
+                    <p class="hero-sub fade-up" style="animation-delay: 160ms;">
+                        Study smarter, stay organized, and achieve your academic goals with an AI-powered student assistant built for modern learners.
+                    </p>
+                    <div class="hero-cta fade-up" style="animation-delay: 240ms;">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="openAuthModal('signup')">
+                            Get Started Free
+                            <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                        <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+                        <button type="button" class="btn btn-ghost btn-lg" onclick="exploreAsGuest()" title="Test without account">
+                            Try as Guest ➔
+                        </button>
+                    </div>
+                    <ul class="hero-trust fade-up" style="animation-delay: 320ms;" aria-label="Highlights">
+                        <li>AI-Powered</li>
+                        <li>Student-Focused</li>
+                        <li>Easy to Use</li>
+                    </ul>
+                </div>
+
+                <!-- Dashboard Mockup (Hero) -->
+                <div class="mock" aria-label="Preview of the AI Student Assistant dashboard" role="img">
+                    <div class="mock-window">
+                        <div class="mock-bar">
+                            <i></i> <i></i> <i></i>
+                            <span class="mock-url">app.aistudentassistant.com/dashboard</span>
+                        </div>
+                        <div class="mock-body">
+                            <!-- Left: AI Tutor Chat Panel -->
+                            <div class="mock-panel">
+                                <div class="mock-title">
+                                    <span>AI Tutor</span>
+                                    <span style="color: #287A74;">● Online</span>
+                                </div>
+                                <div class="chat-msg user">Can you explain Big-O notation simply?</div>
+                                <div class="chat-msg ai">
+                                    Sure! Big-O describes how an algorithm's time grows as input grows. For example, looping through a list once is O(n) — twice the data, twice the work.
+                                </div>
+                                <div class="chat-msg user">Give me a quick quiz on it</div>
+                                <div class="chat-msg ai">Great idea — generating 5 questions on complexity analysis…</div>
+                                <div class="chat-input">
+                                    <span>Ask anything about your subjects…</span>
+                                    <b>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                                        </svg>
+                                    </b>
+                                </div>
+                            </div>
+
+                            <!-- Right: Goals, Progress & Subjects -->
+                            <div style="display: grid; gap: 14px;">
+                                <!-- Today's Goals Panel -->
+                                <div class="mock-panel">
+                                    <div class="mock-title">
+                                        <span>Today's Goals</span>
+                                        <span>2/4</span>
+                                    </div>
+                                    <div class="goal done">
+                                        <i>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M5 12l5 5L20 7" />
+                                            </svg>
+                                        </i>
+                                        <span>Review DSA notes</span>
+                                    </div>
+                                    <div class="goal done">
+                                        <i>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M5 12l5 5L20 7" />
+                                            </svg>
+                                        </i>
+                                        <span>Finish Calculus set 3</span>
+                                    </div>
+                                    <div class="goal">
+                                        <i></i>
+                                        <span>Practice quiz · Databases</span>
+                                    </div>
+                                    <div class="goal">
+                                        <i></i>
+                                        <span>25-min focus session</span>
+                                    </div>
+                                </div>
+
+                                <!-- Weekly Progress Panel -->
+                                <div class="mock-panel">
+                                    <div class="mock-title">
+                                        <span>Weekly Progress</span>
+                                    </div>
+                                    <div class="ring">
+                                        <svg viewBox="0 0 56 56" aria-hidden="true">
+                                            <circle cx="28" cy="28" r="22" fill="none" stroke="#eeeeee" stroke-width="6" />
+                                            <circle
+                                                cx="28"
+                                                cy="28"
+                                                r="22"
+                                                fill="none"
+                                                stroke="#287A74"
+                                                stroke-width="6"
+                                                stroke-linecap="round"
+                                                stroke-dasharray="138.23"
+                                                stroke-dashoffset="44.23"
+                                                transform="rotate(-90 28 28)"
+                                            />
+                                        </svg>
+                                        <div>
+                                            <div class="ring-val">68%</div>
+                                            <div class="ring-sub">12.5 study hours · 4 quizzes</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Subjects Breakdown Panel -->
+                                <div class="mock-panel">
+                                    <div class="mock-title">
+                                        <span>Subjects</span>
+                                    </div>
+                                    <div class="subj">
+                                        <div class="subj-row">
+                                            <span>Data Structures</span>
+                                            <span class="bar"><b style="width: 82%;"></b></span>
+                                            <em>82%</em>
+                                        </div>
+                                        <div class="subj-row">
+                                            <span>Calculus II</span>
+                                            <span class="bar"><b style="width: 64%;"></b></span>
+                                            <em>64%</em>
+                                        </div>
+                                        <div class="subj-row">
+                                            <span>Databases</span>
+                                            <span class="bar"><b style="width: 45%;"></b></span>
+                                            <em>45%</em>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge Top Left -->
+                    <div class="float-card float-tl">
+                        <span class="icon-box" style="background: #AEEED3; color: #154541;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 18h6M10 21h4M8.5 14.5a5.5 5.5 0 117 0L15 17H9l-.5-2.5z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Study recommendation</strong>
+                            <small>Revise Databases before Friday's quiz</small>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge Bottom Right -->
+                    <div class="float-card float-br">
+                        <span class="icon-box" style="background: #FFF8B0; color: #735D00;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3" />
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>7-day streak</strong>
+                            <small>Consistency is paying off</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             3. FEATURES SECTION
+             ================================================= -->
+        <section id="features" class="section" aria-labelledby="features-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="reveal">
+                        <span class="eyebrow">Features</span>
+                    </div>
+                    <div class="reveal" style="--delay: 60ms;">
+                        <h2 id="features-title">Everything You Need to Study Smarter</h2>
+                    </div>
+                    <div class="reveal" style="--delay: 120ms;">
+                        <p>One workspace that combines an AI tutor, planning, practice and progress — so you can stop juggling apps.</p>
+                    </div>
+                </div>
+
+                <ul class="features-grid">
+                    <!-- Feature 1: AI Tutor -->
+                    <li class="reveal" style="--delay: 0ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-5A8 8 0 1121 12z" />
+                                </svg>
+                            </span>
+                            <h3>AI Tutor</h3>
+                            <p>Ask questions and get simple, personalized explanations from the AI assistant.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 2: AI Study Planner -->
+                    <li class="reveal" style="--delay: 70ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="16" rx="3" />
+                                    <path d="M3 10h18M8 3v4M16 3v4" />
+                                </svg>
+                            </span>
+                            <h3>AI Study Planner</h3>
+                            <p>Create structured study plans based on subjects, goals, and available study time.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 3: Daily Goals -->
+                    <li class="reveal" style="--delay: 140ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <circle cx="12" cy="12" r="5" />
+                                    <circle cx="12" cy="12" r="1" />
+                                </svg>
+                            </span>
+                            <h3>Daily Goals</h3>
+                            <p>Set and manage daily academic goals so every day moves you forward.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 4: Practice Quizzes -->
+                    <li class="reveal" style="--delay: 210ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="3" width="16" height="18" rx="3" />
+                                    <path d="M8 8h8M8 12h8M8 16h5" />
+                                </svg>
+                            </span>
+                            <h3>Practice Quizzes</h3>
+                            <p>Generate practice quizzes to test your knowledge and find weak spots early.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 5: Progress Tracking -->
+                    <li class="reveal" style="--delay: 0ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                                </svg>
+                            </span>
+                            <h3>Progress Tracking</h3>
+                            <p>Track your learning progress and academic activities over time.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 6: Subject Management -->
+                    <li class="reveal" style="--delay: 70ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                                </svg>
+                            </span>
+                            <h3>Subject Management</h3>
+                            <p>Organize your subjects and keep study material structured in one place.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 7: AI Academic Assistant -->
+                    <li class="reveal" style="--delay: 140ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                                </svg>
+                            </span>
+                            <h3>AI Academic Assistant</h3>
+                            <p>Get help with assignments, concepts, programming, and academic questions.</p>
+                        </article>
+                    </li>
+
+                    <!-- Feature 8: Focus Mode -->
+                    <li class="reveal" style="--delay: 210ms;">
+                        <article class="card card-hover feature">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="13" r="7" />
+                                    <path d="M12 9v4l2.5 1.5M9 2h6" />
+                                </svg>
+                            </span>
+                            <h3>Focus Mode</h3>
+                            <p>Use focused study sessions to improve productivity and reduce distractions.</p>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =================================================
+             4. HOW IT WORKS SECTION
+             ================================================= -->
+        <section id="how-it-works" class="section how" aria-labelledby="how-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="reveal">
+                        <span class="eyebrow">How it works</span>
+                    </div>
+                    <div class="reveal" style="--delay: 60ms;">
+                        <h2 id="how-title">How AI Student Assistant Works</h2>
+                    </div>
+                    <div class="reveal" style="--delay: 120ms;">
+                        <p>From sign-up to steady progress in four simple steps.</p>
+                    </div>
+                </div>
+
+                <ol class="steps">
+                    <!-- Step 01 -->
+                    <li class="reveal step" style="--delay: 0ms;">
+                        <div class="step-num" aria-hidden="true">01</div>
+                        <h3>
+                            <span class="sr-only">Step 01: </span>
+                            Create Your Account
+                        </h3>
+                        <p>Sign up and create your student profile in under a minute.</p>
+                    </li>
+
+                    <!-- Step 02 -->
+                    <li class="reveal step" style="--delay: 110ms;">
+                        <div class="step-num" aria-hidden="true">02</div>
+                        <h3>
+                            <span class="sr-only">Step 02: </span>
+                            Set Your Goals
+                        </h3>
+                        <p>Tell the assistant what you want to learn or achieve this term.</p>
+                    </li>
+
+                    <!-- Step 03 -->
+                    <li class="reveal step" style="--delay: 220ms;">
+                        <div class="step-num" aria-hidden="true">03</div>
+                        <h3>
+                            <span class="sr-only">Step 03: </span>
+                            Learn With AI
+                        </h3>
+                        <p>Ask questions, generate study plans, practice quizzes, and get personalized assistance.</p>
+                    </li>
+
+                    <!-- Step 04 -->
+                    <li class="reveal step" style="--delay: 330ms;">
+                        <div class="step-num" aria-hidden="true">04</div>
+                        <h3>
+                            <span class="sr-only">Step 04: </span>
+                            Track Your Progress
+                        </h3>
+                        <p>Monitor your learning activities and improve consistently.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- =================================================
+             5. PRODUCT PREVIEW SECTION
+             ================================================= -->
+        <section id="product" class="section" aria-labelledby="preview-title">
+            <div class="container">
+                <div class="section-head">
+                    <div class="reveal">
+                        <span class="eyebrow">Product preview</span>
+                    </div>
+                    <div class="reveal" style="--delay: 60ms;">
+                        <h2 id="preview-title">One Place for Your Entire Study Journey</h2>
+                    </div>
+                    <div class="reveal" style="--delay: 120ms;">
+                        <p>This is what you'll see after logging in — every tool connected, nothing scattered.</p>
+                    </div>
+                </div>
+
+                <div class="preview-layout">
+                    <!-- Left: Full App Shell Mockup -->
+                    <div class="reveal">
+                        <div class="mock-window" role="img" aria-label="AI Student Assistant application dashboard with sidebar, KPIs, AI chat, study planner and quiz panels">
+                            <div class="app-shell">
+                                <!-- App Shell Sidebar -->
+                                <aside class="app-side">
+                                    <div class="brand">
+                                        <span class="brand-mark" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                                                <path d="M6 12v5c3 2.5 9 2.5 12 0v-5" />
+                                                <path d="M22 10v6" />
+                                            </svg>
+                                        </span>
+                                        <span>AI Student Assistant</span>
+                                    </div>
+
+                                    <div class="side-item active">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" />
+                                        </svg>
+                                        Dashboard
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-5A8 8 0 1121 12z" />
+                                        </svg>
+                                        AI Chat
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                                        </svg>
+                                        Subjects
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" />
+                                        </svg>
+                                        Daily Goals
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" />
+                                        </svg>
+                                        Study Planner
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 8h8M8 12h8M8 16h5" />
+                                        </svg>
+                                        Quizzes
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                                        </svg>
+                                        Progress
+                                    </div>
+                                    <div class="side-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="13" r="7" /><path d="M12 9v4l2.5 1.5M9 2h6" />
+                                        </svg>
+                                        Focus Mode
+                                    </div>
+                                </aside>
+
+                                <!-- App Shell Main Work Area -->
+                                <div class="app-main">
+                                    <div class="app-head">
+                                        <div>
+                                            <h4>Good morning, Alex</h4>
+                                            <small>Tuesday · 3 goals left · Databases quiz on Friday</small>
+                                        </div>
+                                        <span class="avatar" aria-hidden="true">A</span>
+                                    </div>
+
+                                    <!-- KPIs Row -->
+                                    <div class="kpis">
+                                        <div class="kpi">
+                                            <small>Study time</small>
+                                            <strong>12.5h</strong>
+                                        </div>
+                                        <div class="kpi">
+                                            <small>Goals done</small>
+                                            <strong>18/24</strong>
+                                        </div>
+                                        <div class="kpi">
+                                            <small>Quiz avg.</small>
+                                            <strong>84%</strong>
+                                        </div>
+                                        <div class="kpi">
+                                            <small>Streak</small>
+                                            <strong>7 days</strong>
+                                        </div>
+                                    </div>
+
+                                    <!-- App Interior 2-Column Split -->
+                                    <div class="app-grid">
+                                        <!-- Column 1: AI Chat & Study Planner -->
+                                        <div style="display: grid; gap: 12px;">
+                                            <!-- Mini AI Chat Panel -->
+                                            <div class="mock-panel">
+                                                <div class="mock-title">
+                                                    <span>AI Chat</span>
+                                                    <span>Data Structures</span>
+                                                </div>
+                                                <div class="chat-msg user">What's the difference between a stack and a queue?</div>
+                                                <div class="chat-msg ai">
+                                                    A stack is LIFO — the last item added is removed first (like a pile of plates). A queue is FIFO — the first item added leaves first (like a line at a café).
+                                                </div>
+                                                <div class="chat-input">
+                                                    <span>Follow up…</span>
+                                                    <b>
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                                                        </svg>
+                                                    </b>
+                                                </div>
+                                            </div>
+
+                                            <!-- Mini Study Planner Panel -->
+                                            <div class="mock-panel">
+                                                <div class="mock-title">
+                                                    <span>Study Planner · Today</span>
+                                                    <span>3 sessions</span>
+                                                </div>
+                                                <div class="planner-row">
+                                                    <time>09:00</time> Calculus II — Integration by parts <span class="pill">45 min</span>
+                                                </div>
+                                                <div class="planner-row">
+                                                    <time>14:00</time> Databases — Normalization recap <span class="pill">30 min</span>
+                                                </div>
+                                                <div class="planner-row">
+                                                    <time>19:30</time> DSA — Practice quiz <span class="pill">20 min</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Column 2: Goals, Quiz & Progress -->
+                                        <div style="display: grid; gap: 12px;">
+                                            <!-- Mini Daily Goals -->
+                                            <div class="mock-panel">
+                                                <div class="mock-title">
+                                                    <span>Daily Goals</span>
+                                                    <span>1/4</span>
+                                                </div>
+                                                <div class="goal done">
+                                                    <i>
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                            <path d="M5 12l5 5L20 7" />
+                                                        </svg>
+                                                    </i>
+                                                    <span>Read chapter 6</span>
+                                                </div>
+                                                <div class="goal">
+                                                    <i></i>
+                                                    <span>Solve 10 SQL exercises</span>
+                                                </div>
+                                                <div class="goal">
+                                                    <i></i>
+                                                    <span>Summarize lecture notes</span>
+                                                </div>
+                                                <div class="goal">
+                                                    <i></i>
+                                                    <span>Focus session · 25 min</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Mini Quick Quiz -->
+                                            <div class="mock-panel">
+                                                <div class="mock-title">
+                                                    <span>Quick Quiz</span>
+                                                    <span>Q 3/5</span>
+                                                </div>
+                                                <p style="font-size: 12.5px; font-weight: 600; color: var(--ink);">
+                                                    Which normal form removes transitive dependencies?
+                                                </p>
+                                                <div class="quiz-opt"><i></i> 1NF</div>
+                                                <div class="quiz-opt"><i></i> 2NF</div>
+                                                <div class="quiz-opt correct"><i></i> 3NF</div>
+                                            </div>
+
+                                            <!-- Mini Subjects Progress -->
+                                            <div class="mock-panel">
+                                                <div class="mock-title">
+                                                    <span>Progress</span>
+                                                </div>
+                                                <div class="subj">
+                                                    <div class="subj-row">
+                                                        <span>Data Structures</span>
+                                                        <span class="bar"><b style="width: 82%;"></b></span>
+                                                        <em>82%</em>
+                                                    </div>
+                                                    <div class="subj-row">
+                                                        <span>Calculus II</span>
+                                                        <span class="bar"><b style="width: 64%;"></b></span>
+                                                        <em>64%</em>
+                                                    </div>
+                                                    <div class="subj-row">
+                                                        <span>Databases</span>
+                                                        <span class="bar"><b style="width: 45%;"></b></span>
+                                                        <em>45%</em>
+                                                    </div>
+                                                    <div class="subj-row">
+                                                        <span>Statistics</span>
+                                                        <span class="bar"><b style="width: 71%;"></b></span>
+                                                        <em>71%</em>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Sticky Feature Explainer Notes -->
+                    <div class="preview-notes">
+                        <!-- Note 1 -->
+                        <div class="reveal" style="--delay: 0ms;">
+                            <div class="card note">
+                                <span class="icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="8" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /><rect x="13" y="13" width="8" height="8" rx="2" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Dashboard</strong>
+                                    <p>A clear overview of goals, streaks, subjects and what to study next.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Note 2 -->
+                        <div class="reveal" style="--delay: 90ms;">
+                            <div class="card note">
+                                <span class="icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-5A8 8 0 1121 12z" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>AI Chat</strong>
+                                    <p>Ask the tutor anything — concepts, assignments, code — and get clear answers.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Note 3 -->
+                        <div class="reveal" style="--delay: 180ms;">
+                            <div class="card note">
+                                <span class="icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Study Planner</strong>
+                                    <p>AI-generated sessions that fit your timetable and exam dates.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Note 4 -->
+                        <div class="reveal" style="--delay: 270ms;">
+                            <div class="card note">
+                                <span class="icon-box">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 8h8M8 12h8M8 16h5" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <strong>Quizzes & Progress</strong>
+                                    <p>Practice, see results instantly, and watch your mastery grow per subject.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             6. BENEFITS SECTION
+             ================================================= -->
+        <section id="benefits" class="section benefits" aria-labelledby="benefits-title">
+            <div class="container benefits-grid">
+                <div class="benefits-copy">
+                    <div class="section-head left" style="margin-bottom: 0;">
+                        <div class="reveal">
+                            <span class="eyebrow">Benefits</span>
+                        </div>
+                        <div class="reveal" style="--delay: 60ms;">
+                            <h2 id="benefits-title">Built for Students, Designed for Simplicity</h2>
+                        </div>
+                        <div class="reveal" style="--delay: 120ms;">
+                            <p>
+                                No complicated setup, no clutter. Every tool exists to help you learn better and worry less about keeping track of everything.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="benefit-list">
+                    <!-- Benefit 1 -->
+                    <li class="reveal" style="--delay: 0ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 7v5l3 2" />
+                                </svg>
+                            </span>
+                            Save study time
+                        </div>
+                    </li>
+
+                    <!-- Benefit 2 -->
+                    <li class="reveal" style="--delay: 60ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9 18h6M10 21h4M8.5 14.5a5.5 5.5 0 117 0L15 17H9l-.5-2.5z" />
+                                </svg>
+                            </span>
+                            Understand difficult concepts
+                        </div>
+                    </li>
+
+                    <!-- Benefit 3 -->
+                    <li class="reveal" style="--delay: 120ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" />
+                                </svg>
+                            </span>
+                            Stay organized
+                        </div>
+                    </li>
+
+                    <!-- Benefit 4 -->
+                    <li class="reveal" style="--delay: 180ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17 2l4 4-4 4M3 11V8a2 2 0 012-2h16M7 22l-4-4 4-4M21 13v3a2 2 0 01-2 2H3" />
+                                </svg>
+                            </span>
+                            Build consistent study habits
+                        </div>
+                    </li>
+
+                    <!-- Benefit 5 -->
+                    <li class="reveal" style="--delay: 240ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="3" width="16" height="18" rx="3" />
+                                    <path d="M8 8h8M8 12h8M8 16h5" />
+                                </svg>
+                            </span>
+                            Prepare for exams
+                        </div>
+                    </li>
+
+                    <!-- Benefit 6 -->
+                    <li class="reveal" style="--delay: 300ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                                </svg>
+                            </span>
+                            Track academic progress
+                        </div>
+                    </li>
+
+                    <!-- Benefit 7 -->
+                    <li class="reveal" style="--delay: 360ms;">
+                        <div class="card card-hover benefit">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                                </svg>
+                            </span>
+                            Get personalized AI assistance
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =================================================
+             7. ABOUT SECTION
+             ================================================= -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div class="about-copy">
+                    <div class="reveal">
+                        <span class="eyebrow">About</span>
+                    </div>
+                    <div class="reveal" style="--delay: 60ms;">
+                        <h2 id="about-title" class="font-display" style="font-weight: 600; font-size: clamp(30px, 4vw, 44px); margin-top: 18px;">
+                            About AI Student Assistant
+                        </h2>
+                    </div>
+                    <div class="reveal" style="--delay: 120ms;">
+                        <p>
+                            AI Student Assistant is an intelligent learning platform designed to help students manage their academic journey. From understanding difficult topics to planning study sessions and tracking progress, the platform brings useful AI-powered tools together in one simple workspace.
+                        </p>
+                    </div>
+                    <div class="reveal" style="--delay: 180ms;">
+                        <p>
+                            Instead of switching between a chatbot, a calendar, a to-do list and a notes app, students get one connected place where every tool understands their subjects, goals and schedule.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about-pillars">
+                    <!-- Pillar 1 -->
+                    <div class="reveal" style="--delay: 0ms;">
+                        <div class="card card-hover pillar">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" />
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>All-in-one workspace</strong>
+                                <p>Tutor, planner, goals, quizzes and progress live together — no tab juggling.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="reveal" style="--delay: 100ms;">
+                        <div class="card card-hover pillar">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Genuinely personalized</strong>
+                                <p>Explanations, plans and recommendations adapt to your subjects and pace.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="reveal" style="--delay: 200ms;">
+                        <div class="card card-hover pillar">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z" />
+                                    <path d="M9 12l2 2 4-4" />
+                                </svg>
+                            </span>
+                            <div>
+                                <strong>Student-first by design</strong>
+                                <p>Simple, calm, and distraction-free, so the focus stays on learning.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================
+             8. STATS SECTION (Deep Sage Accent)
+             ================================================= -->
+        <section class="stats" aria-label="Platform highlights">
+            <div class="container">
+                <ul class="stats-grid">
+                    <!-- Stat 1 -->
+                    <li class="reveal" style="--delay: 0ms;">
+                        <div class="stat">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                                </svg>
+                            </span>
+                            <strong>AI-Powered</strong>
+                            <span>Learning built on modern language models</span>
+                        </div>
+                    </li>
+
+                    <!-- Stat 2 -->
+                    <li class="reveal" style="--delay: 80ms;">
+                        <div class="stat">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5" />
+                                </svg>
+                            </span>
+                            <strong>8+ Study Tools</strong>
+                            <span>Tutor, planner, goals, quizzes and more</span>
+                        </div>
+                    </li>
+
+                    <!-- Stat 3 -->
+                    <li class="reveal" style="--delay: 160ms;">
+                        <div class="stat">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21a8 8 0 0116 0" />
+                                </svg>
+                            </span>
+                            <strong>Personalized</strong>
+                            <span>Assistance tailored to your subjects</span>
+                        </div>
+                    </li>
+
+                    <!-- Stat 4 -->
+                    <li class="reveal" style="--delay: 240ms;">
+                        <div class="stat">
+                            <span class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
+                                </svg>
+                            </span>
+                            <strong>Available 24/7</strong>
+                            <span>Study help anytime, on any device</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- =================================================
+             9. CALL TO ACTION (CTA)
+             ================================================= -->
+        <section id="contact" class="section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="reveal">
+                    <div class="cta-box">
+                        <h2 id="cta-title">Ready to Study Smarter?</h2>
+                        <p>
+                            Start using AI-powered tools designed to make your learning journey easier, more organized, and more productive.
+                        </p>
+                        <div class="hero-cta" style="margin-top: 30px;">
+                            <button type="button" class="btn btn-primary btn-lg" onclick="openAuthModal('signup')">
+                                Get Started Free
+                                <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-lg" onclick="openAuthModal('login')">
+                                Login
+                            </button>
+                        </div>
+                        <p style="font-size: 13.5px; color: var(--ink-3); margin-top: 18px;">
+                            Questions? Email us at <a class="link" href="mailto:hello@aistudentassistant.app">hello@aistudentassistant.app</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         10. FOOTER
+         ===================================================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <a href="#home" class="brand" aria-label="AI Student Assistant — home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                                <path d="M6 12v5c3 2.5 9 2.5 12 0v-5" />
+                                <path d="M22 10v6" />
+                            </svg>
+                        </span>
+                        <span>AI Student Assistant</span>
+                    </a>
+                    <p>Your personal AI-powered learning companion.</p>
+                </div>
+
+                <!-- Product Column -->
+                <nav aria-label="Footer – product">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Account Column -->
+                <nav aria-label="Footer – account">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><button type="button" onclick="openAuthModal('login')">Login</button></li>
+                        <li><button type="button" onclick="openAuthModal('signup')">Sign Up</button></li>
+                        <li><button type="button" onclick="exploreAsGuest()">Guest Demo</button></li>
+                    </ul>
+                </nav>
+
+                <!-- Legal Column -->
+                <nav aria-label="Footer – legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openPrivacyModal()">Privacy Policy</a></li>
+                        <li><a href="javascript:void(0)" onclick="openTermsModal()">Terms of Service</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Bottom Disclaimer -->
+            <div class="footer-bottom">
+                <span>© 2026 AI Student Assistant. All rights reserved.</span>
+                <span>Made for students, by students.</span>
+            </div>
+        </div>
+    </footer>
+
+</section>

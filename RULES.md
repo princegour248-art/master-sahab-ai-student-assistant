@@ -49,8 +49,9 @@ Project ko lightweight, fast aur stable rakhne ke liye sirf inhi verified librar
 
 ### 4.2. Frontend Technologies:
 * **Native HTML5 & CSS3 Variables**: Bina kisi external CSS library (jaise Bootstrap ya Tailwind) ke custom clean stylesheet.
-* **Modular ES6 JavaScript**: Decoupled modules bina kisi global namespace pollution ke.
-* **Node.js (`build.js`)**: Lightweight section bundler.
+* **Modular ES6 JavaScript**: Decoupled modules bina kisi global namespace pollution ke (`chat.js`, `dashboard.js`, `youtube.js`, `auth.js`, etc.).
+* **Node.js (`build.js`)**: Lightweight section bundler jo sections ko live compile karta hai.
+* **Professional Iconography Standard**: Sabhi navigation, action chips aur formal toolbars me crisp, professional stroke SVGs ka prayog anivarya hai (raw emojis allowed nahi hain).
 * *Strict Ban*: React, Angular ya Vue jaise 400MB+ node_modules wale heavy framework use nahi karne hain.
 
 ### 4.3. AI Model Ka Strict Niyam:

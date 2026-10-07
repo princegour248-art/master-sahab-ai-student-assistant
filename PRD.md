@@ -74,15 +74,19 @@ Is project me use huye sabhi tools aur unke chune jane ke thos kaaran:
 
 ## 6. 🚀 Mukhya Features Ka Detail Breakdown
 
-1. **Alpha AI Chat Tutor**:
-   Live typewriter streaming ke sath academic doubt solve karta hai. Isme multi-turn history memory hai jisse AI pehle poochhe gaye sawaalon ke context ko yaad rakhta hai.
-2. **Instant AI Quiz Generator (`POST /quiz/generate`)**:
-   Subject aur topic select karte hi AI 5 conceptual MCQs generate karta hai. Har question ke sath 4 options, sahi answer ka index aur detailed explanation milti hai.
-3. **Automated Study Planner (`POST /goals/plan`)**:
-   Exam ki aane wali date aur pending syllabus ke hisab se daily study hours, small rest breaks aur revision blocks ka practical time-table bana kar deta hai.
-4. **Academic Progress Audit (`POST /progress/audit`)**:
-   Student ke completed homework aur topic ticks ko inspect karke calculate karta hai ki student ka subject mastery percentage kitna hai aur agla step kya hona chahiye.
-5. **Task & Homework Manager**:
+1. **Alpha Assistant (AI Tutor & Chat)**:
+   Live typewriter streaming ke sath academic doubt solve karta hai (Hindi, Hinglish, English). Isme multi-turn history memory hai aur dual-composer support hai (Dashboard aur Chat view dono jagah se).
+2. **Study Flashcard Creator & Active Recall Studio**:
+   Student kisi bhi topic ya point to learn ko input karta hai aur Alpha instant structured memory card banata hai (Front: retrieval cue, Back: core principles, mechanisms & mnemonics). 3D hardware-accelerated interactive flip card stage, subject filters, aur mastery tracking (`✓ Mastered`) ke sath review hota hai.
+3. **Dedicated YouTube Video Analyzer (`POST /youtube/analyze`)**:
+   Educational YouTube videos ko transcript checkpoints me analyze karta hai, student ke demanded language (Hinglish/English/Hindi) aur grade level (9th–10th, 11th–12th, College, Advanced) me concept notes, formulas, aur 5-question interactive practice quiz generate karta hai.
+4. **Instant AI Quiz Generator (`POST /quiz/generate`)**:
+   Subject aur topic select karte hi AI 5 conceptual MCQs generate karta hai. Har question ke sath 4 options, instant visual feedback, aur step-by-step solution milti hai.
+5. **Automated Study Planner & Timetable Creator (`POST /goals/plan`)**:
+   Exam ki aane wali date aur target hours ke hisab se daily routine revision slots, subject breakdowns aur Pomodoro breaks plan karta hai.
+6. **Academic Progress Audit (`POST /progress/audit`)**:
+   Student ke completed homework, flashcard mastery, aur topic ticks ko inspect karke subject mastery percentage aur weakness insights calculate karta hai.
+7. **Task & Homework Manager**:
    Due dates, urgency badges (Pending / Done), aur subject filters ke sath school/college assignments ko track karta hai.
 
 ---

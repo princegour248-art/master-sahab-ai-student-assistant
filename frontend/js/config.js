@@ -236,19 +236,36 @@ const DEFAULT_INITIAL_ASSIGNMENTS = [
 ];
 
 // =====================================================
-// GET MASTER DATA
+// GET MASTER DATA (ISOLATED PER USER)
 // =====================================================
+
+function getEffectiveSubjectDataKey() {
+    try {
+        const u = JSON.parse(localStorage.getItem("alpha_user_profile") || "{}");
+        if (u && u.id) {
+            const userKey = "master_sahab_data_" + u.id;
+            if (localStorage.getItem(userKey)) return userKey;
+            // Backwards compatibility for existing default profile data
+            if (u.id === "usr_prince_gaur" && localStorage.getItem(SUBJECT_DATA_KEY)) {
+                return SUBJECT_DATA_KEY;
+            }
+            return userKey;
+        }
+    } catch (e) {}
+    return SUBJECT_DATA_KEY;
+}
 
 function getMasterData() {
 
     let data = {};
+    const key = getEffectiveSubjectDataKey();
 
     try {
 
         data =
             JSON.parse(
                 localStorage.getItem(
-                    SUBJECT_DATA_KEY
+                    key
                 )
             ) || {};
 
@@ -281,13 +298,15 @@ function getMasterData() {
 
 
 // =====================================================
-// SAVE MASTER DATA
+// SAVE MASTER DATA (ISOLATED PER USER)
 // =====================================================
 
 function saveMasterData(data) {
 
+    const key = getEffectiveSubjectDataKey();
+
     localStorage.setItem(
-        SUBJECT_DATA_KEY,
+        key,
         JSON.stringify(data)
     );
 }

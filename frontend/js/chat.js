@@ -1,12 +1,29 @@
 // =====================================================
-// CHAT HISTORY - GET
+// CHAT HISTORY - GET & SAVE (PER-USER ISOLATED)
 // =====================================================
+
+function getEffectiveChatHistoryKey() {
+    try {
+        const u = JSON.parse(localStorage.getItem("alpha_user_profile") || "{}");
+        if (u && u.id) {
+            const userKey = "master_sahab_chat_history_" + u.id;
+            if (localStorage.getItem(userKey)) return userKey;
+            // Backwards compatibility for default profile
+            if (u.id === "usr_prince_gaur" && localStorage.getItem(HISTORY_KEY)) {
+                return HISTORY_KEY;
+            }
+            return userKey;
+        }
+    } catch (e) {}
+    return (typeof HISTORY_KEY !== "undefined" ? HISTORY_KEY : "master_sahab_chat_history");
+}
 
 function getSavedChats() {
 
     try {
 
-        const saved = localStorage.getItem(HISTORY_KEY);
+        const key = getEffectiveChatHistoryKey();
+        const saved = localStorage.getItem(key);
 
         if (!saved) {
             return [];
@@ -33,8 +50,10 @@ function saveAllChats(chats) {
 
     try {
 
+        const key = getEffectiveChatHistoryKey();
+
         localStorage.setItem(
-            HISTORY_KEY,
+            key,
             JSON.stringify(chats)
         );
 
@@ -760,33 +779,66 @@ function deleteChat(chatId) {
 // SEND MESSAGE
 // =====================================================
 
-async function sendMessage() {
+async function sendMessage(sourceOrText = null) {
 
-    const input =
+    const chatInput =
         document.getElementById("message");
 
-    const chatBox =
-        document.getElementById("chat-box");
+    const dashInput =
+        document.getElementById("dashboard-message");
 
+    let message = "";
+    let activeInput = null;
 
-    if (!input || !chatBox) {
-
-        console.error(
-            "Chat elements not found."
-        );
-
-        return;
+    if (typeof sourceOrText === "string" && sourceOrText.trim() && sourceOrText !== "dashboard" && sourceOrText !== "chat") {
+        message = sourceOrText.trim();
+    } else if (sourceOrText === "dashboard") {
+        if (dashInput) {
+            message = dashInput.value.trim();
+            activeInput = dashInput;
+        }
+    } else if (sourceOrText === "chat") {
+        if (chatInput) {
+            message = chatInput.value.trim();
+            activeInput = chatInput;
+        }
+    } else {
+        if (document.activeElement === dashInput && dashInput && dashInput.value.trim()) {
+            message = dashInput.value.trim();
+            activeInput = dashInput;
+        } else if (document.activeElement === chatInput && chatInput && chatInput.value.trim()) {
+            message = chatInput.value.trim();
+            activeInput = chatInput;
+        } else if (dashInput && dashInput.value.trim()) {
+            message = dashInput.value.trim();
+            activeInput = dashInput;
+        } else if (chatInput && chatInput.value.trim()) {
+            message = chatInput.value.trim();
+            activeInput = chatInput;
+        }
     }
-
-
-    const message =
-        input.value.trim();
-
 
     if (!message) {
         return;
     }
 
+    // Switch to Chat page immediately and stream response in real time
+    if (typeof showPage === "function") {
+        const chatPage = document.getElementById("chat-page");
+        if (!chatPage || !chatPage.classList.contains("active")) {
+            showPage("chat");
+        }
+    }
+
+    const chatBox =
+        document.getElementById("chat-box");
+
+    if (!chatBox) {
+        console.error(
+            "Chat elements not found."
+        );
+        return;
+    }
 
     // Disable and remove examples when asking any question
     hideChatWelcome();
@@ -820,7 +872,18 @@ async function sendMessage() {
     });
 
 
-    input.value = "";
+    if (activeInput) {
+        activeInput.value = "";
+        activeInput.style.height = "auto";
+    }
+    if (chatInput) {
+        chatInput.value = "";
+        chatInput.style.height = "auto";
+    }
+    if (dashInput) {
+        dashInput.value = "";
+        dashInput.style.height = "auto";
+    }
 
 
     // Thinking message
@@ -1142,27 +1205,18 @@ document.addEventListener(
     "keydown",
     function(event) {
 
-        const input =
-            document.getElementById(
-                "message"
-            );
+        const chatInput = document.getElementById("message");
+        const dashInput = document.getElementById("dashboard-message");
 
-
-        if (!input) {
-            return;
+        if (event.key === "Enter" && !event.shiftKey) {
+            if (document.activeElement === dashInput) {
+                event.preventDefault();
+                sendMessage("dashboard");
+            } else if (document.activeElement === chatInput) {
+                event.preventDefault();
+                sendMessage("chat");
+            }
         }
-
-
-        if (
-            event.key === "Enter" &&
-            document.activeElement === input
-        ) {
-
-            event.preventDefault();
-
-            sendMessage();
-        }
-
     }
 );
 
@@ -1171,20 +1225,31 @@ document.addEventListener(
 // PLUS MENU
 // =====================================================
 
-function togglePlusMenu() {
+function togglePlusMenu(source = null) {
+    let menu = null;
 
-    const menu =
-        document.getElementById(
-            "plus-menu"
-        );
-
+    if (source === "dashboard") {
+        menu = document.getElementById("dashboard-plus-menu");
+    } else if (source === "chat") {
+        menu = document.getElementById("plus-menu");
+    } else {
+        const chatPage = document.getElementById("chat-page");
+        if (chatPage && chatPage.classList.contains("active")) {
+            menu = document.getElementById("plus-menu");
+        } else {
+            menu = document.getElementById("dashboard-plus-menu") || document.getElementById("plus-menu");
+        }
+    }
 
     if (!menu) {
         return;
     }
 
-
-    menu.classList.toggle("show");
+    const wasOpen = menu.classList.contains("show");
+    closePlusMenu();
+    if (!wasOpen) {
+        menu.classList.add("show");
+    }
 }
 
 
@@ -1193,19 +1258,7 @@ function togglePlusMenu() {
 // =====================================================
 
 function closePlusMenu() {
-
-    const menu =
-        document.getElementById(
-            "plus-menu"
-        );
-
-
-    if (!menu) {
-        return;
-    }
-
-
-    menu.classList.remove("show");
+    document.querySelectorAll(".plus-menu").forEach(m => m.classList.remove("show"));
 }
 
 
@@ -1213,78 +1266,65 @@ function closePlusMenu() {
 // VOICE INPUT
 // =====================================================
 
-function startVoiceInput() {
+function startVoiceInput(targetInputId = null) {
 
     closePlusMenu();
-
 
     const SpeechRecognition =
         window.SpeechRecognition ||
         window.webkitSpeechRecognition;
 
-
     if (!SpeechRecognition) {
-
         alert(
             "Voice input is not supported in this browser. Please use Google Chrome."
         );
-
         return;
     }
-
 
     const recognition =
         new SpeechRecognition();
 
-
     recognition.lang =
         "en-IN";
-
 
     recognition.continuous =
         false;
 
-
     recognition.interimResults =
         false;
 
+    function getTargetInput() {
+        if (targetInputId) {
+            const el = document.getElementById(targetInputId);
+            if (el) return el;
+        }
+        if (document.activeElement && (document.activeElement.id === "message" || document.activeElement.id === "dashboard-message")) {
+            return document.activeElement;
+        }
+        const chatPage = document.getElementById("chat-page");
+        if (chatPage && chatPage.classList.contains("active")) {
+            return document.getElementById("message") || document.getElementById("dashboard-message");
+        }
+        return document.getElementById("dashboard-message") || document.getElementById("message");
+    }
 
     recognition.onstart =
         function() {
-
-            const input =
-                document.getElementById(
-                    "message"
-                );
-
-
+            const input = getTargetInput();
             if (input) {
-
-                input.placeholder =
-                    "Listening...";
+                input.placeholder = "Listening...";
             }
         };
 
-
     recognition.onresult =
         function(event) {
-
             const transcript =
                 event.results[0][0]
                     .transcript;
 
-
-            const input =
-                document.getElementById(
-                    "message"
-                );
-
-
+            const input = getTargetInput();
             if (input) {
-
-                input.value =
-                    transcript;
-
+                input.value = transcript;
                 input.focus();
             }
         };
@@ -1468,19 +1508,49 @@ document.addEventListener(
 function useChatSuggestion(text) {
     const messageInput = document.getElementById("message");
 
-    if (!messageInput) return;
+    if (messageInput) {
+        messageInput.value = text;
+    }
 
-    messageInput.value = text;
-
-    messageInput.focus();
-
-    messageInput.style.height = "auto";
-    messageInput.style.height =
-        Math.min(messageInput.scrollHeight, 140) + "px";
+    sendMessage(text);
 }
+
+function askQuickPrompt(text) {
+    const messageInput = document.getElementById("message");
+
+    if (messageInput) {
+        messageInput.value = text;
+    }
+
+    sendMessage(text);
+}
+
+function goToDashboardToAsk() {
+    if (typeof showPage === "function") {
+        showPage("dashboard");
+    }
+
+    setTimeout(() => {
+        const input = document.getElementById("message");
+        if (input) {
+            input.focus();
+            input.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }, 100);
+}
+
+// Auto-expand textarea on typing
+document.addEventListener("input", function (event) {
+    if (event.target && event.target.id === "message") {
+        event.target.style.height = "auto";
+        event.target.style.height = Math.min(event.target.scrollHeight, 140) + "px";
+    }
+});
 
 // Global window attachments
 window.useChatSuggestion = useChatSuggestion;
+window.askQuickPrompt = askQuickPrompt;
+window.goToDashboardToAsk = goToDashboardToAsk;
 window.hideChatWelcome = hideChatWelcome;
 window.showWelcomeScreen = showWelcomeScreen;
 window.sendMessage = sendMessage;
@@ -1501,5 +1571,6 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 });
+
 
 

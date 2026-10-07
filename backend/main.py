@@ -632,6 +632,83 @@ The answer must be the zero-based option index.
         )
 
 
+
+# =========================================================
+# YOUTUBE VIDEO ANALYZER
+# =========================================================
+
+@app.post("/youtube/analyze")
+def analyze_youtube_video(data: dict):
+    url = data.get("url", "")
+    title = data.get("title", "YouTube Educational Video")
+    language = data.get("language", "hinglish")
+    grade = data.get("grade", "12th")
+    subject = data.get("subject", "General")
+    content_type = data.get("content_type", "lesson")
+    focus = data.get("focus", "")
+
+    lang_instr = "Answer in simple Hinglish (natural Hindi + English student tone)." if language == "hinglish" else ("Answer in Hindi (Devanagari script)." if language == "hindi" else "Answer in clear, structured academic English.")
+
+    prompt = f"""
+You are Alpha, an expert AI Student Assistant and Video Tutor.
+Analyze this educational lecture and generate a complete study guide.
+
+Video Title: {title}
+Video URL: {url}
+Target Grade: {grade}
+Subject Area: {subject}
+Requested Format: {content_type}
+Specific Focus / Timestamp: {focus}
+
+Language Requirement:
+{lang_instr}
+
+Structure your response with:
+1. Executive Concept Summary
+2. Core Theory & Step-by-Step Breakdown
+3. High-Yield Exam Pro-Tips & Common Pitfalls
+4. Practice Multiple-Choice Questions (with answers & explanations)
+"""
+
+    try:
+        response = requests.post(
+            "http://127.0.0.1:11434/api/generate",
+            json={
+                "model": "llama3.2:1b",
+                "prompt": prompt,
+                "stream": False,
+                "options": {
+                    "temperature": 0.3,
+                    "num_predict": 850,
+                    "num_ctx": 2048
+                }
+            },
+            timeout=300
+        )
+        response.raise_for_status()
+        result = response.json()
+        return {
+            "success": True,
+            "analysis": result.get("response", "").strip()
+        }
+    except requests.exceptions.ConnectionError:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "success": False,
+                "error": "Ollama is not running."
+            }
+        )
+    except Exception as e:
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "error": str(e)
+            }
+        )
+
+
 # =========================================================
 # STUDY GOALS / PLAN
 # =========================================================

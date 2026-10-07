@@ -23,21 +23,21 @@
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
-    background: #2563EB;
+    background: #287A74;
     color: #FFFFFF;
     font-size: 13.5px;
     font-weight: 600;
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 4px 12px rgba(40, 122, 116, 0.25);
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .assignments-header-add-btn:hover {
-    background: #1D4ED8;
+    background: #1E615C;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 6px 16px rgba(40, 122, 116, 0.35);
 }
 
 .assignments-header-add-btn.small {
@@ -56,7 +56,7 @@
 
 .assignment-stat-card {
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #D0E5DF;
     border-radius: 14px;
     padding: 16px 18px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -66,7 +66,7 @@
 .assignment-stat-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-    border-color: #CBD5E1;
+    border-color: #A8D0C5;
 }
 
 .assign-stat-inner {
@@ -86,8 +86,8 @@
 }
 
 .bg-blue-subtle {
-    background: #EFF6FF;
-    color: #2563EB;
+    background: #EAF7F2;
+    color: #287A74;
 }
 
 .bg-amber-subtle {
@@ -96,8 +96,8 @@
 }
 
 .bg-emerald-subtle {
-    background: #ECFDF5;
-    color: #059669;
+    background: #EAF7F2;
+    color: #154541;
 }
 
 .bg-rose-subtle {
@@ -115,20 +115,20 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.6px;
-    color: #64748B;
+    color: #658481;
     margin-bottom: 2px;
 }
 
 .assign-stat-text .stat-kpi-number {
     font-size: 22px;
     font-weight: 800;
-    color: #0F172A;
+    color: #16302E;
     line-height: 1.15;
 }
 
 .assign-stat-text .stat-kpi-desc {
     font-size: 11px;
-    color: #94A3B8;
+    color: #7E9D99;
     margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
@@ -138,7 +138,7 @@
 /* Assignments Feed Card */
 .assignments-feed-card {
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #D0E5DF;
     border-radius: 16px;
     padding: 20px 24px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -151,7 +151,7 @@
     gap: 16px;
     margin-bottom: 20px;
     padding-bottom: 16px;
-    border-bottom: 1px solid #F1F5F9;
+    border-bottom: 1px solid #EAF7F2;
 }
 
 .feed-filters {
@@ -169,23 +169,23 @@
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
-    color: #64748B;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    color: #658481;
+    background: #EDF6F3;
+    border: 1px solid #D0E5DF;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .feed-filter-btn:hover {
-    color: #0F172A;
-    background: #F1F5F9;
-    border-color: #CBD5E1;
+    color: #16302E;
+    background: #EAF7F2;
+    border-color: #A8D0C5;
 }
 
 .feed-filter-btn.active {
-    background: #EFF6FF;
-    color: #2563EB;
-    border-color: #BFDBFE;
+    background: #EAF7F2;
+    color: #287A74;
+    border-color: #D0E5DF;
 }
 
 .feed-filter-btn .filter-count {
@@ -194,13 +194,13 @@
     font-size: 11px;
     font-weight: 700;
     border-radius: 999px;
-    background: #E2E8F0;
-    color: #475569;
+    background: #D0E5DF;
+    color: #375451;
 }
 
 .feed-filter-btn.active .filter-count {
-    background: #DBEAFE;
-    color: #1E40AF;
+    background: #FFF8B0;
+    color: #154541;
 }
 
 /* Assignments Cards Grid */
@@ -219,8 +219,8 @@
     justify-content: center;
     padding: 48px 24px;
     text-align: center;
-    background: #F8FAFC;
-    border: 2px dashed #E2E8F0;
+    background: #EDF6F3;
+    border: 2px dashed #D0E5DF;
     border-radius: 16px;
 }
 
@@ -232,13 +232,13 @@
 .assignments-empty-state h3 {
     font-size: 17px;
     font-weight: 700;
-    color: #1E293B;
+    color: #16302E;
     margin-bottom: 6px;
 }
 
 .assignments-empty-state p {
     font-size: 13px;
-    color: #64748B;
+    color: #658481;
     max-width: 400px;
     margin-bottom: 18px;
 }
@@ -246,7 +246,7 @@
 /* Single Assignment Card */
 .assignment-card {
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #D0E5DF;
     border-radius: 14px;
     padding: 18px 20px;
     display: flex;
@@ -260,16 +260,16 @@
 .assignment-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-    border-color: #CBD5E1;
+    border-color: #A8D0C5;
 }
 
 .assignment-card.is-completed {
-    background: #F8FAFC;
-    border-color: #E2E8F0;
+    background: #EDF6F3;
+    border-color: #D0E5DF;
 }
 
 .assignment-card.is-completed:hover {
-    border-color: #A7F3D0;
+    border-color: #AEEED3;
 }
 
 .assign-card-header {
@@ -290,8 +290,8 @@
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
-    background: #EFF6FF;
-    color: #2563EB;
+    background: #EAF7F2;
+    color: #287A74;
     border-radius: 6px;
     letter-spacing: 0.2px;
 }
@@ -300,8 +300,8 @@
     font-size: 11px;
     font-weight: 600;
     padding: 3px 8px;
-    background: #F1F5F9;
-    color: #475569;
+    background: #EAF7F2;
+    color: #375451;
     border-radius: 6px;
 }
 
@@ -314,8 +314,8 @@
 }
 
 .priority-normal {
-    background: #F1F5F9;
-    color: #64748B;
+    background: #EAF7F2;
+    color: #658481;
 }
 
 .priority-medium {
@@ -338,7 +338,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 2px solid #CBD5E1;
+    border: 2px solid #A8D0C5;
     background: #FFFFFF;
     display: flex;
     align-items: center;
@@ -350,13 +350,13 @@
 }
 
 .assign-quick-check-btn:hover {
-    border-color: #10B981;
-    background: #ECFDF5;
+    border-color: #287A74;
+    background: #EAF7F2;
 }
 
 .assign-quick-check-btn.checked {
-    background: #10B981;
-    border-color: #10B981;
+    background: #287A74;
+    border-color: #287A74;
     color: #FFFFFF;
 }
 
@@ -377,7 +377,7 @@
 .assign-card-title {
     font-size: 15.5px;
     font-weight: 700;
-    color: #0F172A;
+    color: #16302E;
     line-height: 1.35;
     margin: 0;
     transition: opacity 0.2s ease;
@@ -385,7 +385,7 @@
 
 .assign-card-title.title-done {
     text-decoration: line-through;
-    color: #64748B;
+    color: #658481;
     opacity: 0.75;
 }
 
@@ -428,24 +428,24 @@
 }
 
 .due-badge-normal {
-    background: #F1F5F9;
-    color: #475569;
+    background: #EAF7F2;
+    color: #375451;
 }
 
 .due-badge-done {
-    background: #ECFDF5;
-    color: #059669;
+    background: #EAF7F2;
+    color: #154541;
 }
 
 .assign-due-date-raw {
     font-size: 11.5px;
-    color: #94A3B8;
+    color: #7E9D99;
 }
 
 .assign-card-notes {
     font-size: 12.5px;
-    color: #475569;
-    background: #F8FAFC;
+    color: #375451;
+    background: #EDF6F3;
     border: 1px solid #EDF2F7;
     border-radius: 8px;
     padding: 8px 11px;
@@ -470,7 +470,7 @@
 
 .assign-prog-label {
     font-weight: 600;
-    color: #64748B;
+    color: #658481;
 }
 
 .assign-prog-val-wrap {
@@ -481,7 +481,7 @@
 
 .assign-prog-val {
     font-weight: 700;
-    color: #0F172A;
+    color: #16302E;
 }
 
 .assign-status-text {
@@ -490,17 +490,17 @@
 }
 
 .assign-status-text.status-done {
-    color: #059669;
+    color: #154541;
 }
 
 .assign-status-text.status-active {
-    color: #2563EB;
+    color: #287A74;
 }
 
 .assign-prog-bar-track {
     width: 100%;
     height: 7px;
-    background: #E2E8F0;
+    background: #D0E5DF;
     border-radius: 999px;
     overflow: hidden;
 }
@@ -512,11 +512,11 @@
 }
 
 .progress-fill-blue {
-    background: linear-gradient(90deg, #3B82F6, #2563EB);
+    background: linear-gradient(90deg, #287A74, #287A74);
 }
 
 .progress-fill-green {
-    background: linear-gradient(90deg, #10B981, #059669);
+    background: linear-gradient(90deg, #287A74, #154541);
 }
 
 .progress-fill-amber {
@@ -538,27 +538,27 @@
     padding: 3px 8px;
     font-size: 11px;
     font-weight: 600;
-    color: #64748B;
-    background: #F1F5F9;
-    border: 1px solid #E2E8F0;
+    color: #658481;
+    background: #EAF7F2;
+    border: 1px solid #D0E5DF;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .prog-step-btn:hover {
-    background: #E2E8F0;
-    color: #0F172A;
+    background: #D0E5DF;
+    color: #16302E;
 }
 
 .prog-step-btn.full-btn {
-    background: #ECFDF5;
-    color: #059669;
-    border-color: #A7F3D0;
+    background: #EAF7F2;
+    color: #154541;
+    border-color: #AEEED3;
 }
 
 .prog-step-btn.full-btn:hover {
-    background: #D1FAE5;
+    background: #AEEED3;
     color: #047857;
 }
 
@@ -569,7 +569,7 @@
     justify-content: space-between;
     gap: 8px;
     padding-top: 10px;
-    border-top: 1px solid #F1F5F9;
+    border-top: 1px solid #EAF7F2;
     margin-top: 2px;
 }
 
@@ -581,29 +581,29 @@
     font-weight: 600;
     padding: 5px 10px;
     border-radius: 8px;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #D0E5DF;
     background: #FFFFFF;
-    color: #475569;
+    color: #375451;
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .assign-action-btn:hover {
-    background: #F8FAFC;
-    color: #0F172A;
-    border-color: #CBD5E1;
+    background: #EDF6F3;
+    color: #16302E;
+    border-color: #A8D0C5;
 }
 
 .assign-action-btn.alpha-btn {
-    background: #EFF6FF;
-    border-color: #BFDBFE;
-    color: #2563EB;
+    background: #EAF7F2;
+    border-color: #D0E5DF;
+    color: #287A74;
     font-weight: 700;
 }
 
 .assign-action-btn.alpha-btn:hover {
-    background: #DBEAFE;
-    color: #1D4ED8;
+    background: #FFF8B0;
+    color: #1E615C;
 }
 
 .assign-action-btn.alpha-btn span {
@@ -618,7 +618,7 @@
 }
 
 .assign-action-btn.delete-btn {
-    color: #94A3B8;
+    color: #7E9D99;
     padding: 5px 7px;
 }
 
@@ -650,16 +650,16 @@
 .slider-value-pill {
     font-size: 12px;
     font-weight: 700;
-    color: #2563EB;
-    background: #EFF6FF;
+    color: #287A74;
+    background: #EAF7F2;
     padding: 2px 8px;
     border-radius: 6px;
-    border: 1px solid #BFDBFE;
+    border: 1px solid #D0E5DF;
 }
 
 input[type="range"]#assignment-progress-slider {
     width: 100%;
-    accent-color: #2563EB;
+    accent-color: #287A74;
     cursor: pointer;
 }
 

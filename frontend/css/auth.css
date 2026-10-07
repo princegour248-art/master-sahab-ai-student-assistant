@@ -1,0 +1,886 @@
+/* =========================================================
+   ALPHA AI - AUTHENTICATION & USER PROFILE STYLES
+   File: frontend/css/auth.css
+   ========================================================= */
+
+/* =========================================================
+   1. DASHBOARD BOTTOM PROFILE PANEL (Interactive & Responsive)
+   ========================================================= */
+
+.student-profile-panel {
+    margin-top: 28px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #EDF6F3 100%);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 26px;
+    box-shadow: 0 4px 20px rgba(22, 48, 46, 0.05);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.student-profile-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #287A74 0%, #287A74 100%);
+    opacity: 0.85;
+    transition: width 0.3s ease;
+}
+
+/* Hover Effect: Card lifts up, glowing blue border, deeper shadow */
+.student-profile-panel:hover {
+    transform: translateY(-4px);
+    border-color: #287A74;
+    box-shadow: 0 16px 36px rgba(40, 122, 116, 0.14);
+    background: #FFFFFF;
+}
+
+.student-profile-panel:hover::before {
+    width: 7px;
+}
+
+.profile-card-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Avatar Wrapper */
+.profile-avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-avatar-display {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #EAF7F2 0%, #FFF8B0 100%);
+    border: 2px solid #D0E5DF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 4px 12px rgba(40, 122, 116, 0.12);
+    transition: transform 0.25s ease;
+}
+
+.student-profile-panel:hover .profile-avatar-display {
+    transform: scale(1.08) rotate(3deg);
+}
+
+/* Online Pulse Dot */
+.profile-online-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #287A74;
+    border: 2.5px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    animation: pulseStatus 2s infinite;
+}
+
+@keyframes pulseStatus {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Profile Details Column */
+.profile-details-column {
+    flex: 1;
+    min-width: 240px;
+}
+
+.profile-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.profile-title-row h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 750;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+.profile-badge-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+    border: 1px solid #D0E5DF;
+}
+
+.profile-auth-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.profile-auth-status.verified {
+    background: #EAF7F2;
+    color: #154541;
+    border: 1px solid #AEEED3;
+}
+
+.profile-auth-status.guest {
+    background: #FEF3C7;
+    color: #D97706;
+    border: 1px solid #FDE68A;
+}
+
+.profile-email-text {
+    margin: 2px 0 10px;
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.profile-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.profile-stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    box-shadow: 0 1px 3px rgba(22, 48, 46, 0.04);
+}
+
+.profile-stat-chip strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Action Arrow & Prompt */
+.profile-action-arrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.student-profile-panel:hover .profile-action-arrow {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px rgba(40, 122, 116, 0.25);
+}
+
+.student-profile-panel:hover .profile-action-arrow svg {
+    transform: translateX(3px);
+}
+
+.profile-action-arrow svg {
+    transition: transform 0.2s ease;
+}
+
+
+/* =========================================================
+   2. SIDEBAR PROFILE CARD (Sidebar Bottom)
+   ========================================================= */
+
+.sidebar-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.sidebar-profile-card:hover {
+    background: #FFF8B0;
+    border-color: #AEEED3;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(40, 122, 116, 0.1);
+}
+
+.sidebar-profile-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1.5px solid #D0E5DF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.sidebar-profile-info {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.3s ease, width 0.3s ease;
+}
+
+.sidebar:hover .sidebar-profile-info {
+    opacity: 1;
+    visibility: visible;
+    width: auto;
+    height: auto;
+}
+
+.sidebar-profile-info strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.sidebar-profile-info span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 1px;
+}
+
+
+/* =========================================================
+   3. STUDENT DETAILS DIALOG BOX & PROFILE MODAL STYLES
+   ========================================================= */
+
+.profile-modal-content {
+    max-width: 620px;
+    width: 95%;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 0;
+    background: #FFFFFF;
+    box-shadow: 0 20px 48px rgba(22, 48, 46, 0.2);
+}
+
+/* Dialog Header */
+.profile-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+}
+
+.dialog-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dialog-header-icon {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.dialog-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 750;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+}
+
+.dialog-subtitle {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Student Hero Banner Card */
+.profile-hero-banner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #EAF7F2 0%, #FFF8B0 100%);
+    border-bottom: 1px solid #D0E5DF;
+}
+
+.profile-hero-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-hero-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(40, 122, 116, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+}
+
+.profile-hero-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #287A74;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    animation: pulseStatus 2s infinite;
+}
+
+.profile-hero-meta {
+    flex: 1;
+}
+
+.profile-hero-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+}
+
+.profile-hero-name-row h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+.profile-hero-email {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.profile-hero-badges-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.school-pill {
+    background: #FFFFFF !important;
+    color: var(--text-secondary) !important;
+    border-color: #A8D0C5 !important;
+}
+
+.profile-modal-joined {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+/* Dialog Navigation Tabs */
+.profile-tabs-nav {
+    display: flex;
+    background: #EDF6F3;
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    gap: 6px;
+}
+
+.profile-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.profile-tab-btn:hover {
+    color: var(--primary);
+    background: #EAF7F2;
+}
+
+.profile-tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: #FFFFFF;
+}
+
+/* Tab Content Panels */
+.profile-tab-content {
+    padding: 22px 24px;
+}
+
+/* Student Detailed Info Cards Grid */
+.student-info-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.student-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+.student-info-card:hover {
+    border-color: #D0E5DF;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(40, 122, 116, 0.06);
+}
+
+.student-info-card.full-span {
+    grid-column: 1 / -1;
+}
+
+.info-card-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.info-card-content label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 3px;
+}
+
+.info-card-content strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.detail-bio-text {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Actions Footer in Details View */
+.profile-dialog-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+}
+
+.actions-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Account Switch Panel */
+.account-switch-card {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.account-current-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.account-icon-wrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #FFF8B0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.account-current-status h4 {
+    margin: 0 0 3px;
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--text-primary);
+}
+
+.account-current-status p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.account-switch-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.account-switch-buttons button {
+    width: 100%;
+    padding: 12px;
+    font-size: 13.5px;
+    justify-content: center;
+}
+
+/* Avatar Picker Grid */
+.avatar-picker-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.avatar-picker-grid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.profile-avatar-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profile-avatar-option:hover {
+    transform: scale(1.1);
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.profile-avatar-option.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(40, 122, 116, 0.25);
+}
+
+/* Academic Stats 3-Grid */
+.profile-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.profile-stat-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.profile-stat-box span {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.profile-stat-box strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+
+/* =========================================================
+   4. AUTHENTICATION (LOGIN / SIGNUP) MODAL
+   ========================================================= */
+
+.auth-modal-content {
+    max-width: 440px;
+    width: 95%;
+    border-radius: 20px;
+}
+
+.auth-tabs-header {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: #EDF6F3;
+    border-radius: 20px 20px 0 0;
+}
+
+.auth-tab-btn {
+    flex: 1;
+    padding: 15px 12px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-bottom: 2.5px solid transparent;
+}
+
+.auth-tab-btn.active {
+    color: var(--primary);
+    background: #FFFFFF;
+    border-bottom-color: var(--primary);
+}
+
+.auth-error-banner {
+    display: none;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background: #FEE2E2;
+    color: #DC2626;
+    border: 1px solid #FCA5A5;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-switch-prompt {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.auth-switch-prompt a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* Password Toggle and Form Options */
+.input-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-password-wrap input {
+    width: 100%;
+    padding-right: 42px !important;
+}
+
+.btn-toggle-pwd {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light, #6B7280);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: color 0.2s ease;
+}
+
+.btn-toggle-pwd:hover,
+.btn-toggle-pwd.visible {
+    color: #287A74;
+}
+
+.form-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0 6px;
+    font-size: 13px;
+    color: var(--text-secondary, #154541);
+}
+
+.remember-me-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    font-weight: 500;
+    user-select: none;
+}
+
+.remember-me-label input[type="checkbox"] {
+    accent-color: #287A74;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.forgot-password-link {
+    color: #287A74;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+    color: #1E615C;
+    text-decoration: underline;
+}
+
+/* Auth modal theme harmony */
+#auth-modal .auth-tab-btn.active {
+    color: #1E615C;
+    border-bottom-color: #287A74;
+}
+
+#auth-modal .btn-save {
+    background: #287A74;
+    border-color: #55A9A0;
+    box-shadow: 0 4px 14px rgba(40, 122, 116, 0.25);
+    transition: all 0.2s ease;
+}
+
+#auth-modal .btn-save:hover {
+    background: #55A9A0;
+    transform: translateY(-1px);
+}
+
+#auth-modal .auth-switch-prompt a {
+    color: #287A74;
+}
+
+.btn-logout-danger {
+    padding: 9px 18px;
+    background: #FEE2E2;
+    color: #DC2626;
+    border: 1.5px solid #FCA5A5;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-logout-danger:hover {
+    background: #DC2626;
+    color: #FFFFFF;
+    border-color: #DC2626;
+}
+
+
+/* =========================================================
+   5. RESPONSIVENESS (Mobile & Tablet Support)
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .student-profile-panel {
+        padding: 16px;
+    }
+
+    .profile-card-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .profile-action-arrow {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .profile-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   6. MODAL & APP DISPLAY HELPERS
+   ========================================================= */
+
+
+#auth-modal {
+    z-index: 2500 !important;
+}
+
+/* Universal modal visibility fix */
+.modal.active,
+.modal.show {
+    display: flex !important;
+}
+
+.app-container.app-hidden {
+    display: none !important;
+}
