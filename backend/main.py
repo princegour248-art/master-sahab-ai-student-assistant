@@ -9,38 +9,14 @@ import json
 import os
 
 from dotenv import load_dotenv
-from supabase import create_client, Client
 from uuid import UUID, uuid4
-
-
-# =========================================================
-# SUPABASE CONFIGURATION
-# =========================================================
 
 load_dotenv()
 
-SUPABASE_URL = os.getenv("SUPABASE_URL")
-
-# IMPORTANT:
-# Secret key is used ONLY on backend.
-# Never put this key inside frontend JavaScript.
-SUPABASE_KEY = os.getenv("SUPABASE_SECRET_KEY")
-
-supabase: Client | None = None
-
-if SUPABASE_URL and SUPABASE_KEY:
-    try:
-        supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
-        print("Supabase connected successfully.")
-    except Exception as e:
-        print(f"Supabase connection error: {e}")
-else:
-    print("Supabase environment variables are missing.")
 
 
-# =========================================================
 # FASTAPI APP
-# =========================================================
+
 
 app = FastAPI(
     title="Alpha",
@@ -49,9 +25,9 @@ app = FastAPI(
 )
 
 
-# =========================================================
+
 # CORS
-# =========================================================
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -65,9 +41,9 @@ app.add_middleware(
 )
 
 
-# =========================================================
+
 # DATA MODELS
-# =========================================================
+
 
 class ChatMessage(BaseModel):
     role: str
@@ -84,21 +60,20 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list)
 
 
-# =========================================================
+
 # ROOT ENDPOINT
-# =========================================================
+
 
 @app.get("/")
 def root():
     return {
-        "message": "Alpha is running!",
-        "supabase": supabase is not None
+        "message": "Alpha is running!"
     }
 
 
-# =========================================================
+
 # LANGUAGE DETECTION
-# =========================================================
+
 
 def detect_language(text: str) -> str:
 
@@ -153,86 +128,22 @@ def detect_language(text: str) -> str:
     return "english"
 
 
-# =========================================================
-# SAVE CHAT HISTORY TO SUPABASE
-# =========================================================
+# CHAT HISTORY
 
-def save_chat_history(
-    user_id: UUID,
-    message: str,
-    response: str
-):
-
-    if not supabase:
-        print("Supabase is not connected. Chat history not saved.")
-        return
-
-    try:
-
-        supabase.table("chat_history").insert({
-            "user_id": str(user_id),
-            "message": message,
-            "response": response
-        }).execute()
-
-        print("Chat history saved to Supabase.")
-
-    except Exception as e:
-
-        # Do not break AI chat if Supabase has an issue.
-        print(f"Supabase save error: {e}")
-
-
-# =========================================================
-# GET CHAT HISTORY
-# =========================================================
 
 @app.get("/chat/history/{user_id}")
 def get_chat_history(user_id: UUID):
-
-    if not supabase:
-        return JSONResponse(
-            status_code=503,
-            content={
-                "success": False,
-                "error": "Supabase is not connected."
-            }
-        )
-
-    try:
-
-        result = (
-            supabase
-            .table("chat_history")
-            .select("id,user_id,message,response,created_at")
-            .eq("user_id", str(user_id))
-            .order("created_at", desc=False)
-            .execute()
-        )
-
-        return JSONResponse(
-            content={
-                "success": True,
-                "history": result.data or []
-            }
-        )
-
-    except Exception as e:
-
-        print(f"Supabase history fetch error: {e}")
-
-        return JSONResponse(
-            status_code=500,
-            content={
-                "success": False,
-                "error": str(e)
-            }
-        )
+    return JSONResponse(
+        content={
+            "success": True,
+            "history": []
+        }
+    )
 
 
-# =========================================================
+
 # OLLAMA STREAMING
-# =========================================================
+
 
 def generate_stream(
     message: str,
@@ -242,9 +153,9 @@ def generate_stream(
 
     language = detect_language(message)
 
-    # -----------------------------------------------------
+  
     # LANGUAGE INSTRUCTION
-    # -----------------------------------------------------
+   
 
     if language == "hindi":
 
@@ -270,9 +181,9 @@ Keep the explanation clear and student-friendly.
 """
 
 
-    # -----------------------------------------------------
+   
     # SYSTEM / TUTOR PROMPT
-    # -----------------------------------------------------
+  
 
     system_prompt = f"""
 You are Alpha, an AI Student Assistant.
@@ -295,9 +206,8 @@ Rules:
 """
 
 
-    # -----------------------------------------------------
     # BUILD CONVERSATION
-    # -----------------------------------------------------
+   
 
     conversation = [
         {
@@ -328,9 +238,9 @@ Rules:
     })
 
 
-    # -----------------------------------------------------
+  
     # CREATE OLLAMA PROMPT
-    # -----------------------------------------------------
+  
 
     prompt_parts = []
 
@@ -349,9 +259,9 @@ Rules:
     final_prompt += "\n\nASSISTANT:\n"
 
 
-    # -----------------------------------------------------
+  
     # OLLAMA REQUEST
-    # -----------------------------------------------------
+   
 
     ollama_url = "http://127.0.0.1:11434/api/generate"
 
@@ -412,16 +322,6 @@ Rules:
 
                 if data.get("done"):
 
-                    # Save complete conversation
-                    if full_response.strip():
-
-                        save_chat_history(
-                            user_id,
-                            message,
-                            full_response.strip()
-                        )
-
-
                     # Tell frontend that response is complete
                     yield json.dumps({
                         "response": "",
@@ -470,9 +370,8 @@ Rules:
         }) + "\n"
 
 
-# =========================================================
 # CHAT ENDPOINT
-# =========================================================
+
 
 @app.post("/chat")
 def chat(request: ChatRequest):
@@ -502,9 +401,9 @@ def chat(request: ChatRequest):
     )
 
 
-# =========================================================
+
 # QUIZ GENERATOR
-# =========================================================
+
 
 @app.post("/quiz/generate")
 def generate_quiz(data: dict):
@@ -633,9 +532,9 @@ The answer must be the zero-based option index.
 
 
 
-# =========================================================
+
 # YOUTUBE VIDEO ANALYZER
-# =========================================================
+
 
 @app.post("/youtube/analyze")
 def analyze_youtube_video(data: dict):
@@ -709,9 +608,9 @@ Structure your response with:
         )
 
 
-# =========================================================
+
 # STUDY GOALS / PLAN
-# =========================================================
+
 
 @app.post("/goals/plan")
 def create_study_plan(data: dict):
@@ -785,9 +684,9 @@ Keep it realistic and easy to follow.
         )
 
 
-# =========================================================
+
 # ACADEMIC PROGRESS AUDIT
-# =========================================================
+
 
 @app.post("/progress/audit")
 def progress_audit(data: dict):

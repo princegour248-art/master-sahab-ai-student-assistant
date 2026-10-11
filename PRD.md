@@ -61,9 +61,8 @@ Is project me use huye sabhi tools aur unke chune jane ke thos kaaran:
 * **Pydantic**: Request payloads aur data validation ko strictly enforce karta hai taaki server kabhi invalid data se crash na ho.
 * **StreamingResponse**: FastAPI ka response handler jo AI ke ek-ek shabd (token) ko live screen par NDJSON format me stream karta hai.
 
-### 5.3. Database Aur Persistence Layer
-* **Supabase (Cloud PostgreSQL)**: Student ki chat history ko secure cloud me save karne ke liye use hota hai taaki device band hone par bhi purana conversation gayab na ho.
-* **Browser LocalStorage**: Client-side offline cache hai jisse student ka time-table, homework aur goals internet band hone par bhi bina kisi delay ke 0 millisecond me open ho jate hain.
+### 5.3. Persistence & Local Storage Layer
+* **Browser LocalStorage**: Client-side reliable storage system jisse student ki chat history, time-table, homework aur goals 0ms delay me open ho jate hain, bina kisi external cloud database par nirbhar huye.
 
 ### 5.4. Frontend Engineering
 * **Vanilla HTML5 & CSS3**: Pure zero-dependency layout jo instant load hota hai aur React jaise heavy node_modules ke bloat se bachta hai.
@@ -91,14 +90,13 @@ Is project me use huye sabhi tools aur unke chune jane ke thos kaaran:
 
 ---
 
-## 7. 🗄️ Database Tables Ka Structure (Supabase)
+## 7. 🗄️ Data Storage Ka Structure (Local Persistence)
 
-### Table: `chat_history`
-* `id` (BigInt, Primary Key): Har message ka unique serial number.
-* `user_id` (UUID): Har student ka secret session identifier taaki do alag students ki chat mix na ho.
-* `message` (Text): Student dwara type kiya gaya sawaal.
-* `response` (Text): AI dwara diya gaya poora jawab.
-* `created_at` (Timestamp): Message create hone ki exact date aur time.
+### Storage Schema: `master_sahab_chat_history`
+* `id` (String): Har conversation session ka unique identifier.
+* `role` (String): Message sender (`user` ya `assistant`).
+* `text` / `content` (String): Student ya AI ka message content.
+* `timestamp` (String/Date): Message create hone ki date aur time.
 
 ---
 

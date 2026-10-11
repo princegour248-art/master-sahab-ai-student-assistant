@@ -15,8 +15,8 @@ Alpha AI ko ek **4-Tier Decoupled Architecture** ke siddhant par design kiya gay
 3. **Inference Layer (Local AI Ollama Engine)**:
    Yeh machine ke local port `11434` par chalne wala self-hosted AI engine hai. Yeh Meta ke **Llama 3.2 (1B)** model ko execute karta hai aur tokens generate karke backend ko lautaata hai.
 
-4. **Persistence Layer (Hybrid Storage System)**:
-   Yeh do hisson me kaam karta hai. Cloud ke upar **Supabase (PostgreSQL)** student ki chat history aur persistent logs ko save karta hai, jabki client browser ke andar **LocalStorage** immediate speed aur offline caching sambhalta hai.
+4. **Persistence Layer (Local Storage System)**:
+   Client browser ke andar **LocalStorage** ke jariye student ki chat history, subjects, homework aur learning records securely aur locally persist hote hain, jisse 0ms instant speed aur offline privacy milti hai bina kisi external cloud database ke.
 
 ---
 
@@ -36,8 +36,8 @@ Jab bhi koi student chat box me sawaal type karke `Send` button dabata hai, toh 
 * **Step 4 - Live Token Streaming (Typewriter Effect)**:
   Ollama jaise-jaise ek-ek shabd (token) generate karta hai, FastAPI ka `StreamingResponse` use receive karke turant browser ko NDJSON (Newline Delimited JSON) line ke roop me aage forward karta hai. Frontend par `chat.js` ka stream reader in tokens ko continuously message bubble me append karta rehta hai aur ek blue blinking cursor dikhata hai. Isse screen freeze nahi hoti aur ChatGPT jaisa real-time typing effect milta hai.
 
-* **Step 5 - Non-Blocking Background Save**:
-  Jab stream khatam ho jaati hai, tab FastAPI backend background me asynchronously poore conversation ko Supabase ki `chat_history` table me insert kar deta hai. Agar Supabase disconnect bhi ho, tab bhi student ka chat session smoothly complete hota hai.
+* **Step 5 - Client-Side History Persistence**:
+  Jab stream complete hoti hai, frontend controller completed conversation ko browser ke `LocalStorage` me update kar deta hai. Isse conversation instant aur offline-ready rehta hai bina kisi cloud delay ke.
 
 ---
 
@@ -91,8 +91,8 @@ Student ka data browser aur cloud ke beech balance banakar save kiya jata hai:
 * **Instant Offline Speed (LocalStorage)**:
   Jab bhi student koi task complete tick karta hai, subject add karta hai, ya naya goal banata hai, toh pehle yeh data turant browser ke `LocalStorage` me update hota hai. Iska faayda yeh hai ki UI par 0 millisecond ka delay rehta hai aur internet slow hone par bhi buttons smoothly chalte hain.
 
-* **Permanent Cloud Sync (Supabase PostgreSQL)**:
-  Important records aur complete AI chat logs Supabase cloud database me sync hote hain. Isse student agar computer restart kare ya doosre browser me login kare, toh uska purana academic record safely wapis load ho jata hai.
+* **Reliable Local Persistence (LocalStorage & Isolated Storage)**:
+  Student ka har ek interaction, completed goals, flashcard ratings aur conversation history browser ke safe client storage me persist hota hai. Isse page refresh ya restart hone par bhi student ka academic record smoothly restore hota hai bina kisi external cloud database par nirbhar huye.
 
 ---
 
@@ -100,9 +100,9 @@ Student ka data browser aur cloud ke beech balance banakar save kiya jata hai:
 
 Backend dwara provide kiye jane wale sabhi active API routes:
 
-* `GET /`: Health check endpoint jo batata hai ki server chal raha hai aur Supabase se connected hai ya nahi.
+* `GET /`: Health check endpoint jo batata hai ki server smoothly chal raha hai.
 * `POST /chat`: Core streaming endpoint jo student ka prompt lekar live typewriter tokens stream karta hai.
-* `GET /chat/history/{user_id}`: Diye gaye student UUID ke purane saved conversations ko Supabase se fetch karke deta hai.
+* `GET /chat/history/{user_id}`: Backward-compatible endpoint jo client ke purane chat records ka clean array return karta hai.
 * `POST /quiz/generate`: Kisi bhi subject aur topic ke upar 5 MCQs, unke options aur explanations ka JSON return karta hai.
 * `POST /goals/plan`: Exam date aur study hours ke hisab se daily routine timetable banata hai.
 * `POST /progress/audit`: Completed topics aur homework scores ko analyze karke academic report deta hai.
@@ -124,8 +124,8 @@ Alpha AI ka Flashcard System cognitive science ke **Active Recall** aur **Spaced
 
 ## 8. 🔒 Security, Isolation & Environment Protection
 
-* **Secret Keys Ki Suraksha**:
-  Supabase ki secret database key (`SUPABASE_SECRET_KEY`) sirf aur sirf `backend/.env` file me rehti hai. Is key ko kabhi bhi frontend ke kisi JavaScript code me nahi daala gaya hai taaki koi browser inspect karke database access na chura sake.
+* **Environment Protection & Isolation**:
+  Sensitive configuration backend environment (`.env`) ke andar rehti hai aur client frontend me koi bhi internal credential expose nahi hota. Isse application clean aur isolated rehti hai.
 
 * **CORS Origin Gatekeeper**:
   FastAPI server me strict CORS rules lagaye gaye hain jo sirf authorized local frontend addresses (`http://127.0.0.1:5500` aur `http://localhost:5500`) se aane wali requests ko allow karte hain aur unauthorized external access ko block kar dete hain.

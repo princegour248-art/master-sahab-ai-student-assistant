@@ -44,7 +44,6 @@ Project ko lightweight, fast aur stable rakhne ke liye sirf inhi verified librar
 * **Pydantic**: Data validation aur UUID management ke liye.
 * **Requests**: Local Ollama server (`http://127.0.0.1:11434`) par HTTP calls karne ke liye.
 * **Python-Dotenv**: `.env` file se secret keys safely read karne ke liye.
-* **Supabase-py**: Supabase cloud PostgreSQL se interact karne ke liye.
 * *Strict Ban*: Django, Celery ya Redis jaise heavy frameworks use nahi karne hain kyunki yeh local environment ko unnecessarily complex banate hain.
 
 ### 4.2. Frontend Technologies:
@@ -68,8 +67,8 @@ System me kisi bhi failure ke waqt application ko crash hone se bachane ke liye 
   Agar local machine par Ollama band hai, toh server crash hone ke badle HTTP 503 status ke sath friendly warning bhejega: *"Ollama is not running. Please start Ollama and try again."*
 * **Response Timeout Hone Par**:
   Agar local inference me 300 second se zyada ka time lage, toh request indefinitely hang nahi hogi, balki graceful timeout message bhej kar student ko retry karne ka option diya jayega.
-* **Supabase Cloud Disconnect Hone Par (Golden Rule)**:
-  Agar student ka internet band ho ya Supabase cloud database down ho jaye, tab bhi student ki live AI chat band nahi honi chahiye. Backend error ko console me log karega aur live streaming response bina kisi rukawat ke student ko screen par deliver karta rahega.
+* **Network Disconnect Hone Par**:
+  Agar student ka internet band ho jaye, tab bhi student ki local learning UI band nahi hogi. LocalStorage aur local AI endpoints bina kisi rukawat ke student ko responsive screen experience dete rahenge.
 * **Quiz JSON Parsing Errors**:
   Agar AI model JSON response ke upar aur niche markdown fences (` ```json ... ``` `) laga deta hai, toh backend pehle regex cleaner chala kar un fences ko strip karega aur fir clean JSON parse karega. Agar fir bhi JSON corrupt ho, toh fallback safe message return karega.
 
@@ -83,7 +82,7 @@ In physical boundaries ke andar hi project ko chalna hoga:
 * **Context Window Limit (`num_ctx`)**: Ollama request me context memory hamesha **1024 se 2048 tokens** ke beech constrained rahegi taaki CPU par load na pade.
 * **Token Predict Bounds (`num_predict`)**: Chatting ke liye maximum **350 tokens** aur quiz generation ke liye maximum **700 tokens** ki limit rahegi taaki responses crisp aur instant aate rahein.
 * **CORS Security Constraint**: FastAPI backend sirf aur sirf designated local ports (`http://localhost:5500` aur `http://127.0.0.1:5500`) ko allow karega.
-* **Secret Key Security**: `SUPABASE_SECRET_KEY` hamesha `backend/.env` me rahegi aur kisi bhi frontend JavaScript file me hardcode nahi ki jayegi.
+* **Environment Protection**: Backend environment secrets (`.env`) hamesha backend par isolated rahenge aur kisi bhi frontend JavaScript file me hardcode nahi kiye jayenge.
 
 ---
 

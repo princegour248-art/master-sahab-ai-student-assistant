@@ -39,7 +39,7 @@ frontend/
 │   └── modals.css                # Modal overlay, professional dialogs, 3D hardware-accelerated flip card stage
 │
 └── 📂 js/                        <-- ⚙️ Har section ka alag-alag Logic file
-    ├── config.js                 # API URL, Supabase/LocalStorage helpers, SVG icons
+    ├── config.js                 # API URL, LocalStorage helpers, SVG icons
     ├── navigation.js             # showPage() and active sidebar tab switching
     ├── dashboard.js              # Dashboard stats, Flashcard Active Recall engine, live preview & horizontal Quick Actions ribbon
     ├── chat.js                   # Alpha Assistant streaming response, multi-turn history, dual-composer input handling
