@@ -8,6 +8,10 @@ function showPage(pageId, button = null) {
         pageId = "assignments";
     }
 
+    if (pageId === "quick-actions") {
+        pageId = "tools";
+    }
+
     if (pageId === "goals") {
         pageId = "dashboard";
         setTimeout(() => {
@@ -55,6 +59,7 @@ function showPage(pageId, button = null) {
     } else {
         const correspondingBtn =
             document.querySelector(`.nav-item[onclick*="'${pageId}'"]`) ||
+            (pageId === "tools" ? (document.querySelector(`.nav-item[data-title="Tools"]`) || document.querySelector(`.nav-item[data-title="Quick Actions"]`)) : null) ||
             (pageId === "assignments" ? document.querySelector(`.nav-item[data-title="Workspace"]`) : null);
 
         if (correspondingBtn) {
@@ -115,6 +120,11 @@ function showPage(pageId, button = null) {
         typeof renderProgressPage === "function"
     ) {
         renderProgressPage();
+    }
+
+    // Tools & Quick Actions full screen page
+    if (pageId === "tools" || pageId === "quick-actions") {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 }
 

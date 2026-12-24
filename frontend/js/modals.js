@@ -12,6 +12,7 @@ document.addEventListener(
         const authModal = document.getElementById("auth-modal");
         const profileModal = document.getElementById("profile-modal");
         const timetableModal = document.getElementById("timetable-modal");
+        const flashcardModal = document.getElementById("flashcard-modal");
         const researchPaperModal = document.getElementById("research-paper-modal");
         const youtubeModal = document.getElementById("youtube-modal");
         const quizModal = document.getElementById("quiz-modal");
@@ -19,6 +20,7 @@ document.addEventListener(
         const conceptModal = document.getElementById("concept-modal");
         const actionRunnerModal = document.getElementById("action-runner-modal");
         const customActionModal = document.getElementById("custom-action-modal");
+        const alphaSolutionModal = document.getElementById("alpha-workspace-solution-modal");
 
         if (event.target === subjectModal && typeof closeSubjectModal === "function") {
             closeSubjectModal();
@@ -32,6 +34,10 @@ document.addEventListener(
             closeAssignmentModal();
         }
 
+        if (event.target === alphaSolutionModal && typeof closeAlphaSolutionModal === "function") {
+            closeAlphaSolutionModal();
+        }
+
         if (event.target === authModal && typeof closeAuthModal === "function") {
             closeAuthModal();
         }
@@ -42,6 +48,10 @@ document.addEventListener(
 
         if (event.target === timetableModal && typeof closeTimetableModal === "function") {
             closeTimetableModal();
+        }
+
+        if (event.target === flashcardModal && typeof closeFlashcardModal === "function") {
+            closeFlashcardModal();
         }
 
         if (event.target === researchPaperModal && typeof closeResearchPaperModal === "function") {
@@ -90,9 +100,11 @@ document.addEventListener(
         if (typeof closeSubjectModal === "function") closeSubjectModal();
         if (typeof closeSubjectDetails === "function") closeSubjectDetails();
         if (typeof closeAssignmentModal === "function") closeAssignmentModal();
+        if (typeof closeAlphaSolutionModal === "function") closeAlphaSolutionModal();
         if (typeof closeAuthModal === "function") closeAuthModal();
         if (typeof closeProfileModal === "function") closeProfileModal();
         if (typeof closeTimetableModal === "function") closeTimetableModal();
+        if (typeof closeFlashcardModal === "function") closeFlashcardModal();
         if (typeof closeResearchPaperModal === "function") closeResearchPaperModal();
         if (typeof closeYoutubeModal === "function") closeYoutubeModal();
         if (typeof closeQuizModal === "function") closeQuizModal();

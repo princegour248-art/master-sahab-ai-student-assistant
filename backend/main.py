@@ -759,3 +759,113 @@ Use simple student-friendly language.
                 "error": str(e)
             }
         )
+
+
+# =====================================================
+# WORKSPACE INTERACTIVE SOLVER (DO WITH ALPHA)
+# =====================================================
+
+@app.post("/workspace/solve")
+def solve_workspace_task(data: dict):
+    subject = data.get("subject", "General Academic")
+    topic = data.get("topic", "Homework & Problem Set")
+    question = data.get("question", "")
+    notes = data.get("notes", "")
+    attachments = data.get("attachments", [])
+    language = data.get("language", "")
+
+    # Auto-detect language if not explicitly provided
+    if not language:
+        combined_text = f"{question} {topic} {notes}"
+        language = detect_language(combined_text)
+
+    lang_instr = (
+        "Answer in simple, friendly Hinglish (natural mix of Hindi and English like a helpful peer tutor)."
+        if language == "hinglish"
+        else (
+            "Answer in clear Hindi using Devanagari script (सरल और स्पष्ट हिंदी भाषा)."
+            if language == "hindi"
+            else "Answer in clear, structured academic English with rigorous pedagogical clarity."
+        )
+    )
+
+    attachments_info = ""
+    if attachments:
+        file_names = [f.get("name", "Document") for f in attachments if isinstance(f, dict)]
+        if file_names:
+            attachments_info = f"\nAttached Student Materials ({len(file_names)} files): " + ", ".join(file_names)
+
+    prompt = f"""
+You are Alpha, an elite AI Academic Student Assistant and Workspace Problem Solver.
+A student has added a subject homework/assignment in their interactive workspace and asked for your step-by-step verified solution.
+
+Subject / Course: {subject}
+Topic / Problem Title: {topic}
+{attachments_info}
+Student's Noted Question(s) / Doubts:
+\"\"\"{question if question else 'Provide comprehensive step-by-step concept breakdown, solved examples, and core formulas for this topic.'}\"\"\"
+
+Teacher / Assignment Notes:
+\"\"\"{notes if notes else 'None provided.'}\"\"\"
+
+Language Instruction:
+{lang_instr}
+
+Please format your response clearly in structured Markdown with these exact sections:
+### 1. 🎯 Direct Executive Answer / Quick Takeaway
+(State the final concise answer, core formula, or primary thesis immediately so the student gets clarity)
+
+### 2. 📝 Step-by-Step Rigorous Solution & Proof
+(Break the problem down step-by-step: Step 1 Given Data & Setup, Step 2 Governing Mechanism, Step 3 Detailed Derivation/Calculation/Code, Step 4 Final Result)
+
+### 3. 📐 Key Formulas, Theorems & Definitions Used
+(List the exact governing laws, mathematical equations, or programming principles applied)
+
+### 4. ⚠️ Common Exam Traps & Mistakes to Avoid
+(Explain 2-3 common misconceptions or calculation traps students usually fall into on this exact problem)
+
+### 5. 💡 Real-World Analogy & Memory Anchor
+(Provide an intuitive everyday real-world analogy to make this concept unforgettable)
+"""
+
+    try:
+        response = requests.post(
+            "http://127.0.0.1:11434/api/generate",
+            json={
+                "model": "llama3.2:1b",
+                "prompt": prompt,
+                "stream": False,
+                "options": {
+                    "temperature": 0.25,
+                    "num_predict": 950,
+                    "num_ctx": 2048
+                }
+            },
+            timeout=300
+        )
+        response.raise_for_status()
+        result = response.json()
+
+        return {
+            "success": True,
+            "solution": result.get("response", "").strip(),
+            "language": language
+        }
+
+    except requests.exceptions.ConnectionError:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "success": False,
+                "error": "Ollama is not running."
+            }
+        )
+    except Exception as e:
+        print(f"Workspace solve error: {e}")
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "error": str(e)
+            }
+        )

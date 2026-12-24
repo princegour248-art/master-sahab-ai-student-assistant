@@ -32,10 +32,10 @@
 }
 
 .subject-search-box:focus-within {
-    border-color: #AEEED3;
+    border-color: #F4F4F6;
 
     box-shadow:
-        0 0 0 3px rgba(40, 122, 116, 0.08);
+        0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
 .subject-search-box span {
@@ -128,9 +128,9 @@
 .enhanced-subject-card:hover {
     transform: translateY(-4px);
 
-    border-color: #287A74;
+    border-color: #18181B;
 
-    box-shadow: 0 12px 28px rgba(40, 122, 116, 0.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
 }
 
 .enhanced-subject-card:focus-visible {
@@ -159,7 +159,7 @@
 
     background: var(--surface-soft);
 
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
 
     border-radius: 11px;
 
@@ -263,7 +263,7 @@
 
     overflow: hidden;
 
-    background: #D0E5DF;
+    background: #E4E4E7;
 
     border-radius: 20px;
 }
@@ -273,7 +273,7 @@
 
     height: 100%;
 
-    background: linear-gradient(90deg, #287A74, #287A74);
+    background: linear-gradient(90deg, #18181B, #18181B);
 
     border-radius: inherit;
 
@@ -398,7 +398,7 @@
 
     background: var(--surface-soft);
 
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
 
     border-radius: 11px;
 
@@ -465,9 +465,7 @@
     accent-color: var(--primary);
 }
 
-
-
-}/* =========================================================
+/* =========================================================
    SUBJECT DETAIL MODAL — PROFESSIONAL UI & STUDY HUB
    ========================================================= */
 
@@ -478,10 +476,10 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(22, 48, 46, 0.58);
+    background: rgba(0, 0, 0, 0.05);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    z-index: 2000;
+    z-index: 2500;
 }
 
 .subject-details-modal-overlay.show {
@@ -506,7 +504,7 @@
     background: #FFFFFF;
     border: 1px solid rgba(226, 232, 240, 0.95);
     border-radius: 20px;
-    box-shadow: 0 25px 60px -12px rgba(22, 48, 46, 0.25), 0 0 0 1px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
     overflow: hidden;
     animation: modalContentPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -536,7 +534,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 18px 24px;
-    border-bottom: 1px solid #D0E5DF;
+    border-bottom: 1px solid #E4E4E7;
     background: #FFFFFF;
     flex-shrink: 0;
     gap: 16px;
@@ -556,15 +554,15 @@
     font-weight: 800;
     letter-spacing: 0.9px;
     text-transform: uppercase;
-    color: #287A74;
+    color: #18181B;
 }
 
 .subject-modal-badge .badge-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #287A74;
-    box-shadow: 0 0 8px rgba(40, 122, 116, 0.6);
+    background: #18181B;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
 }
 
 .subject-modal-title {
@@ -574,7 +572,7 @@
     margin: 0;
     font-size: 20px;
     font-weight: 800;
-    color: #16302E;
+    color: #18181B;
     line-height: 1.25;
 }
 
@@ -595,18 +593,18 @@
     padding: 7px 13px;
     font-size: 12px;
     font-weight: 650;
-    color: #375451;
-    background: #EDF6F3;
-    border: 1px solid #D0E5DF;
+    color: #52525B;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .subject-header-btn:hover {
-    color: #287A74;
-    background: #EAF7F2;
-    border-color: #D0E5DF;
+    color: #18181B;
+    background: #F4F4F6;
+    border-color: #E4E4E7;
 }
 
 /* Modal Body */
@@ -617,16 +615,16 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
-    background: #EDF6F3;
+    background: #F2F2F5;
 }
 
 /* Hero Overview Card */
 .subject-hero-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 2px 8px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .subject-hero-top {
@@ -642,11 +640,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #EAF7F2 0%, #FFF8B0 100%);
-    border: 1px solid #D0E5DF;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 15px;
     font-size: 30px;
-    box-shadow: 0 4px 14px rgba(40, 122, 116, 0.12);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
 .subject-hero-info {
@@ -667,7 +665,7 @@
     margin: 0;
     font-size: 19px;
     font-weight: 750;
-    color: #16302E;
+    color: #18181B;
 }
 
 .subject-status-pill {
@@ -681,28 +679,28 @@
 }
 
 .subject-status-pill.completed {
-    background: #EAF7F2;
-    color: #154541;
-    border: 1px solid #AEEED3;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #F4F4F6;
 }
 
 .subject-status-pill.in-progress {
-    background: #EAF7F2;
-    color: #287A74;
-    border: 1px solid #D0E5DF;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #E4E4E7;
 }
 
 .subject-status-pill.not-started {
-    background: #EAF7F2;
-    color: #658481;
-    border: 1px solid #D0E5DF;
+    background: #F4F4F6;
+    color: #71717A;
+    border: 1px solid #E4E4E7;
 }
 
 .subject-hero-desc {
     margin: 0;
     font-size: 13px;
     line-height: 1.55;
-    color: #375451;
+    color: #52525B;
 }
 
 /* Quick Action Pills */
@@ -713,7 +711,7 @@
     flex-wrap: wrap;
     margin-top: 18px;
     padding-top: 16px;
-    border-top: 1px solid #EAF7F2;
+    border-top: 1px solid #F4F4F6;
 }
 
 .quick-action-pill {
@@ -730,13 +728,13 @@
 }
 
 .quick-action-pill.quiz-pill {
-    background: #EEF2FF;
-    color: #4F46E5;
-    border-color: #E0E7FF;
+    background: #EFF4FF;
+    color: #2563EB;
+    border-color: #DBEAFE;
 }
 
 .quick-action-pill.quiz-pill:hover {
-    background: #4F46E5;
+    background: #2563EB;
     color: #FFFFFF;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
@@ -756,25 +754,25 @@
 }
 
 .quick-action-pill.upload-pill {
-    background: #EDF6F3;
-    color: #375451;
-    border-color: #D0E5DF;
+    background: #F2F2F5;
+    color: #52525B;
+    border-color: #E4E4E7;
 }
 
 .quick-action-pill.upload-pill:hover {
-    background: #EAF7F2;
-    color: #287A74;
-    border-color: #D0E5DF;
+    background: #F4F4F6;
+    color: #18181B;
+    border-color: #E4E4E7;
     transform: translateY(-1px);
 }
 
 /* Progress & Stats Strip */
 .subject-stats-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 18px 20px;
-    box-shadow: 0 2px 8px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .subject-progress-header {
@@ -790,19 +788,19 @@
     gap: 7px;
     font-size: 12px;
     font-weight: 700;
-    color: #16302E;
+    color: #18181B;
 }
 
 .progress-percent-badge {
     font-size: 13px;
     font-weight: 800;
-    color: #287A74;
+    color: #18181B;
 }
 
 .subject-progress-track {
     width: 100%;
     height: 8px;
-    background: #D0E5DF;
+    background: #E4E4E7;
     border-radius: 99px;
     overflow: hidden;
     margin-bottom: 16px;
@@ -810,7 +808,7 @@
 
 .subject-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #287A74 0%, #287A74 100%);
+    background: linear-gradient(90deg, #18181B 0%, #18181B 100%);
     border-radius: 99px;
     transition: width 0.4s ease;
 }
@@ -826,8 +824,8 @@
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    background: #EDF6F3;
-    border: 1px solid #D0E5DF;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 10px;
 }
 
@@ -843,13 +841,13 @@
 .metric-details strong {
     font-size: 14px;
     font-weight: 750;
-    color: #16302E;
+    color: #18181B;
     line-height: 1.2;
 }
 
 .metric-details span {
     font-size: 10px;
-    color: #658481;
+    color: #71717A;
     font-weight: 600;
 }
 
@@ -862,10 +860,10 @@
 
 .subject-panel-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 18px;
-    box-shadow: 0 2px 8px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
 }
@@ -881,7 +879,7 @@
     gap: 12px;
     margin-bottom: 14px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #EAF7F2;
+    border-bottom: 1px solid #F4F4F6;
 }
 
 .panel-card-title {
@@ -898,21 +896,21 @@
     margin: 0;
     font-size: 14px;
     font-weight: 750;
-    color: #16302E;
+    color: #18181B;
 }
 
 .panel-card-subtitle {
     margin: 2px 0 0;
     font-size: 11px;
-    color: #658481;
+    color: #71717A;
 }
 
 .panel-count-tag {
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
-    background: #EAF7F2;
-    color: #287A74;
+    background: #F4F4F6;
+    color: #18181B;
     border-radius: 6px;
 }
 
@@ -931,8 +929,8 @@
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    background: #EDF6F3;
-    border: 1px solid #D0E5DF;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -940,8 +938,8 @@
 }
 
 .subject-topic-row:hover {
-    background: #EAF7F2;
-    border-color: #A8D0C5;
+    background: #F4F4F6;
+    border-color: #E4E4E7;
 }
 
 .subject-topic-row.is-completed {
@@ -952,7 +950,7 @@
 .subject-topic-checkbox {
     width: 17px;
     height: 17px;
-    accent-color: #287A74;
+    accent-color: #18181B;
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -960,13 +958,13 @@
 .topic-label-text {
     flex: 1;
     font-size: 12.5px;
-    color: #16302E;
+    color: #18181B;
     font-weight: 600;
     transition: all 0.2s ease;
 }
 
 .subject-topic-row.is-completed .topic-label-text {
-    color: #658481;
+    color: #71717A;
     text-decoration: line-through;
 }
 
@@ -983,8 +981,8 @@
 }
 
 .topic-state-badge.todo {
-    background: #EAF7F2;
-    color: #658481;
+    background: #F4F4F6;
+    color: #71717A;
 }
 
 /* Syllabus Units */
@@ -1002,17 +1000,17 @@
     align-items: flex-start;
     gap: 10px;
     padding: 10px 12px;
-    background: #EDF6F3;
-    border: 1px solid #D0E5DF;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 10px;
 }
 
 .syllabus-unit-badge {
     display: inline-block;
     padding: 3px 7px;
-    background: #EAF7F2;
-    border: 1px solid #FFF8B0;
-    color: #1E615C;
+    background: #F4F4F6;
+    border: 1px solid #F4F4F6;
+    color: #27272A;
     border-radius: 6px;
     font-size: 10px;
     font-weight: 750;
@@ -1022,7 +1020,7 @@
 
 .syllabus-unit-text {
     font-size: 12px;
-    color: #375451;
+    color: #52525B;
     font-weight: 600;
     line-height: 1.4;
 }
@@ -1036,17 +1034,17 @@
     font-size: 11px;
     font-weight: 650;
     border-radius: 8px;
-    border: 1px solid #D0E5DF;
-    background: #EDF6F3;
-    color: #375451;
+    border: 1px solid #E4E4E7;
+    background: #F2F2F5;
+    color: #52525B;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .material-upload-btn:hover {
-    background: #EAF7F2;
-    border-color: #D0E5DF;
-    color: #287A74;
+    background: #F4F4F6;
+    border-color: #E4E4E7;
+    color: #18181B;
 }
 
 .subject-materials-container {
@@ -1064,16 +1062,16 @@
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    background: #EDF6F3;
-    border: 1px solid #D0E5DF;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 10px;
     transition: all 0.2s ease;
 }
 
 .material-card-item:hover {
-    border-color: #A8D0C5;
+    border-color: #E4E4E7;
     background: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(22, 48, 46, 0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .material-card-icon {
@@ -1093,8 +1091,8 @@
 }
 
 .material-card-icon.img-type {
-    background: #EAF7F2;
-    color: #287A74;
+    background: #F4F4F6;
+    color: #18181B;
 }
 
 .material-card-info {
@@ -1105,7 +1103,7 @@
 .material-card-info strong {
     display: block;
     font-size: 12px;
-    color: #16302E;
+    color: #18181B;
     font-weight: 650;
     white-space: nowrap;
     overflow: hidden;
@@ -1115,7 +1113,7 @@
 .material-card-info span {
     display: block;
     font-size: 10px;
-    color: #658481;
+    color: #71717A;
     margin-top: 1px;
 }
 
@@ -1137,14 +1135,14 @@
     justify-content: center;
     cursor: pointer;
     font-size: 12px;
-    color: #658481;
+    color: #71717A;
     text-decoration: none;
     transition: all 0.2s ease;
 }
 
 .mat-action-btn:hover {
-    background: #D0E5DF;
-    color: #16302E;
+    background: #E4E4E7;
+    color: #18181B;
 }
 
 .mat-action-btn.delete:hover {
@@ -1155,8 +1153,8 @@
 .materials-empty-box {
     text-align: center;
     padding: 24px 16px;
-    background: #EDF6F3;
-    border: 1px dashed #A8D0C5;
+    background: #F2F2F5;
+    border: 1px dashed #E4E4E7;
     border-radius: 12px;
 }
 
@@ -1168,13 +1166,13 @@
 .materials-empty-text strong {
     display: block;
     font-size: 13px;
-    color: #375451;
+    color: #52525B;
     font-weight: 700;
 }
 
 .materials-empty-text p {
     font-size: 11px;
-    color: #658481;
+    color: #71717A;
     margin: 4px 0 12px;
 }
 
@@ -1188,8 +1186,8 @@
 .panel-empty-state {
     text-align: center;
     padding: 24px 14px;
-    background: #EDF6F3;
-    border: 1px dashed #A8D0C5;
+    background: #F2F2F5;
+    border: 1px dashed #E4E4E7;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -1204,7 +1202,7 @@
 .panel-empty-state p {
     margin: 0;
     font-size: 11.5px;
-    color: #658481;
+    color: #71717A;
 }
 
 /* Modal Footer */
@@ -1213,7 +1211,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 15px 24px;
-    border-top: 1px solid #D0E5DF;
+    border-top: 1px solid #E4E4E7;
     background: #FFFFFF;
     flex-shrink: 0;
     gap: 16px;
@@ -1224,7 +1222,7 @@
     align-items: center;
     gap: 7px;
     font-size: 12px;
-    color: #375451;
+    color: #52525B;
 }
 
 .modal-footer-btns {
@@ -1254,16 +1252,16 @@
     padding: 5px 11px;
     font-size: 11px;
     font-weight: 650;
-    color: #287A74;
-    background: #EAF7F2;
-    border: 1px solid #FFF8B0;
+    color: #18181B;
+    background: #F4F4F6;
+    border: 1px solid #F4F4F6;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .btn-subtle:hover {
-    background: #287A74;
+    background: #18181B;
     color: #FFFFFF;
 }
 
@@ -1273,7 +1271,7 @@
     bottom: 24px;
     right: 24px;
     padding: 12px 18px;
-    background: #16302E;
+    background: #18181B;
     color: #FFFFFF;
     font-size: 13px;
     font-weight: 600;

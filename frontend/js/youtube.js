@@ -36,12 +36,21 @@
         return match ? match[1] : null;
     }
 
+    let autoAnalyzeTimer = null;
+
     /**
      * Handles live input change in URL field
+     * Automatically triggers analysis once a valid YouTube link is detected
      */
-    async function handleYoutubeSectionUrlChange(url) {
+    async function handleYoutubeSectionUrlChange(url, autoAnalyze = false) {
+        if (autoAnalyzeTimer) {
+            clearTimeout(autoAnalyzeTimer);
+            autoAnalyzeTimer = null;
+        }
+
         if (!url) {
-            document.getElementById("yt-detected-video-card").style.display = "none";
+            const card = document.getElementById("yt-detected-video-card");
+            if (card) card.style.display = "none";
             youtubeState.videoId = "";
             youtubeState.videoUrl = "";
             return;
@@ -52,8 +61,27 @@
 
         if (videoId) {
             youtubeState.videoId = videoId;
-            showDetectedVideoPreview(videoId, url.trim());
+            await showDetectedVideoPreview(videoId, url.trim());
+            if (autoAnalyze) {
+                handleStartYoutubeAnalysis();
+            } else {
+                autoAnalyzeTimer = setTimeout(() => {
+                    handleStartYoutubeAnalysis();
+                }, 600);
+            }
         }
+    }
+
+    /**
+     * Paste event handler on the URL input
+     */
+    function handleYoutubeSectionPaste(event) {
+        setTimeout(() => {
+            const input = document.getElementById("yt-main-url-input");
+            if (input && input.value.trim()) {
+                handleYoutubeSectionUrlChange(input.value.trim(), true);
+            }
+        }, 50);
     }
 
     /**
@@ -126,6 +154,7 @@
         }
 
         if (targetSub) {
+            youtubeState.formalities.subject = targetSub;
             const btn = document.querySelector(`#yt-subject-pills button[data-val="${targetSub}"]`);
             if (btn) {
                 selectYoutubePill("subject", targetSub, btn);
@@ -134,7 +163,7 @@
     }
 
     /**
-     * Paste from clipboard into URL input
+     * Paste from clipboard into URL input and immediately analyze
      */
     async function handlePasteYoutubeSectionClipboard() {
         try {
@@ -143,9 +172,9 @@
                 const input = document.getElementById("yt-main-url-input");
                 if (input) {
                     input.value = text.trim();
-                    handleYoutubeSectionUrlChange(text.trim());
+                    handleYoutubeSectionUrlChange(text.trim(), true);
                     if (typeof showToast === "function") {
-                        showToast("Pasted YouTube link from clipboard!", "success");
+                        showToast("Link pasted! Analyzing video...", "info");
                     }
                 }
             }
@@ -211,6 +240,11 @@
      * Starts the AI Analysis Pipeline
      */
     async function handleStartYoutubeAnalysis() {
+        if (autoAnalyzeTimer) {
+            clearTimeout(autoAnalyzeTimer);
+            autoAnalyzeTimer = null;
+        }
+
         const urlInput = document.getElementById("yt-main-url-input");
         const rawUrl = urlInput ? urlInput.value.trim() : "";
 
@@ -231,7 +265,13 @@
             return;
         }
 
-        // Capture optional focus notes
+        // Apply smart defaults without requiring manual formalities
+        if (!youtubeState.formalities.language) youtubeState.formalities.language = "hinglish";
+        if (!youtubeState.formalities.grade) youtubeState.formalities.grade = "12th";
+        if (!youtubeState.formalities.subject) youtubeState.formalities.subject = "general";
+        if (!youtubeState.formalities.contentType) youtubeState.formalities.contentType = "lesson";
+
+        // Capture optional focus notes if field exists
         const focusInput = document.getElementById("yt-focus-input");
         youtubeState.formalities.focusNotes = focusInput ? focusInput.value.trim() : "";
 
@@ -250,10 +290,8 @@
         // Update Meta badge in toolbar
         const metaBadge = document.getElementById("yt-result-meta-badge");
         if (metaBadge) {
-            const langLabel = youtubeState.formalities.language.toUpperCase();
-            const gradeLabel = youtubeState.formalities.grade.toUpperCase();
-            const typeLabel = youtubeState.formalities.contentType.replace("_", " ").toUpperCase();
-            metaBadge.textContent = `${gradeLabel} • ${langLabel} • ${typeLabel}`;
+            const subName = (youtubeState.formalities.subject || "GENERAL").toUpperCase();
+            metaBadge.textContent = `${subName} • COMPLETE NOTES & PRACTICE QUIZ`;
         }
 
         // Multi-stage loading progress
@@ -263,9 +301,9 @@
 
         const stages = [
             { pct: "25%", title: "Connecting to Video Feed...", desc: `Analyzing lecture structure and transcripts for ${youtubeState.meta.title || "video"}...` },
-            { pct: "50%", title: "Calibrating Educational Depth...", desc: `Aligning concepts for Grade ${youtubeState.formalities.grade.toUpperCase()} and Subject ${youtubeState.formalities.subject.toUpperCase()}...` },
-            { pct: "75%", title: "Synthesizing Demanded Language...", desc: `Drafting explanation in ${youtubeState.formalities.language === 'hinglish' ? 'Simple Hinglish (Indian Student Tone)' : youtubeState.formalities.language === 'hindi' ? 'Hindi (हिंदी)' : 'Clean Academic English'}...` },
-            { pct: "95%", title: "Finalizing Study Modules...", desc: `Generating exam pro-tips, key formulas, and practice checkpoints...` }
+            { pct: "50%", title: "Synthesizing Core Concepts...", desc: `Extracting theoretical foundations, derivations, and key insights...` },
+            { pct: "75%", title: "Drafting Intuitive Explanations...", desc: `Creating student-friendly notes with real-world analogies...` },
+            { pct: "95%", title: "Finalizing Practice Quiz...", desc: `Generating exam pro-tips, key formulas, and practice checkpoints...` }
         ];
 
         for (let i = 0; i < stages.length; i++) {
@@ -287,7 +325,7 @@
         renderYoutubeStudyDocument(analysisData);
 
         if (typeof showToast === "function") {
-            showToast("Video explanation ready in " + (youtubeState.formalities.language === 'hinglish' ? 'Hinglish' : youtubeState.formalities.language === 'hindi' ? 'Hindi' : 'English') + "!", "success");
+            showToast("Video explanation & practice quiz ready!", "success");
         }
     }
 
@@ -324,7 +362,7 @@
 
         // LANGUAGE-SPECIFIC GENERATION LOGIC
         if (lang === "hinglish") {
-            intro = `Dosto, is YouTube lecture me <strong>${author}</strong> ne <em>"${topic}"</em> ke core concepts ko cover kiya hai. Alpha AI ne aapke liye is explanation ko <strong>Grade ${grade.toUpperCase()}</strong> aur <strong>${activeSubName}</strong> syllabus ke according prepare kiya hai taaki aap bina kisi confusion ke exam-ready revision kar sakein.`;
+            intro = `Dosto, is YouTube lecture me <strong>${author}</strong> ne <em>"${topic}"</em> ke core concepts ko cover kiya hai. Alpha ne aapke liye is explanation ko <strong>Grade ${grade.toUpperCase()}</strong> aur <strong>${activeSubName}</strong> syllabus ke according prepare kiya hai taaki aap bina kisi confusion ke exam-ready revision kar sakein.`;
 
             if (type === "quiz") {
                 overview = `Yahan 5 high-yield multiple-choice questions diye gaye hain jo is video ke critical concepts test karte hain. Har option par click karke aap apna score check kar sakte hain aur detailed step-by-step solution dekh sakte hain.`;
@@ -421,7 +459,7 @@
             ];
 
         } else if (lang === "hindi") {
-            intro = `नमस्ते विद्यार्थियों! इस शैक्षणिक वीडियो में <strong>${author}</strong> ने <em>"${topic}"</em> के महत्वपूर्ण सिद्धांतों को स्पष्ट किया है। Alpha AI ने इसे <strong>कक्षा ${grade.toUpperCase()}</strong> और <strong>${activeSubName}</strong> के पाठ्यक्रम के अनुसार तैयार किया है।`;
+            intro = `नमस्ते विद्यार्थियों! इस शैक्षणिक वीडियो में <strong>${author}</strong> ने <em>"${topic}"</em> के महत्वपूर्ण सिद्धांतों को स्पष्ट किया है। Alpha ने इसे <strong>कक्षा ${grade.toUpperCase()}</strong> और <strong>${activeSubName}</strong> के पाठ्यक्रम के अनुसार तैयार किया है।`;
 
             overview = `यहाँ व्याख्या, मुख्य सूत्र, परीक्षा हेतु विशेष सावधानियां और अभ्यास प्रश्न दिए गए हैं।`;
 
@@ -462,7 +500,7 @@
 
         } else {
             // ENGLISH
-            intro = `Welcome scholar. In this lecture, <strong>${author}</strong> meticulously examines <em>"${topic}"</em>. Alpha AI has structured this study guide calibrated for <strong>Grade Level ${grade.toUpperCase()}</strong> in <strong>${activeSubName}</strong>.`;
+            intro = `Welcome scholar. In this lecture, <strong>${author}</strong> meticulously examines <em>"${topic}"</em>. Alpha has structured this study guide calibrated for <strong>Grade Level ${grade.toUpperCase()}</strong> in <strong>${activeSubName}</strong>.`;
 
             if (type === "quiz") {
                 overview = `Below is a curated set of 5 high-yield multiple-choice questions testing core analytical takeaways from this video lecture. Click any option to verify your conceptual accuracy and review step-by-step rationales.`;
@@ -603,7 +641,7 @@
                 ${data.intro}
             </div>
 
-            <p style="font-size: 0.95rem; color: #375451; margin-bottom: 24px;">
+            <p style="font-size: 0.95rem; color: #52525B; margin-bottom: 24px;">
                 ${data.overview}
             </p>
         `;
@@ -627,18 +665,18 @@
 
         // Render Concept Sections
         if (data.formalities.contentType !== "quiz") {
-            html += `<h3 style="font-size: 1.25rem; font-weight: 800; color: #16302E; margin: 32px 0 16px 0;">📚 Step-by-Step Concept Breakdown</h3>`;
+            html += `<h3 style="font-size: 1.25rem; font-weight: 800; color: #18181B; margin: 32px 0 16px 0;">📚 Step-by-Step Concept Breakdown</h3>`;
 
             data.sections.forEach((sec, idx) => {
                 html += `
                     <div class="yt-concept-card">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                            <span style="font-size: 0.75rem; font-weight: 700; background: #EEF2FF; color: #4338CA; padding: 2px 8px; border-radius: 6px;">${sec.time}</span>
-                            <span style="font-size: 0.75rem; font-weight: 600; color: #7E9D99;">Module 0${idx + 1}</span>
+                            <span style="font-size: 0.75rem; font-weight: 700; background: #EFF4FF; color: #2563EB; padding: 2px 8px; border-radius: 6px;">${sec.time}</span>
+                            <span style="font-size: 0.75rem; font-weight: 600; color: #71717A;">Module 0${idx + 1}</span>
                         </div>
-                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #16302E; margin: 0 0 8px 0;">${escapeHtml(sec.title)}</h4>
-                        <p style="font-size: 0.92rem; color: #375451; line-height: 1.65; margin: 0 0 10px 0;">${sec.content}</p>
-                        ${sec.analogy ? `<div style="background: #EDF6F3; border-left: 3px solid #287A74; padding: 8px 12px; border-radius: 4px; font-size: 0.86rem; color: #16302E;">${sec.analogy}</div>` : ''}
+                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #18181B; margin: 0 0 8px 0;">${escapeHtml(sec.title)}</h4>
+                        <p style="font-size: 0.92rem; color: #52525B; line-height: 1.65; margin: 0 0 10px 0;">${sec.content}</p>
+                        ${sec.analogy ? `<div style="background: #F2F2F5; border-left: 3px solid #18181B; padding: 8px 12px; border-radius: 4px; font-size: 0.86rem; color: #18181B;">${sec.analogy}</div>` : ''}
                     </div>
                 `;
             });
@@ -647,22 +685,22 @@
         // Render Formula Table if requested
         if (data.formalities.contentType === "formulas" || data.formalities.contentType === "lesson") {
             html += `
-                <h3 style="font-size: 1.25rem; font-weight: 800; color: #16302E; margin: 32px 0 16px 0;">📐 Key Formulas & Terminology Cheatsheet</h3>
+                <h3 style="font-size: 1.25rem; font-weight: 800; color: #18181B; margin: 32px 0 16px 0;">📐 Key Formulas & Terminology Cheatsheet</h3>
                 <div style="overflow-x: auto; margin-bottom: 24px;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #ffffff; border: 1px solid #D0E5DF; border-radius: 8px; overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #ffffff; border: 1px solid #E4E4E7; border-radius: 8px; overflow: hidden;">
                         <thead>
-                            <tr style="background: #EDF6F3; border-bottom: 1.5px solid #A8D0C5; text-align: left;">
-                                <th style="padding: 10px 14px; font-weight: 700; color: #16302E;">Concept / Term</th>
-                                <th style="padding: 10px 14px; font-weight: 700; color: #16302E;">Formula / Representation</th>
-                                <th style="padding: 10px 14px; font-weight: 700; color: #16302E;">Significance & Boundary</th>
+                            <tr style="background: #F2F2F5; border-bottom: 1.5px solid #E4E4E7; text-align: left;">
+                                <th style="padding: 10px 14px; font-weight: 700; color: #18181B;">Concept / Term</th>
+                                <th style="padding: 10px 14px; font-weight: 700; color: #18181B;">Formula / Representation</th>
+                                <th style="padding: 10px 14px; font-weight: 700; color: #18181B;">Significance & Boundary</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${data.formulaTable.map((f, i) => `
-                                <tr style="border-bottom: 1px solid #EAF7F2; ${i % 2 === 1 ? 'background: #fafbfc;' : ''}">
-                                    <td style="padding: 10px 14px; font-weight: 600; color: #16302E;">${f.term}</td>
-                                    <td style="padding: 10px 14px; font-family: monospace; color: #BE123C; background: #FFF1F2; border-radius: 4px;">${escapeHtml(f.eq)}</td>
-                                    <td style="padding: 10px 14px; color: #375451;">${f.desc} (${f.unit})</td>
+                                <tr style="border-bottom: 1px solid #F4F4F6; ${i % 2 === 1 ? 'background: #fafbfc;' : ''}">
+                                    <td style="padding: 10px 14px; font-weight: 600; color: #18181B;">${f.term}</td>
+                                    <td style="padding: 10px 14px; font-family: monospace; color: #18181B; background: #F4F4F6; border-radius: 4px;">${escapeHtml(f.eq)}</td>
+                                    <td style="padding: 10px 14px; color: #52525B;">${f.desc} (${f.unit})</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -674,10 +712,10 @@
         // If not quiz mode, provide a mini practice check at bottom
         if (data.formalities.contentType !== "quiz" && data.quiz && data.quiz.length > 0) {
             html += `
-                <div style="margin-top: 36px; padding-top: 24px; border-top: 2px dashed #D0E5DF;">
+                <div style="margin-top: 36px; padding-top: 24px; border-top: 2px dashed #E4E4E7;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-                        <h3 style="font-size: 1.2rem; font-weight: 800; color: #16302E; margin: 0;">🎯 Quick Comprehension Check</h3>
-                        <span style="font-size: 0.8rem; color: #658481;">Test your understanding of this video</span>
+                        <h3 style="font-size: 1.2rem; font-weight: 800; color: #18181B; margin: 0;">🎯 Quick Comprehension Check</h3>
+                        <span style="font-size: 0.8rem; color: #71717A;">Test your understanding of this video</span>
                     </div>
                     ${renderInteractiveQuizBlock(data.quiz.slice(0, 3))}
                 </div>
@@ -783,11 +821,11 @@
 
             let answer = "";
             if (lang === "hinglish") {
-                answer = `<strong>🤖 Alpha AI Answer:</strong><br>Aapka doubt <em>"${escapeHtml(query)}"</em> bahut important hai! Is lecture me mentor ne explain kiya hai ki jab hum <strong>${escapeHtml(topic)}</strong> ki boundary conditions ko analyze karte hain, toh core intuition ye hai ki fundamental laws constant rehte hain. Isko aise samjhein: jab bhi aap parameter badhayenge, system counter-balance produce karta hai taaki equilibrium bana rahe.`;
+                answer = `<strong>🤖 Alpha Answer:</strong><br>Aapka doubt <em>"${escapeHtml(query)}"</em> bahut important hai! Is lecture me mentor ne explain kiya hai ki jab hum <strong>${escapeHtml(topic)}</strong> ki boundary conditions ko analyze karte hain, toh core intuition ye hai ki fundamental laws constant rehte hain. Isko aise samjhein: jab bhi aap parameter badhayenge, system counter-balance produce karta hai taaki equilibrium bana rahe.`;
             } else if (lang === "hindi") {
-                answer = `<strong>🤖 Alpha AI उत्तर:</strong><br>आपका प्रश्न <em>"${escapeHtml(query)}"</em> अवधारणा को स्पष्ट करने हेतु महत्वपूर्ण है। व्याख्यान के अनुसार इस अवस्था में संतुलन स्थापित करने के लिए आंतरिक बल स्वतः समायोजित होते हैं।`;
+                answer = `<strong>🤖 Alpha उत्तर:</strong><br>आपका प्रश्न <em>"${escapeHtml(query)}"</em> अवधारणा को स्पष्ट करने हेतु महत्वपूर्ण है। व्याख्यान के अनुसार इस अवस्था में संतुलन स्थापित करने के लिए आंतरिक बल स्वतः समायोजित होते हैं।`;
             } else {
-                answer = `<strong>🤖 Alpha AI Explanation:</strong><br>Regarding your inquiry <em>"${escapeHtml(query)}"</em>: Within the context of <strong>${escapeHtml(topic)}</strong>, the governing equations dictate that dynamic equilibrium is maintained by continuous counter-balancing gradients. At the specified condition, higher-order non-linear terms stabilize the trajectory.`;
+                answer = `<strong>🤖 Alpha Explanation:</strong><br>Regarding your inquiry <em>"${escapeHtml(query)}"</em>: Within the context of <strong>${escapeHtml(topic)}</strong>, the governing equations dictate that dynamic equilibrium is maintained by continuous counter-balancing gradients. At the specified condition, higher-order non-linear terms stabilize the trajectory.`;
             }
 
             responseBox.innerHTML = answer;
@@ -812,6 +850,11 @@
      * Reset Studio for a new video
      */
     function resetYoutubeAnalyzer() {
+        if (autoAnalyzeTimer) {
+            clearTimeout(autoAnalyzeTimer);
+            autoAnalyzeTimer = null;
+        }
+
         const urlInput = document.getElementById("yt-main-url-input");
         const focusInput = document.getElementById("yt-focus-input");
         const detectedCard = document.getElementById("yt-detected-video-card");
@@ -876,7 +919,7 @@
             md += `- **${f.term}**: ${f.eq} (${f.desc})\n`;
         });
 
-        md += `\n---\n*Generated by Alpha AI Student Assistant - YouTube Video Analyzer*\n`;
+        md += `\n---\n*Generated by Alpha - YouTube Video Analyzer*\n`;
 
         const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -951,6 +994,7 @@
     // Export to global window scope
     window.extractYouTubeVideoId = extractYouTubeVideoId;
     window.handleYoutubeSectionUrlChange = handleYoutubeSectionUrlChange;
+    window.handleYoutubeSectionPaste = handleYoutubeSectionPaste;
     window.handlePasteYoutubeSectionClipboard = handlePasteYoutubeSectionClipboard;
     window.fillYoutubeSectionSample = fillYoutubeSectionSample;
     window.selectYoutubePill = selectYoutubePill;

@@ -1344,7 +1344,9 @@ function openSubjectDetails(subjectId) {
     `;
 
     modal.classList.add("show");
-    document.body.style.overflow = "hidden";
+    modal.classList.add("active");
+    modal.style.display = "flex";
+    if (document.body) document.body.style.overflow = "hidden";
 }
 
 
@@ -1361,10 +1363,9 @@ function closeSubjectDetails() {
 
 
     if (modal) {
-
-        modal.classList.remove(
-            "show"
-        );
+        modal.classList.remove("show");
+        modal.classList.remove("active");
+        modal.style.display = "none";
     }
 
     document.body.style.overflow = "";
@@ -1600,15 +1601,55 @@ function deleteSubjectFromDetails(subjectId) {
 
 
 
-// Backward compatibility alias for openSubjectDetail
+// =====================================================
+// OPEN SUBJECT DETAILS IN DIALOGUE BOX (BY ID OR NAME)
+// =====================================================
+
 function openSubjectDetail(subjectNameOrId) {
+    if (!subjectNameOrId) return;
     const data = getMasterData();
-    const subject = data.subjects.find(
-        s => s.id === subjectNameOrId || s.name.toLowerCase() === String(subjectNameOrId).toLowerCase()
+    if (!Array.isArray(data.subjects)) data.subjects = [];
+
+    const searchStr = String(subjectNameOrId).trim().toLowerCase();
+    let subject = data.subjects.find(
+        s => s.id === subjectNameOrId || s.name.toLowerCase() === searchStr
     );
-    if (subject) {
-        openSubjectDetails(subject.id);
+
+    // If subject was custom-named and not yet in enrolled subjects, auto-provision
+    if (!subject) {
+        const cleanName = String(subjectNameOrId).trim() || "General Academic";
+        const iconEmoji = cleanName.toLowerCase().includes("math") ? "📐" : (cleanName.toLowerCase().includes("phys") ? "🔬" : (cleanName.toLowerCase().includes("chem") ? "🧪" : (cleanName.toLowerCase().includes("java") ? "☕" : (cleanName.toLowerCase().includes("python") ? "🐍" : "📚"))));
+        const newSubject = {
+            id: "subject_" + Date.now() + "_" + Math.random().toString(36).substring(2, 6),
+            name: cleanName,
+            icon: iconEmoji,
+            description: `Curriculum, syllabus notes, and study resources for ${cleanName}.`,
+            syllabus: [
+                `Unit 1: Fundamentals of ${cleanName}`,
+                `Unit 2: Core Theoretical Mechanisms & Derivations`,
+                `Unit 3: Applied Exercises, Labs & Problem Sets`,
+                `Unit 4: Advanced Principles & Exam Revision`
+            ],
+            topics: [
+                { id: "top_" + Date.now() + "_1", name: `Introduction & Setup`, completed: true },
+                { id: "top_" + Date.now() + "_2", name: `Core Mechanics & Theorems`, completed: false },
+                { id: "top_" + Date.now() + "_3", name: `Practical Applications & Homework`, completed: false }
+            ],
+            progress: 33,
+            materials: [],
+            createdAt: new Date().toISOString()
+        };
+        data.subjects.push(newSubject);
+        saveMasterData(data);
+        subject = newSubject;
+        if (typeof renderSubjects === "function") renderSubjects();
     }
+
+    openSubjectDetails(subject.id);
 }
+
+window.openSubjectDetail = openSubjectDetail;
+window.openSubjectDetails = openSubjectDetails;
+
 
 

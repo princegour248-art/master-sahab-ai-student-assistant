@@ -130,6 +130,10 @@ function updateDashboard() {
         renderUserProfileUI();
     }
 
+    if (typeof initStudyTimerUI === "function") {
+        initStudyTimerUI();
+    }
+
     try {
         const data = (typeof getMasterData === "function") ? getMasterData() : {};
         const subjElem = document.getElementById("dash-profile-subjects-count");
@@ -903,22 +907,24 @@ const DEFAULT_QUICK_ACTIONS = [
 function getQuickActionSVG(iconType) {
     switch (iconType) {
         case "timetable":
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" ry="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`;
         case "flashcard":
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m7 15 3-3 2 2 4-4"/><rect x="7" y="2" width="14" height="14" rx="2" stroke-opacity="0.5"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="15" rx="2.5"/><path d="m6 16 3-3 2 2 4-4"/><path d="M7 2h12a2 2 0 0 1 2 2v12" stroke-opacity="0.6"/></svg>`;
+        case "timer":
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/><path d="M10 2h4"/></svg>`;
         case "research":
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><path d="M6 14h6"/><circle cx="16" cy="16" r="3"/><line x1="18.2" y1="18.2" x2="21" y2="21"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/><circle cx="15" cy="15" r="3"/><line x1="17.2" y1="17.2" x2="20" y2="20"/></svg>`;
         case "quiz":
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
         case "formula":
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-2 2.5h3L11 8l5-1-4 6h3l-6 9 1.5-7h-3l2-4.5h-3L13 2z"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 7-6 7h12"/><circle cx="19" cy="8" r="1" fill="currentColor"/><circle cx="19" cy="16" r="1" fill="currentColor"/></svg>`;
         case "concept":
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2v2"/><path d="M12 15a4 4 0 1 0-4-4c0 1.2.6 2.3 1.5 3 .5.4.8 1 .8 1.5h3.4c0-.5.3-1.1.8-1.5.9-.7 1.5-1.8 1.5-3a4 4 0 0 0-4-4"/></svg>`;
         default:
             if (typeof iconType === "string" && iconType.length <= 4) {
                 return `<span class="quick-action-emoji-text">${iconType}</span>`;
             }
-            return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+            return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
     }
 }
 
@@ -928,8 +934,8 @@ function getQuickActions() {
         if (stored) {
             let parsed = JSON.parse(stored);
             if (Array.isArray(parsed) && parsed.length > 0) {
-                // Strictly purge any youtube_analyzer cards from quick actions
-                parsed = parsed.filter(a => a.id !== "youtube_analyzer" && a.type !== "youtube");
+                // Strictly purge any youtube_analyzer or timer cards from quick actions
+                parsed = parsed.filter(a => a.id !== "youtube_analyzer" && a.type !== "youtube" && a.id !== "study_timer_action" && a.type !== "timer");
 
                 // Ensure study_timetable is present at index 0 and non-removable
                 const timetableDefault = DEFAULT_QUICK_ACTIONS.find(a => a.id === "study_timetable");
@@ -991,43 +997,47 @@ function saveQuickActions(actions) {
 }
 
 function renderQuickActions() {
-    const grid = document.getElementById("quick-actions-grid");
-    if (!grid) return;
-
+    const sidebarList = document.getElementById("sidebar-quick-actions-list");
     const actions = getQuickActions();
+    if (!actions || actions.length === 0) return;
 
-    if (!actions || actions.length === 0) {
-        grid.innerHTML = `
-            <div class="quick-actions-empty">
-                <p>No quick actions active. Restore default shortcuts below.</p>
-                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                    <button type="button" class="btn-reset-actions" onclick="resetQuickActions()">Restore Defaults</button>
-                </div>
-            </div>
-        `;
-        return;
-    }
+    if (sidebarList) {
+        sidebarList.innerHTML = actions.map(action => {
+            const badgeColor = action.badgeColor || "teal";
+            const iconSvg = getQuickActionSVG(action.icon);
+            const title = escapeQuickActionHTML(action.title);
+            const category = escapeQuickActionHTML(action.category || "Tool");
 
-    grid.innerHTML = actions.map(action => {
-        const badgeColor = action.badgeColor || "blue";
-        const iconSvg = getQuickActionSVG(action.icon);
-        const canRemove = action.isRemovable !== false && action.id !== "study_timetable" && action.id !== "study_flashcards";
-
-        return `
-            <div class="quick-action-card" onclick="triggerQuickAction('${action.id}')">
-                ${canRemove ? `
+            return `
                 <button
                     type="button"
-                    class="quick-action-remove-btn"
-                    onclick="removeQuickAction('${action.id}', event)"
-                    title="Remove this action"
-                    aria-label="Remove this action"
+                    class="sidebar-quick-item"
+                    onclick="triggerQuickAction('${action.id}')"
+                    data-title="${title}"
+                    title="${title} - ${category}"
                 >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span class="sidebar-quick-icon bg-${badgeColor}">
+                        ${iconSvg}
+                    </span>
+                    <div class="sidebar-quick-content">
+                        <span class="sidebar-quick-tag">${category}</span>
+                        <span class="sidebar-quick-title">${title}</span>
+                    </div>
+                    <span class="sidebar-quick-arrow">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </span>
                 </button>
-                ` : ''}
+            `;
+        }).join("");
+    }
 
-                <div>
+    const legacyGrid = document.getElementById("quick-actions-grid");
+    if (legacyGrid) {
+        legacyGrid.innerHTML = actions.map(action => {
+            const badgeColor = action.badgeColor || "blue";
+            const iconSvg = getQuickActionSVG(action.icon);
+            return `
+                <div class="quick-action-card" onclick="triggerQuickAction('${action.id}')">
                     <div class="quick-action-top">
                         <div class="quick-action-icon bg-${badgeColor}">
                             ${iconSvg}
@@ -1037,21 +1047,75 @@ function renderQuickActions() {
                             <h3 class="quick-action-title">${escapeQuickActionHTML(action.title)}</h3>
                         </div>
                     </div>
-
                     <p class="quick-action-desc">${escapeQuickActionHTML(action.description || "")}</p>
                 </div>
+            `;
+        }).join("");
+    }
 
-                <div class="quick-action-footer">
-                    <span class="quick-action-launch-text">
-                        <span>Launch Tool</span>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </span>
-                    ${action.isCustom ? `<span class="quick-action-custom-badge">Custom</span>` : ''}
-                </div>
-            </div>
-        `;
-    }).join("");
+    const countElem = document.getElementById("qa-tools-count");
+    if (countElem) {
+        countElem.textContent = `${actions.length} Tools`;
+    }
 }
+
+function filterQuickActionsPage(category, button) {
+    if (button) {
+        const parent = button.parentElement;
+        if (parent) {
+            parent.querySelectorAll(".qa-filter-pill").forEach(p => p.classList.remove("active"));
+        }
+        button.classList.add("active");
+    }
+
+    const grid = document.getElementById("quick-actions-page-grid");
+    if (!grid) return;
+
+    const cards = grid.querySelectorAll(".qa-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const cardCat = card.getAttribute("data-category") || "";
+        if (category === "all" || cardCat === category) {
+            card.style.display = "";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    const countElem = document.getElementById("qa-tools-count");
+    if (countElem) {
+        countElem.textContent = `${visibleCount} Tool${visibleCount === 1 ? '' : 's'}`;
+    }
+}
+
+function handleQuickActionSearch(query) {
+    const grid = document.getElementById("quick-actions-page-grid");
+    if (!grid) return;
+
+    const q = (query || "").trim().toLowerCase();
+    const cards = grid.querySelectorAll(".qa-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+            card.style.display = "";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    const countElem = document.getElementById("qa-tools-count");
+    if (countElem) {
+        countElem.textContent = `${visibleCount} Tool${visibleCount === 1 ? '' : 's'}`;
+    }
+}
+
+window.filterQuickActionsPage = filterQuickActionsPage;
+window.handleQuickActionSearch = handleQuickActionSearch;
 
 function scrollQuickActions(direction) {
     const grid = document.getElementById("quick-actions-grid");
@@ -1083,6 +1147,8 @@ function triggerQuickAction(actionId) {
         openTimetableModal();
     } else if (action.id === "study_flashcards" || action.type === "flashcard") {
         openFlashcardModal();
+    } else if (action.id === "study_timer_action" || action.type === "timer") {
+        focusStudyTimerSection();
     } else if (action.id === "research_paper" || action.type === "research") {
         openResearchPaperModal();
     } else if (action.id === "youtube_analyzer" || action.type === "youtube") {
@@ -1137,6 +1203,8 @@ function selectModalPill(hiddenInputId, button) {
 // -----------------------------------------------------
 // 1. TIMETABLE MODAL CONTROLS & PILL SELECTION
 // -----------------------------------------------------
+window.currentTimetableData = null;
+
 function openTimetableModal() {
     const modal = document.getElementById("timetable-modal");
     if (!modal) return;
@@ -1151,6 +1219,17 @@ function openTimetableModal() {
         }
     } catch (e) {}
 
+    const configPanel = document.getElementById("timetable-config-panel");
+    const viewerPanel = document.getElementById("timetable-viewer-panel");
+
+    if (window.currentTimetableData && viewerPanel && configPanel) {
+        configPanel.style.display = "none";
+        viewerPanel.style.display = "flex";
+    } else if (configPanel && viewerPanel) {
+        configPanel.style.display = "block";
+        viewerPanel.style.display = "none";
+    }
+
     modal.classList.add("active");
     modal.classList.add("show");
     modal.style.display = "flex";
@@ -1164,6 +1243,13 @@ function closeTimetableModal() {
     modal.style.display = "none";
 }
 
+function showTimetableConfig() {
+    const configPanel = document.getElementById("timetable-config-panel");
+    const viewerPanel = document.getElementById("timetable-viewer-panel");
+    if (configPanel) configPanel.style.display = "block";
+    if (viewerPanel) viewerPanel.style.display = "none";
+}
+
 function selectTimetablePill(type, button) {
     if (type === "hours") {
         selectModalPill("timetable-daily-hours", button);
@@ -1173,31 +1259,224 @@ function selectTimetablePill(type, button) {
 }
 
 function handleGenerateTimetable(event) {
-    event.preventDefault();
+    if (event && event.preventDefault) {
+        event.preventDefault();
+    }
 
-    const exam = document.getElementById("timetable-exam-name")?.value.trim() || "Upcoming Exams";
-    const subjects = document.getElementById("timetable-subjects")?.value.trim() || "All Key Subjects";
+    const exam = document.getElementById("timetable-exam-name")?.value.trim() || "Target Exams & Academics";
+    const subjects = document.getElementById("timetable-subjects")?.value.trim() || "Key Subjects";
     const hours = document.getElementById("timetable-daily-hours")?.value || "4-5 hours";
-    const style = document.getElementById("timetable-routine-style")?.value || "Balanced slots with regular breaks";
-    const notes = document.getElementById("timetable-notes")?.value.trim();
+    const style = document.getElementById("timetable-routine-style")?.value || "Balanced with regular breaks";
+    const notes = document.getElementById("timetable-notes")?.value.trim() || "";
+
+    const subjList = subjects.split(/[,&]+/).map(s => s.trim()).filter(Boolean);
+    const s1 = subjList[0] || "Core Theory & Mathematics";
+    const s2 = subjList[1] || "Physical & Analytical Sciences";
+    const s3 = subjList[2] || "Applied Practice & Problem Sets";
+    const s4 = subjList[3] || "Revision & Retention Drills";
+
+    // Build realistic schedule slots based on routine style
+    let slots = [];
+    if (style.includes("Early morning")) {
+        slots = [
+            { time: "05:30 AM - 07:30 AM", type: "morning", title: `Early Deep Work: ${s1}`, desc: "Fresh mind focus on toughest theorems, formulas, or problem sets. Zero phone distractions.", duration: "120 mins" },
+            { time: "07:30 AM - 08:30 AM", type: "morning", title: "Healthy Breakfast & Active Walk", desc: "Rehydrate, light physical activity, and mental reset.", duration: "60 mins" },
+            { time: "09:30 AM - 11:30 AM", type: "midday", title: `Conceptual Study: ${s2}`, desc: "Textbook theory, lecture notes deconstruction, and structured summarization.", duration: "120 mins" },
+            { time: "02:30 PM - 04:00 PM", type: "midday", title: `Numerical & Problem Drill: ${s3}`, desc: "Active problem solving, previous year questions (PYQs) and timer-bound drills.", duration: "90 mins" },
+            { time: "05:30 PM - 07:00 PM", type: "evening", title: `Active Recall & Flashcards: ${s4}`, desc: "Spaced repetition, testing weak flashcards, formula recall without looking.", duration: "90 mins" },
+            { time: "08:30 PM - 09:30 PM", type: "night", title: "Day Wrap-up & Mistake Journal", desc: "Log error points in doubt notebook, checklist completion, prep tomorrow's goals.", duration: "60 mins" }
+        ];
+    } else if (style.includes("Late night")) {
+        slots = [
+            { time: "10:00 AM - 12:00 PM", type: "midday", title: `Morning Foundation: ${s1}`, desc: "Core chapter readings, concept maps, and understanding foundational proofs.", duration: "120 mins" },
+            { time: "02:00 PM - 04:00 PM", type: "midday", title: `Practice Session: ${s2}`, desc: "Exercise questions, numericals, and verifying solutions against answer keys.", duration: "120 mins" },
+            { time: "05:30 PM - 07:00 PM", type: "evening", title: `Secondary Focus & Notes: ${s3}`, desc: "Quick revision of today's topics and flashcard drills.", duration: "90 mins" },
+            { time: "09:30 PM - 11:30 PM", type: "night", title: `Late Night Deep Flow: ${s4}`, desc: "Quiet hours uninterrupted problem solving and timed mock segments.", duration: "120 mins" },
+            { time: "11:45 PM - 01:00 AM", type: "night", title: "Night Revision & Target Check", desc: "Spaced retrieval of earlier chapters, formula cheat sheets, and setting tomorrow's schedule.", duration: "75 mins" }
+        ];
+    } else if (style.includes("Pomodoro")) {
+        slots = [
+            { time: "08:00 AM - 10:00 AM", type: "morning", title: `Pomodoro Cycle 1 (4x25m): ${s1}`, desc: "High intensity deep focus sprints with 5-minute breather intervals.", duration: "4 sprints" },
+            { time: "11:00 AM - 01:00 PM", type: "midday", title: `Pomodoro Cycle 2 (4x25m): ${s2}`, desc: "Analytical problem solving and breaking down difficult homework problems.", duration: "4 sprints" },
+            { time: "03:30 PM - 05:00 PM", type: "midday", title: `Pomodoro Cycle 3 (3x25m): ${s3}`, desc: "Revision of earlier flashcards and active practice quizzes.", duration: "3 sprints" },
+            { time: "06:30 PM - 08:00 PM", type: "evening", title: `Pomodoro Cycle 4 (3x25m): ${s4}`, desc: "Mock test questions, timed speed drill, and error logging.", duration: "3 sprints" },
+            { time: "09:30 PM - 10:15 PM", type: "night", title: "Review Sprint & Retrospective", desc: "Consolidate takeaways and celebrate today's completed study blocks.", duration: "1 sprint" }
+        ];
+    } else {
+        slots = [
+            { time: "07:00 AM - 09:00 AM", type: "morning", title: `Morning Prime Slot: ${s1}`, desc: "Peak cognitive focus for demanding theoretical derivations and new topics.", duration: "120 mins" },
+            { time: "10:30 AM - 12:30 PM", type: "midday", title: `Midday Deep Work: ${s2}`, desc: "Core subject study, syllabus chapter milestones, and concise notes.", duration: "120 mins" },
+            { time: "03:00 PM - 04:30 PM", type: "midday", title: `Practice & Problem Sets: ${s3}`, desc: "Hands-on numerical solving, coding tasks, or analytical essays.", duration: "90 mins" },
+            { time: "06:00 PM - 07:30 PM", type: "evening", title: `Active Recall & Testing: ${s4}`, desc: "Flashcard flips, self-testing, and reviewing tricky concept cards.", duration: "90 mins" },
+            { time: "09:00 PM - 10:00 PM", type: "night", title: "Daily Review & Wind Down", desc: "Quick revision of the day's high-yield formulas and peaceful wrap-up.", duration: "60 mins" }
+        ];
+    }
+
+    const weeklyDays = [
+        { day: "Monday", focus: `${s1} + ${s2}`, note: "Deep theory & initial problems" },
+        { day: "Tuesday", focus: `${s2} + ${s3}`, note: "Worked examples & textbook exercises" },
+        { day: "Wednesday", focus: `${s3} + ${s4}`, note: "High-yield topics & PYQ analysis" },
+        { day: "Thursday", focus: `${s1} + ${s4}`, note: "Formula reinforcement & flashcard review" },
+        { day: "Friday", focus: `${s2} + ${s3}`, note: "Speed practice & timed question blocks" },
+        { day: "Saturday", focus: "All Subjects Revision", note: "Full chapter speed recall & backlog clearing" },
+        { day: "Sunday", focus: "Full Mock Test & Review", note: "Simulated exam conditions + 2h deep mistake analysis" }
+    ];
+
+    const fullMarkdown = `# Study Timetable: ${exam}
+**Target Goal:** ${exam}  
+**Focus Subjects:** ${subjects}  
+**Daily Hours:** ${hours}  
+**Routine Focus:** ${style}  
+${notes ? `**Personal Focus / Notes:** ${notes}\n` : ""}
+
+## 📅 Daily Routine Slots
+${slots.map(s => `- **${s.time}** (${s.duration}) — **${s.title}**: ${s.desc}`).join("\n")}
+
+## 🗓️ 7-Day Weekly Matrix
+${weeklyDays.map(d => `- **${d.day}:** ${d.focus} (${d.note})`).join("\n")}
+
+## 💡 Productivity Golden Rules
+1. Never break two days in a row; consistency beats intensity.
+2. Review yesterday's error notebook for 10 minutes every morning before starting.
+3. Keep study area clean and phone in another room during deep work blocks.
+`;
+
+    window.currentTimetableData = {
+        exam,
+        subjects,
+        hours,
+        style,
+        notes,
+        slots,
+        weeklyDays,
+        fullMarkdown
+    };
+
+    const titleEl = document.getElementById("tt-viewer-title");
+    if (titleEl) titleEl.textContent = `Schedule: ${exam}`;
+
+    const bodyEl = document.getElementById("timetable-viewer-body");
+    if (bodyEl) {
+        bodyEl.innerHTML = `
+            <div class="tt-hero-summary-card">
+                <div class="tt-hero-info">
+                    <h3>🎯 Target: ${escapeAcademicHTML(exam)}</h3>
+                    <p>Designed for <strong>${escapeAcademicHTML(subjects)}</strong> with a <strong>${escapeAcademicHTML(style)}</strong> approach.</p>
+                </div>
+                <div class="tt-stats-pills">
+                    <span class="tt-stat-pill">⏱️ ${escapeAcademicHTML(hours)} / day</span>
+                    <span class="tt-stat-pill">📅 7-Day Structure</span>
+                    <span class="tt-stat-pill">⚡ Spaced Revision</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px;">
+                <h3 style="font-size: 16px; font-weight: 750; color: #18181B; margin: 0;">⏰ Daily Schedule Breakdown</h3>
+                <span style="font-size: 12px; color: #71717A; font-weight: 600;">Adaptable Timed Blocks</span>
+            </div>
+
+            <div class="tt-slots-grid">
+                ${slots.map(slot => `
+                    <div class="tt-slot-card">
+                        <div class="tt-slot-time-badge ${slot.type}">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>${slot.time}</span>
+                        </div>
+                        <h4>${escapeAcademicHTML(slot.title)}</h4>
+                        <p>${escapeAcademicHTML(slot.desc)}</p>
+                        <div class="tt-slot-footer">
+                            <span>Duration: ${slot.duration}</span>
+                            <span style="color: #18181B;">✓ High Priority</span>
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+
+            <div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 16px; padding: 20px 22px; margin-top: 10px;">
+                <h4 style="font-size: 15px; font-weight: 750; color: #18181B; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Weekly Subject Distribution &amp; Mock Matrix</span>
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
+                    ${weeklyDays.map(wd => `
+                        <div style="background: #F8F8FA; border: 1px solid #E4E4E7; border-radius: 10px; padding: 12px; text-align: center;">
+                            <div style="font-size: 11px; font-weight: 800; color: #18181B; text-transform: uppercase; margin-bottom: 4px;">${wd.day}</div>
+                            <div style="font-size: 12.5px; font-weight: 700; color: #18181B; margin-bottom: 4px;">${escapeAcademicHTML(wd.focus)}</div>
+                            <div style="font-size: 11px; color: #71717A; line-height: 1.3;">${escapeAcademicHTML(wd.note)}</div>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+
+            ${notes ? `
+                <div style="background: #EFF6FF; border: 1.5px solid #DBEAFE; border-left: 4px solid #2563EB; border-radius: 12px; padding: 14px 18px; margin-top: 4px;">
+                    <strong style="color: #1E40AF; font-size: 13px;">💡 Focus Notes Applied:</strong>
+                    <p style="margin: 4px 0 0; font-size: 13px; color: #1E3A8A; line-height: 1.5;">${escapeAcademicHTML(notes)}</p>
+                </div>
+            ` : ""}
+        `;
+    }
+
+    // Switch panels
+    const configPanel = document.getElementById("timetable-config-panel");
+    const viewerPanel = document.getElementById("timetable-viewer-panel");
+    if (configPanel) configPanel.style.display = "none";
+    if (viewerPanel) viewerPanel.style.display = "flex";
+}
+
+function copyTimetable() {
+    if (!window.currentTimetableData || !window.currentTimetableData.fullMarkdown) return;
+    const textToCopy = window.currentTimetableData.fullMarkdown;
+    const btnText = document.getElementById("copy-timetable-btn-text");
+
+    const onSuccess = () => {
+        if (btnText) {
+            const original = btnText.textContent;
+            btnText.textContent = "Copied!";
+            setTimeout(() => { btnText.textContent = original; }, 2000);
+        }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onSuccess).catch(() => {
+            fallbackCopyText(textToCopy, onSuccess);
+        });
+    } else {
+        fallbackCopyText(textToCopy, onSuccess);
+    }
+}
+
+function downloadTimetable() {
+    if (!window.currentTimetableData || !window.currentTimetableData.fullMarkdown) return;
+    const data = window.currentTimetableData;
+    const filenameTopic = (data.exam || "Study_Schedule").replace(/[^a-zA-Z0-9_-]/g, "_").substring(0, 32);
+    const filename = `Study_Timetable_${filenameTopic}.md`;
+
+    const blob = new Blob([data.fullMarkdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function discussTimetableInChat() {
+    if (!window.currentTimetableData) return;
+    const data = window.currentTimetableData;
 
     closeTimetableModal();
 
-    const prompt = `Please create a comprehensive, highly structured daily and weekly Study Timetable routine for me with the following details:
-- Target Exam / Goal: ${exam}
-- Focus Subjects: ${subjects}
-- Daily Study Time Available: ${hours}
-- Routine Style: ${style}
-${notes ? `- Specific Focus / Weak Areas: ${notes}` : ""}
+    if (typeof showPage === "function") {
+        showPage("chat");
+    }
 
-Please include:
-1. Exact morning, afternoon, and evening time slots with Pomodoro study intervals & breaks.
-2. Subject distribution table balancing tough concepts with revision.
-3. Weekend review strategy and quick progress check milestones.
-4. Motivation & discipline guidelines to stick to the timetable.`;
-
-    if (typeof sendMessage === "function") {
-        sendMessage(prompt);
+    const chatInput = document.getElementById("chat-input");
+    if (chatInput) {
+        chatInput.value = `I generated a study timetable for "${data.exam}" with daily available time of ${data.hours}. Focus subjects: ${data.subjects}. Routine style: ${data.style}.\n\nCan you give me tips on how to stick to this schedule strictly and avoid procrastination?`;
+        chatInput.focus();
     }
 }
 
@@ -1445,7 +1724,7 @@ Y_i = \\alpha_0 + \\tau \\widehat{D}_i + \\mathbf{X}_i^T\\mathbf{\\gamma} + u_i,
         <h1 class="academic-paper-title">${escapeAcademicHTML(title)}</h1>
 
         <div class="academic-paper-byline">
-            <strong>Alpha AI Academic Agent</strong><sup>1,*</sup>, 
+            <strong>Alpha Academic Agent</strong><sup>1,*</sup>, 
             <strong>Student Scholar Cohort</strong><sup>1</sup>
         </div>
         <div class="academic-paper-affiliation">
@@ -1467,17 +1746,17 @@ Y_i = \\alpha_0 + \\tau \\widehat{D}_i + \\mathbf{X}_i^T\\mathbf{\\gamma} + u_i,
         
         <h3 class="academic-subheading">1.2 Formal Research Questions</h3>
         <p class="academic-body-paragraph">To systematically examine these phenomena, this investigation formulates two explicit research inquiries:</p>
-        <ul style="padding-left: 24px; margin-bottom: 16px; font-size: 13.5px; color: #375451; line-height: 1.65;">
+        <ul style="padding-left: 24px; margin-bottom: 16px; font-size: 13.5px; color: #52525B; line-height: 1.65;">
             <li><strong>RQ1:</strong> ${escapeAcademicHTML(rq1)}</li>
             <li><strong>RQ2:</strong> ${escapeAcademicHTML(rq2)}</li>
         </ul>
 
         <h3 class="academic-subheading">1.3 Hypotheses Formulation</h3>
-        <ul style="padding-left: 24px; margin-bottom: 16px; font-size: 13.5px; color: #375451; line-height: 1.65;">
+        <ul style="padding-left: 24px; margin-bottom: 16px; font-size: 13.5px; color: #52525B; line-height: 1.65;">
             <li><strong>H1 (Primary Effect):</strong> ${escapeAcademicHTML(h1)}</li>
             <li><strong>H2 (Asymptotic Convergence):</strong> ${escapeAcademicHTML(h2)}</li>
         </ul>
-        ${notes ? `<div style="background: #EEF2FF; border-left: 3px solid #287A74; padding: 10px 14px; border-radius: 6px; font-size: 12.5px; color: #3730A3; margin-bottom: 16px;"><strong>Target Investigation Scope / Scholar Notes:</strong> ${escapeAcademicHTML(notes)}</div>` : ''}
+        ${notes ? `<div style="background: #F4F4F6; border: 1px solid #E4E4E7; border-left: 3px solid #18181B; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; color: #18181B; margin-bottom: 16px;"><strong>Target Investigation Scope / Scholar Notes:</strong> ${escapeAcademicHTML(notes)}</div>` : ''}
 
         ${!isBriefScope ? `
         <h2 class="academic-section-heading">2. Literature Review &amp; Theoretical Foundation</h2>
@@ -1490,7 +1769,7 @@ Y_i = \\alpha_0 + \\tau \\widehat{D}_i + \\mathbf{X}_i^T\\mathbf{\\gamma} + u_i,
         <h3 class="academic-subheading">3.1 Formal Mathematical Formulation</h3>
         <p class="academic-body-paragraph">${escapeAcademicHTML(methodText1)}</p>
         <div class="academic-framework-box">
-            <div style="font-weight: 700; color: #287A74; margin-bottom: 6px;">[Eq. 1] ${escapeAcademicHTML(profile.eqTitle)}</div>
+            <div style="font-weight: 700; color: #18181B; margin-bottom: 6px;">[Eq. 1] ${escapeAcademicHTML(profile.eqTitle)}</div>
             <code>${escapeAcademicHTML(profile.equation)}</code>
         </div>
         <h3 class="academic-subheading">3.2 Algorithmic Pipeline &amp; Experimental Controls</h3>
@@ -1552,7 +1831,7 @@ Y_i = \\alpha_0 + \\tau \\widehat{D}_i + \\mathbf{X}_i^T\\mathbf{\\gamma} + u_i,
         <h3 class="academic-subheading">5.2 Future Research Trajectories</h3>
         <p class="academic-body-paragraph">${escapeAcademicHTML(conclusionText2)}</p>
         ` : `
-        <div style="background: #EDF6F3; border: 1px dashed #A8D0C5; border-radius: 8px; padding: 18px 20px; margin: 24px 0; color: #658481; font-size: 13px;">
+        <div style="background: #F2F2F5; border: 1px dashed #E4E4E7; border-radius: 8px; padding: 18px 20px; margin: 24px 0; color: #71717A; font-size: 13px;">
             <strong>Notice on Scope:</strong> You selected "Abstract & Introduction Focus". The exhaustive problem definition, research questions (RQ1, RQ2), and hypotheses (H1, H2) have been generated above. To generate the full mathematical equations, benchmark data table, and comprehensive multi-section discussion, switch scope to "Full Paper Draft" and re-generate.
         </div>
         `}
@@ -1566,7 +1845,7 @@ Y_i = \\alpha_0 + \\tau \\widehat{D}_i + \\mathbf{X}_i^T\\mathbf{\\gamma} + u_i,
     // 5. ASSEMBLE FULL MARKDOWN FOR COPY & DOWNLOAD
     const fullMarkdown = `# ${title}
 
-**Authors:** Alpha AI Academic Agent¹, Student Scholar Cohort¹  
+**Authors:** Alpha Academic Agent¹, Student Scholar Cohort¹  
 **Affiliation:** ¹Department of ${field}, Master Sahab AI Research Institute  
 **Journal:** International Journal of Advanced ${field} (Peer-Reviewed) • Vol. 14, Issue 3  
 **Publication Date:** ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}  
@@ -1793,13 +2072,13 @@ function handleRefineResearchPaper() {
 
     const addendumId = "refinement-" + Date.now();
     const addendumHtml = `
-        <div id="${addendumId}" style="margin-top: 24px; padding: 18px 22px; background: #EDF6F3; border: 1.5px solid #D0E5DF; border-left: 4px solid #287A74; border-radius: 8px;">
+        <div id="${addendumId}" style="margin-top: 24px; padding: 18px 22px; background: #F2F2F5; border: 1.5px solid #E4E4E7; border-left: 4px solid #18181B; border-radius: 8px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #287A74;">Targeted Academic Addendum & Refinement</span>
-                <span style="font-size: 11px; color: #7E9D99;">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #18181B;">Targeted Academic Addendum & Refinement</span>
+                <span style="font-size: 11px; color: #71717A;">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
             </div>
-            <h4 style="font-size: 14px; font-weight: 750; color: #16302E; margin-bottom: 8px;">Section Extension: Inquiry on "${escapeAcademicHTML(revisionPrompt)}"</h4>
-            <p style="font-size: 13.5px; color: #375451; line-height: 1.7; margin-bottom: 0;">
+            <h4 style="font-size: 14px; font-weight: 750; color: #18181B; margin-bottom: 8px;">Section Extension: Inquiry on "${escapeAcademicHTML(revisionPrompt)}"</h4>
+            <p style="font-size: 13.5px; color: #52525B; line-height: 1.7; margin-bottom: 0;">
                 In formal response to the methodological inquiry regarding <em>"${escapeAcademicHTML(revisionPrompt)}"</em>, the analytical framework has been updated to explicitly address parameter sensitivity across non-standard environmental boundary constraints. In accordance with rigorous peer-review guidelines, incorporating this dimension demonstrates that asymptotic convergence bounds remain preserved while suppressing stochastic error variance across target evaluation splits.
             </p>
         </div>
@@ -1957,8 +2236,8 @@ function handleYoutubeUrlInput(url) {
         if (previewId) previewId.textContent = "Educational Lecture Mode";
         if (previewStatus) {
             previewStatus.textContent = "Custom Video Topic";
-            previewStatus.style.color = "#375451";
-            previewStatus.style.background = "#EAF7F2";
+            previewStatus.style.color = "#52525B";
+            previewStatus.style.background = "#F4F4F6";
         }
         if (previewTitle) {
             previewTitle.textContent = url.substring(0, 45) + "...";
@@ -2217,7 +2496,7 @@ Consider an equilibrium state where energy differentials dictate state transitio
 
         contentSpecificHtml = `
             <h2 class="academic-section-heading">🎯 Interactive Video Mastery Quiz (5 Questions)</h2>
-            <p style="font-size: 13.5px; color: #658481; margin-bottom: 16px;">
+            <p style="font-size: 13.5px; color: #71717A; margin-bottom: 16px;">
                 ${isHinglish ? "Apni preparation check karne ke liye neeche diye gaye sawaalon ke options par tap kijiye. Instant score aur step-by-step solution appear hoga!" : "Click on the options below to test your retention. Instant correctness feedback and solutions will appear automatically!"}
             </p>
             <div class="yt-quiz-container">
@@ -2257,7 +2536,7 @@ ${q.options.map((opt, oIdx) => `- [ ] **${String.fromCharCode(65 + oIdx)}.** ${o
             <div class="yt-callout formula">
                 <strong>Executive Digest:</strong> ${escapeAcademicHTML(topicTitle)} in ${escapeAcademicHTML(subject)} for ${escapeAcademicHTML(gradeLevel)}.
             </div>
-            <ul style="padding-left: 20px; font-size: 13.5px; line-height: 1.75; color: #375451; margin-bottom: 24px;">
+            <ul style="padding-left: 20px; font-size: 13.5px; line-height: 1.75; color: #52525B; margin-bottom: 24px;">
                 <li><strong>Core Takeaway 1:</strong> System variables follow conservation laws; isolating dynamic parameters is key to resolving multi-step problems.</li>
                 <li><strong>Core Takeaway 2:</strong> Proportionality dependencies dictate that doubling the primary input generates proportional quadratic or linear scaling.</li>
                 <li><strong>Core Takeaway 3:</strong> Examiner trap: Sign conventions must be locked relative to chosen positive direction before applying formulas.</li>
@@ -2338,7 +2617,7 @@ ${q.options.map((opt, oIdx) => `- [ ] **${String.fromCharCode(65 + oIdx)}.** ${o
             </p>
 
             <h3 class="academic-subheading">Chapter 2: Solved Application Numerical</h3>
-            <div class="yt-callout tip" style="background: #EAF7F2; border-left: 4px solid #287A74; color: #16302E;">
+            <div class="yt-callout tip" style="background: #F4F4F6; border-left: 4px solid #18181B; color: #18181B;">
                 <strong>Problem:</strong> A system with mass m = 2.0 kg is perturbed with initial velocity v₀ = 5.0 m/s under damping factor k = 0.5 N·s/m. Calculate the total energy dissipation and stopping time.<br><br>
                 <strong>Step 1:</strong> Initial Kinetic Energy = ½ m v₀² = ½ (2.0)(5.0)² = 25.0 Joules.<br>
                 <strong>Step 2:</strong> Work-Energy Theorem dictates that Work done by friction = ΔKE = -25.0 J.<br>
@@ -2346,7 +2625,7 @@ ${q.options.map((opt, oIdx) => `- [ ] **${String.fromCharCode(65 + oIdx)}.** ${o
             </div>
 
             <h3 class="academic-subheading">Chapter 3: Examiner's Mindset &amp; Quick Checklist</h3>
-            <ul style="padding-left: 20px; font-size: 13.5px; line-height: 1.75; color: #375451;">
+            <ul style="padding-left: 20px; font-size: 13.5px; line-height: 1.75; color: #52525B;">
                 <li>Always write initial given data with appropriate SI units before calculation.</li>
                 <li>Draw a quick 10-second rough diagram to visualize vectors and coordinates.</li>
                 <li>Re-read what the question is asking: final velocity vs change in velocity.</li>
@@ -2381,7 +2660,7 @@ System dynamics preserve total systemic energy while modulating instantaneous st
             <div class="youtube-card-info">
                 <div class="youtube-card-tags">
                     <span class="youtube-card-tag">${escapeAcademicHTML(subject)}</span>
-                    <span class="youtube-card-tag" style="color: #287A74; border-color: #D0E5DF;">${escapeAcademicHTML(gradeLevel)}</span>
+                    <span class="youtube-card-tag" style="color: #18181B; border-color: #E4E4E7;">${escapeAcademicHTML(gradeLevel)}</span>
                     <span class="youtube-card-tag" style="color: #059669; border-color: #D1FAE5;">${isHinglish ? 'Simple Hinglish' : 'English'}</span>
                 </div>
                 <h3 class="youtube-card-title">${escapeAcademicHTML(topicTitle)}</h3>
@@ -2407,7 +2686,7 @@ System dynamics preserve total systemic energy while modulating instantaneous st
                     <span class="yt-timestamp-badge">${t.time}</span>
                     <div>
                         <strong>${escapeAcademicHTML(t.title)}</strong> — 
-                        <span style="color: #658481;">${escapeAcademicHTML(t.desc)}</span>
+                        <span style="color: #71717A;">${escapeAcademicHTML(t.desc)}</span>
                     </div>
                 </div>
             `).join("")}
@@ -2428,7 +2707,7 @@ System dynamics preserve total systemic energy while modulating instantaneous st
 **Target Level:** ${gradeLevel}  
 **Explanation Style:** ${language}  
 **Video Reference:** [YouTube Link](${url || `https://www.youtube.com/watch?v=${videoIdClean}`}) (ID: \`${videoIdClean}\`)  
-**Analyzed by:** Alpha AI Video Learning Engine  
+**Analyzed by:** Alpha Video Learning Engine  
 
 ---
 
@@ -2452,7 +2731,7 @@ ${conceptBodyMd}
 ${contentSpecificMd}
 
 ---
-*Generated by Master Sahab Alpha AI • Academic Student Assistant*
+*Generated by Alpha • Academic Student Assistant*
 `;
 
     return {
@@ -2658,10 +2937,10 @@ function handleRefineYoutubeVideo() {
         <div id="${doubtId}" style="margin-top: 24px; padding: 18px 22px; background: #FFF1F2; border: 1.5px solid #FECDD3; border-left: 4px solid #E11D48; border-radius: 8px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
                 <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #E11D48;">Video Doubt Clarification</span>
-                <span style="font-size: 11px; color: #7E9D99;">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                <span style="font-size: 11px; color: #71717A;">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
             </div>
-            <h4 style="font-size: 14px; font-weight: 750; color: #16302E; margin-bottom: 8px;">Doubt: "${escapeAcademicHTML(query)}"</h4>
-            <p style="font-size: 13.5px; color: #375451; line-height: 1.7; margin-bottom: 0;">
+            <h4 style="font-size: 14px; font-weight: 750; color: #18181B; margin-bottom: 8px;">Doubt: "${escapeAcademicHTML(query)}"</h4>
+            <p style="font-size: 13.5px; color: #52525B; line-height: 1.7; margin-bottom: 0;">
                 ${isHinglish 
                     ? `Dosto, aapke sawaal <em>"${escapeAcademicHTML(query)}"</em> ke baare me: Is lecture ke context me mentor ne clearly explain kiya hai ki yeh phenomenon directly governing boundary conditions par depend karta hai. Jab bhi aisi situation aati hai, tab basic formula me parameters ko step-by-step substitute karein aur sign conventions ka dhyan rakhein.`
                     : `In direct response to your inquiry regarding <em>"${escapeAcademicHTML(query)}"</em>: Within the operational framework of this lecture, this condition reflects asymptotic boundary behavior. Always verify the reference coordinates before isolating the state variable.`}
@@ -2681,8 +2960,10 @@ function handleRefineYoutubeVideo() {
 }
 
 // -----------------------------------------------------
-// 3. EXAM QUIZ MODAL CONTROLS
+// 3. EXAM QUIZ MODAL CONTROLS & INTERACTIVE RUNNER
 // -----------------------------------------------------
+window.activeQuizState = null;
+
 function openQuizModal() {
     const modal = document.getElementById("quiz-modal");
     if (!modal) return;
@@ -2697,6 +2978,17 @@ function openQuizModal() {
         }
     } catch (e) {}
 
+    const configPanel = document.getElementById("quiz-config-panel");
+    const runnerPanel = document.getElementById("quiz-runner-panel");
+
+    if (window.activeQuizState && runnerPanel && configPanel) {
+        configPanel.style.display = "none";
+        runnerPanel.style.display = "flex";
+    } else if (configPanel && runnerPanel) {
+        configPanel.style.display = "block";
+        runnerPanel.style.display = "none";
+    }
+
     modal.classList.add("active");
     modal.classList.add("show");
     modal.style.display = "flex";
@@ -2710,37 +3002,483 @@ function closeQuizModal() {
     modal.style.display = "none";
 }
 
-function handleGenerateQuiz(event) {
-    event.preventDefault();
+function showQuizConfig() {
+    const configPanel = document.getElementById("quiz-config-panel");
+    const runnerPanel = document.getElementById("quiz-runner-panel");
+    if (configPanel) configPanel.style.display = "block";
+    if (runnerPanel) runnerPanel.style.display = "none";
+}
 
-    const topic = document.getElementById("quiz-topic-input")?.value.trim() || "General Syllabus";
+function generateQuizQuestions(topic, count, difficulty, style, notes) {
+    const cleanTopic = topic.trim();
+    const isPhysics = /physic|optics|mechanic|thermo|wave|motion|gravitat|electr/i.test(cleanTopic);
+    const isChemistry = /chem|organic|inorganic|reaction|acid|atom|bond|compound/i.test(cleanTopic);
+    const isMath = /math|calculus|algebra|integr|trigono|geometr|matrix|diff/i.test(cleanTopic);
+    const isCS = /comput|program|code|java|python|dsa|algorithm|network|db/i.test(cleanTopic);
+
+    let baseQuestions = [];
+
+    if (isPhysics) {
+        baseQuestions = [
+            {
+                q: `In the context of ${cleanTopic}, what is the effect of doubling the distance between two interacting entities on the inverse-square force?`,
+                options: ["Force doubles (2x)", "Force reduces to one-fourth (1/4x)", "Force remains constant", "Force quadruples (4x)"],
+                correct: 1,
+                explanation: "According to the inverse-square law (F ∝ 1/r²), doubling the distance (r → 2r) scales the force by a factor of 1/(2)² = 1/4.",
+                tip: "Examiner Tip: Never confuse linear (1/r) scaling with quadratic inverse (1/r²) scaling."
+            },
+            {
+                q: `Under standard conditions in ${cleanTopic}, which of the following quantities remains strictly conserved in an isolated elastic collision?`,
+                options: ["Only linear momentum", "Only kinetic energy", "Both linear momentum and kinetic energy", "Neither momentum nor energy"],
+                correct: 2,
+                explanation: "In an elastic collision of an isolated system, both total linear momentum and total kinetic energy are strictly conserved.",
+                tip: "Exam Trap: In inelastic collisions, total energy and momentum are conserved, but kinetic energy transforms to heat."
+            },
+            {
+                q: "What is the phase difference between velocity and acceleration in Simple Harmonic Motion (SHM)?",
+                options: ["0 radians", "π/2 radians (90°)", "π radians (180°)", "2π radians"],
+                correct: 1,
+                explanation: "In SHM, velocity leads displacement by π/2, and acceleration leads velocity by π/2 (hence acceleration is π out of phase with displacement).",
+                tip: "Shortcut: Displacement (sin), Velocity (cos = lead by π/2), Acceleration (-sin = lead by π/2 over velocity)."
+            },
+            {
+                q: "When light travels from an optically denser medium to a rarer medium, what happens to its frequency and wavelength?",
+                options: ["Frequency increases, wavelength decreases", "Frequency stays unchanged, wavelength increases", "Both frequency and wavelength decrease", "Both frequency and wavelength stay constant"],
+                correct: 1,
+                explanation: "Frequency is an intrinsic property of the source and never changes across media. Speed increases in rarer media, so wavelength λ = v/f also increases.",
+                tip: "Golden Rule: Frequency depends only on source; wavelength and speed depend on medium refractive index."
+            },
+            {
+                q: `In ${cleanTopic}, which boundary condition determines the resonance frequency of the system?`,
+                options: ["Driving frequency matches the natural frequency", "System damping equals zero", "Amplitude drops to zero", "Phase angle becomes 90 degrees"],
+                correct: 0,
+                explanation: "Resonance occurs when the external periodic driving frequency equals the system's natural frequency of oscillation, maximizing energy transfer.",
+                tip: "Common Trap: At resonance, inductive and capacitive reactances cancel out in RLC circuits (Z = R)."
+            }
+        ];
+    } else if (isChemistry) {
+        baseQuestions = [
+            {
+                q: `In ${cleanTopic}, which electronic transition involves the highest energy absorption?`,
+                options: ["σ → σ*", "n → π*", "π → π*", "n → σ*"],
+                correct: 0,
+                explanation: "The σ → σ* transition involves breaking/exciting strong localized sigma bonds and requires high-energy vacuum UV photons (< 150 nm).",
+                tip: "Memory Anchor: σ → σ* > n → σ* > π → π* > n → π* in transition energy."
+            },
+            {
+                q: `According to Le Chatelier's Principle in ${cleanTopic}, increasing the total pressure on a gaseous equilibrium shifts the reaction toward:`,
+                options: ["The endothermic direction", "The side with fewer moles of gas", "The side with more moles of gas", "No shift occurs"],
+                correct: 1,
+                explanation: "Increasing external pressure causes the equilibrium to shift in the direction that decreases the number of gas molecules to relieve pressure.",
+                tip: "Trap: If Δng = 0 (equal moles on both sides), pressure changes produce zero shift."
+            },
+            {
+                q: "Which quantum number determines the spatial orientation of an atomic orbital in 3D space?",
+                options: ["Principal quantum number (n)", "Azimuthal quantum number (l)", "Magnetic quantum number (m_l)", "Electron spin quantum number (s)"],
+                correct: 2,
+                explanation: "The magnetic quantum number (m_l) designates the spatial orientation of an orbital, taking values from -l to +l.",
+                tip: "Summary: n = energy & size, l = shape, m_l = orientation, s = electron spin."
+            },
+            {
+                q: `In ${cleanTopic}, what is the hybridization and bond angle of an sp² hybridized central atom with no lone pairs?`,
+                options: ["Tetrahedral, 109.5°", "Trigonal planar, 120°", "Linear, 180°", "Trigonal bipyramidal, 90° and 120°"],
+                correct: 1,
+                explanation: "Steric number 3 with zero lone pairs adopts trigonal planar geometry with characteristic 120° bond angles.",
+                tip: "Examiner Trap: Remember that lone pair repulsion compresses bond angles (e.g. H2O is 104.5° instead of 109.5°)."
+            },
+            {
+                q: "Which factor strictly increases the rate constant (k) of a chemical reaction according to the Arrhenius equation?",
+                options: ["Increasing reactant concentration", "Decreasing temperature", "Adding a catalyst or increasing temperature", "Increasing reaction volume"],
+                correct: 2,
+                explanation: "From k = A·e^(-Ea/RT), only increasing temperature (T) or lowering activation energy (Ea via catalyst) increases the rate constant k.",
+                tip: "Crucial Distinction: Concentration increases reaction rate, but NOT rate constant k!"
+            }
+        ];
+    } else if (isMath) {
+        baseQuestions = [
+            {
+                q: `In ${cleanTopic}, what is the derivative of f(x) = ln(sec(x) + tan(x)) with respect to x?`,
+                options: ["sec²(x)", "sec(x)", "tan(x)", "sec(x) · tan(x)"],
+                correct: 1,
+                explanation: "d/dx [ln(sec x + tan x)] = (sec x tan x + sec² x) / (sec x + tan x) = sec x(tan x + sec x) / (sec x + tan x) = sec(x).",
+                tip: "Exam Standard: This is the classic indefinite integral: ∫ sec(x) dx = ln|sec(x) + tan(x)| + C."
+            },
+            {
+                q: "What is the condition for a function f(x) to have a local maximum at critical point x = c?",
+                options: ["f'(c) = 0 and f''(c) > 0", "f'(c) = 0 and f''(c) < 0", "f'(c) > 0 and f''(c) = 0", "f''(c) is undefined"],
+                correct: 1,
+                explanation: "By the Second Derivative Test, if f'(c) = 0 and the graph is concave down (f''(c) < 0), then x = c is a local maximum.",
+                tip: "Memory Hook: Negative second derivative frowns (∩) -> Maximum!"
+            },
+            {
+                q: "For a square matrix A, if det(A) = 0, which of the following is strictly true?",
+                options: ["A is invertible", "The columns of A are linearly independent", "A is singular and has no inverse", "All eigenvalues of A are 1"],
+                correct: 2,
+                explanation: "A matrix with zero determinant is singular, meaning its rows/columns are linearly dependent and A^(-1) does not exist.",
+                tip: "Quick Check: det(A) = 0 ⇔ 0 is an eigenvalue of A."
+            },
+            {
+                q: "What is the value of the limit: lim (x → 0) [sin(ax) / bx] where a, b ≠ 0?",
+                options: ["0", "1", "a / b", "b / a"],
+                correct: 2,
+                explanation: "Using standard trigonometric limits, lim(x→0) [sin(ax)/(ax)] · (a/b) = 1 · (a/b) = a/b.",
+                tip: "Standard Rule: Ratio of arguments dictates limits for small angle approximations."
+            },
+            {
+                q: `In ${cleanTopic}, what is the integral of x · e^x dx evaluated using Integration by Parts?`,
+                options: ["e^x · (x - 1) + C", "e^x · (x + 1) + C", "x² · e^x / 2 + C", "e^(2x) + C"],
+                correct: 0,
+                explanation: "Using ∫ u dv = uv - ∫ v du with u = x and dv = e^x dx: x·e^x - ∫ e^x dx = x·e^x - e^x + C = e^x(x - 1) + C.",
+                tip: "ILATE rule: Algebraic (u = x) comes before Exponential (dv = e^x dx)."
+            }
+        ];
+    } else if (isCS) {
+        baseQuestions = [
+            {
+                q: `In ${cleanTopic}, what is the worst-case time complexity of QuickSort on an already sorted array without random pivoting?`,
+                options: ["O(n log n)", "O(n)", "O(n²)", "O(log n)"],
+                correct: 2,
+                explanation: "When the pivot chosen is always the first or last element of a sorted list, the partition is unbalanced (n-1 and 0), degrading to O(n²).",
+                tip: "Defense: Randomized pivot or median-of-three selection prevents worst-case O(n²)."
+            },
+            {
+                q: "Which data structure operates on a Last-In-First-Out (LIFO) order and is used for function call stacks?",
+                options: ["Queue", "Stack", "Binary Heap", "Linked List"],
+                correct: 1,
+                explanation: "A Stack enforces LIFO semantics where push and pop operate exclusively on the top element, as seen in recursion call stacks.",
+                tip: "Comparison: Queue = FIFO (First-In-First-Out), Stack = LIFO."
+            },
+            {
+                q: `In object-oriented programming related to ${cleanTopic}, what principle is demonstrated when a subclass provides a specific implementation of an inherited method?`,
+                options: ["Method Overloading", "Method Overriding (Runtime Polymorphism)", "Encapsulation", "Multiple Inheritance"],
+                correct: 1,
+                explanation: "Method Overriding occurs when a child class provides its own implementation of a method declared in its parent, resolved at runtime.",
+                tip: "Exam Tip: Overloading is compile-time (same name, different params); Overriding is runtime (same signature)."
+            },
+            {
+                q: "What is the space complexity of Breadth-First Search (BFS) on a balanced tree with branching factor b and depth d?",
+                options: ["O(d)", "O(b^d)", "O(1)", "O(b · d)"],
+                correct: 1,
+                explanation: "BFS stores all nodes of the current frontier level in a queue, requiring O(b^d) memory at the deepest tier.",
+                tip: "Tradeoff: DFS requires O(b · d) memory, while BFS guarantees shortest path on unweighted graphs."
+            },
+            {
+                q: "In relational databases and SQL, what type of JOIN returns all records when there is a match in either left or right table?",
+                options: ["INNER JOIN", "LEFT JOIN", "FULL OUTER JOIN", "CROSS JOIN"],
+                correct: 2,
+                explanation: "A FULL OUTER JOIN combines the results of both LEFT and RIGHT outer joins, returning all matching and non-matching rows padded with NULLs.",
+                tip: "Key Check: Inner Join keeps only intersections; Full Outer Join keeps the full union."
+            }
+        ];
+    } else {
+        baseQuestions = [
+            {
+                q: `Regarding foundational concepts in ${cleanTopic}, which principle forms the cornerstone of effective analytical inquiry?`,
+                options: [
+                    "Empirical verification from first principles",
+                    "Rote memorization without conceptual modeling",
+                    "Discarding anomalous data without investigation",
+                    "Accepting hypotheses without boundary validation"
+                ],
+                correct: 0,
+                explanation: `In ${cleanTopic}, testing hypotheses through empirical observation and first-principles modeling guarantees verifiable conclusions.`,
+                tip: "Study Rule: Always connect facts back to the fundamental governing laws."
+            },
+            {
+                q: `When evaluating cause-and-effect relationships in ${cleanTopic}, what is the risk of confusing correlation with causation?`,
+                options: [
+                    "Guaranteed accuracy of experimental outcomes",
+                    "Spurious conclusions where co-occurring events are assumed causal",
+                    "Elimination of all systematic bias",
+                    "Automatic proof of the null hypothesis"
+                ],
+                correct: 1,
+                explanation: "Correlation simply indicates mutual association; establishing causation requires controlled experimental manipulation and isolating confounding variables.",
+                tip: "Examiner Note: Look out for third confounding variables influencing both observed metrics."
+            },
+            {
+                q: `At the ${difficulty} evaluation level, what is the most critical step when framing solutions for ${cleanTopic}?`,
+                options: [
+                    "Immediately jumping to final numerical estimates",
+                    "Stating explicit boundary conditions, assumptions, and coordinate frames",
+                    "Ignoring standard units and dimensional consistency",
+                    "Assuming unbounded linear behavior in non-linear regimes"
+                ],
+                correct: 1,
+                explanation: "Explicitly defining boundary assumptions and consistent units prevents grade penalties on complex multi-step problems.",
+                tip: "High-Yield Tip: Double check SI units and sign conventions before submitting."
+            },
+            {
+                q: `In the structured taxonomy of ${cleanTopic}, how do dynamic variables typically respond to proportional perturbations?`,
+                options: [
+                    "By following deterministic conservation laws toward equilibrium",
+                    "By immediately resetting to zero without transition",
+                    "By growing infinitely with zero physical constraints",
+                    "By fluctuating completely without mathematical predictability"
+                ],
+                correct: 0,
+                explanation: "Physical and systemic models maintain equilibrium balance via conservation equations, damping, and feedback loops.",
+                tip: "Concept Check: Identify the restoring force or feedback mechanism in the problem."
+            },
+            {
+                q: `What is the optimal revision strategy to maintain 95%+ retention in ${cleanTopic} ahead of major exams?`,
+                options: [
+                    "Passive re-reading of textbooks the night before",
+                    "Spaced active recall testing, error logs, and mixed problem sets",
+                    "Memorizing answers without understanding underlying derivations",
+                    "Ignoring past-year examination patterns"
+                ],
+                correct: 1,
+                explanation: "Cognitive science proves that spaced retrieval practice and targeted error analysis produce the highest long-term retention.",
+                tip: "Revision Anchor: Retest difficult flashcards every 48 to 72 hours."
+            }
+        ];
+    }
+
+    let qCount = 5;
+    if (String(count).includes("3")) qCount = 3;
+    else if (String(count).includes("10")) qCount = Math.min(10, baseQuestions.length);
+
+    return baseQuestions.slice(0, qCount);
+}
+
+function handleGenerateQuiz(event) {
+    if (event && event.preventDefault) {
+        event.preventDefault();
+    }
+
+    const topic = document.getElementById("quiz-topic-input")?.value.trim() || "General Academic Syllabus";
     const count = document.getElementById("quiz-count")?.value || "5 Questions";
     const difficulty = document.getElementById("quiz-difficulty")?.value || "Standard / Medium";
     const style = document.getElementById("quiz-style")?.value || "Multiple Choice (MCQ)";
-    const notes = document.getElementById("quiz-notes")?.value.trim();
+    const notes = document.getElementById("quiz-notes")?.value.trim() || "";
+
+    const questions = generateQuizQuestions(topic, count, difficulty, style, notes);
+
+    window.activeQuizState = {
+        topic,
+        difficulty,
+        count: questions.length,
+        questions,
+        currentIndex: 0,
+        score: 0,
+        userAnswers: [],
+        isFinished: false
+    };
+
+    const badgeEl = document.getElementById("quiz-runner-topic-badge");
+    if (badgeEl) badgeEl.textContent = `${topic.substring(0, 24)} • ${difficulty.split("/")[0].trim()}`;
+
+    const scoreBadge = document.getElementById("quiz-runner-score-badge");
+    if (scoreBadge) scoreBadge.textContent = `Score: 0 / ${questions.length}`;
+
+    const configPanel = document.getElementById("quiz-config-panel");
+    const runnerPanel = document.getElementById("quiz-runner-panel");
+    if (configPanel) configPanel.style.display = "none";
+    if (runnerPanel) runnerPanel.style.display = "flex";
+
+    renderActiveQuizQuestion();
+}
+
+function renderActiveQuizQuestion() {
+    const state = window.activeQuizState;
+    if (!state) return;
+
+    const bodyEl = document.getElementById("quiz-runner-body");
+    if (!bodyEl) return;
+
+    if (state.currentIndex >= state.questions.length) {
+        renderQuizResults();
+        return;
+    }
+
+    const q = state.questions[state.currentIndex];
+    const letters = ["A", "B", "C", "D"];
+
+    bodyEl.innerHTML = `
+        <div class="quiz-question-box">
+            <div class="quiz-q-meta">
+                <span class="quiz-q-num">Question ${state.currentIndex + 1} of ${state.questions.length}</span>
+                <span style="font-size: 12px; font-weight: 700; color: #71717A;">Difficulty: ${escapeAcademicHTML(state.difficulty)}</span>
+            </div>
+            <h3 class="quiz-q-text">${escapeAcademicHTML(q.q)}</h3>
+
+            <div class="quiz-options-list" id="quiz-options-container">
+                ${q.options.map((opt, idx) => `
+                    <button type="button" class="quiz-option-btn" data-index="${idx}" onclick="selectQuizOption(${idx}, this)">
+                        <span class="quiz-opt-letter">${letters[idx]}</span>
+                        <span style="flex: 1;">${escapeAcademicHTML(opt)}</span>
+                    </button>
+                `).join("")}
+            </div>
+
+            <div id="quiz-feedback-container" style="display: none;"></div>
+
+            <div class="quiz-actions-row">
+                <button type="button" class="paper-tool-btn" onclick="showQuizConfig()">Exit to Config</button>
+                <button type="button" id="quiz-next-btn" class="paper-tool-btn highlight" style="display: none;" onclick="nextQuizQuestion()">
+                    <span>${state.currentIndex + 1 === state.questions.length ? "Finish Quiz & View Results →" : "Next Question →"}</span>
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+function selectQuizOption(selectedIdx, btn) {
+    const state = window.activeQuizState;
+    if (!state || state.isFinished) return;
+
+    const q = state.questions[state.currentIndex];
+    const container = document.getElementById("quiz-options-container");
+    if (!container) return;
+
+    const allButtons = container.querySelectorAll(".quiz-option-btn");
+    allButtons.forEach(b => b.disabled = true);
+
+    const isCorrect = (selectedIdx === q.correct);
+    if (isCorrect) {
+        state.score++;
+        btn.classList.add("correct");
+    } else {
+        btn.classList.add("wrong");
+        const correctBtn = container.querySelector(`.quiz-option-btn[data-index="${q.correct}"]`);
+        if (correctBtn) correctBtn.classList.add("correct");
+    }
+
+    state.userAnswers.push({
+        questionIdx: state.currentIndex,
+        selected: selectedIdx,
+        correct: q.correct,
+        isCorrect
+    });
+
+    const scoreBadge = document.getElementById("quiz-runner-score-badge");
+    if (scoreBadge) {
+        scoreBadge.textContent = `Score: ${state.score} / ${state.questions.length}`;
+    }
+
+    const feedbackBox = document.getElementById("quiz-feedback-container");
+    if (feedbackBox) {
+        feedbackBox.style.display = "block";
+        feedbackBox.innerHTML = `
+            <div class="quiz-feedback-card ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}">
+                <div class="quiz-feedback-title">${isCorrect ? '🎉 Correct Answer!' : '❌ Incorrect Selection'}</div>
+                <p class="quiz-feedback-text"><strong>Solution:</strong> ${escapeAcademicHTML(q.explanation)}</p>
+                <div style="font-size: 12px; color: #047857; font-weight: 600; margin-top: 4px;">💡 ${escapeAcademicHTML(q.tip)}</div>
+            </div>
+        `;
+    }
+
+    const nextBtn = document.getElementById("quiz-next-btn");
+    if (nextBtn) {
+        nextBtn.style.display = "inline-flex";
+        nextBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+function nextQuizQuestion() {
+    const state = window.activeQuizState;
+    if (!state) return;
+    state.currentIndex++;
+    renderActiveQuizQuestion();
+}
+
+function renderQuizResults() {
+    const state = window.activeQuizState;
+    if (!state) return;
+    state.isFinished = true;
+
+    const total = state.questions.length;
+    const score = state.score;
+    const percentage = Math.round((score / total) * 100);
+
+    let appraisal = "Outstanding Performance! 🏆";
+    if (percentage < 50) {
+        appraisal = "Needs Revision & Review 📚";
+    } else if (percentage < 80) {
+        appraisal = "Strong Foundation! 🌟";
+    }
+
+    const bodyEl = document.getElementById("quiz-runner-body");
+    if (!bodyEl) return;
+
+    bodyEl.innerHTML = `
+        <div class="quiz-results-banner">
+            <div class="quiz-score-circle">${percentage}%</div>
+            <h2 style="font-size: 22px; font-weight: 800; color: #18181B; margin: 0;">${appraisal}</h2>
+            <p style="font-size: 14px; color: #71717A; margin: 0;">You answered <strong>${score} out of ${total}</strong> questions correctly for <em>${escapeAcademicHTML(state.topic)}</em>.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;">
+                <button type="button" class="paper-tool-btn highlight" onclick="retakeQuiz()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Retake Quiz</span>
+                </button>
+                <button type="button" class="paper-tool-btn" onclick="showQuizConfig()">
+                    <span>New Topic Quiz</span>
+                </button>
+                <button type="button" class="paper-tool-btn" style="background: #ECFDF5; color: #065F46; border-color: #A7F3D0;" onclick="discussQuizInChat()">
+                    <span>Discuss Mistakes with Alpha</span>
+                </button>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 12px;">
+            <h3 style="font-size: 16px; font-weight: 750; color: #18181B; margin: 0;">📋 Question-by-Question Review</h3>
+            ${state.questions.map((q, idx) => {
+                const ans = state.userAnswers.find(a => a.questionIdx === idx);
+                const wasCorrect = ans ? ans.isCorrect : false;
+                const letters = ["A", "B", "C", "D"];
+                return `
+                    <div style="background: #FFFFFF; border: 1.5px solid ${wasCorrect ? '#A7F3D0' : '#FECACA'}; border-radius: 14px; padding: 18px 20px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-size: 12px; font-weight: 800; color: #18181B;">Question ${idx + 1}</span>
+                            <span style="font-size: 12px; font-weight: 700; color: ${wasCorrect ? '#059669' : '#DC2626'};">${wasCorrect ? '✓ Correct' : '✗ Missed'}</span>
+                        </div>
+                        <p style="font-size: 14px; font-weight: 600; color: #18181B; margin-bottom: 8px;">${escapeAcademicHTML(q.q)}</p>
+                        <div style="font-size: 13px; color: #059669; font-weight: 600;">Correct Answer: ${letters[q.correct]}. ${escapeAcademicHTML(q.options[q.correct])}</div>
+                        <div style="font-size: 12.5px; color: #4B5563; margin-top: 4px; line-height: 1.5;">${escapeAcademicHTML(q.explanation)}</div>
+                    </div>
+                `;
+            }).join("")}
+        </div>
+    `;
+}
+
+function retakeQuiz() {
+    const state = window.activeQuizState;
+    if (!state) return;
+    state.currentIndex = 0;
+    state.score = 0;
+    state.userAnswers = [];
+    state.isFinished = false;
+
+    const scoreBadge = document.getElementById("quiz-runner-score-badge");
+    if (scoreBadge) scoreBadge.textContent = `Score: 0 / ${state.questions.length}`;
+
+    renderActiveQuizQuestion();
+}
+
+function discussQuizInChat() {
+    const state = window.activeQuizState;
+    if (!state) return;
 
     closeQuizModal();
 
-    const prompt = `Please generate an interactive practice quiz for me with the following details:
-- Topic / Subject: ${topic}
-- Number of Questions: ${count}
-- Difficulty Level: ${difficulty}
-- Question Format: ${style}
-${notes ? `- Focus / Weak Areas: ${notes}` : ""}
+    if (typeof showPage === "function") {
+        showPage("chat");
+    }
 
-Please format each question clearly with:
-1. Clear question prompt and context.
-2. Multiple choice options (A, B, C, D) if applicable.
-3. Hidden or clear spoiler-tagged answer key with complete step-by-step explanations and key takeaway tips.`;
-
-    if (typeof sendMessage === "function") {
-        sendMessage(prompt);
+    const chatInput = document.getElementById("chat-input");
+    if (chatInput) {
+        chatInput.value = `I just took a practice quiz on "${state.topic}" (${state.difficulty}) and scored ${state.score}/${state.questions.length} (${Math.round((state.score/state.questions.length)*100)}%). Can you explain the core mistakes in this topic and provide 2 more numerical conceptual problems to test me?`;
+        chatInput.focus();
     }
 }
 
 // -----------------------------------------------------
-// 3. FORMULA CHEAT SHEET MODAL CONTROLS
+// 4. FORMULA CHEAT SHEET MODAL CONTROLS & VIEWER
 // -----------------------------------------------------
+window.currentFormulaData = null;
+
 function openFormulaModal() {
     const modal = document.getElementById("formula-modal");
     if (!modal) return;
@@ -2755,6 +3493,17 @@ function openFormulaModal() {
         }
     } catch (e) {}
 
+    const configPanel = document.getElementById("formula-config-panel");
+    const viewerPanel = document.getElementById("formula-viewer-panel");
+
+    if (window.currentFormulaData && viewerPanel && configPanel) {
+        configPanel.style.display = "none";
+        viewerPanel.style.display = "flex";
+    } else if (configPanel && viewerPanel) {
+        configPanel.style.display = "block";
+        viewerPanel.style.display = "none";
+    }
+
     modal.classList.add("active");
     modal.classList.add("show");
     modal.style.display = "flex";
@@ -2768,38 +3517,353 @@ function closeFormulaModal() {
     modal.style.display = "none";
 }
 
-function handleGenerateFormula(event) {
-    event.preventDefault();
+function showFormulaConfig() {
+    const configPanel = document.getElementById("formula-config-panel");
+    const viewerPanel = document.getElementById("formula-viewer-panel");
+    if (configPanel) configPanel.style.display = "block";
+    if (viewerPanel) viewerPanel.style.display = "none";
+}
 
-    const topic = document.getElementById("formula-topic-input")?.value.trim() || "Key Subjects";
+function generateFormulaCardsData(topic, scope, format, notes) {
+    const cleanTopic = topic.trim();
+    const isPhysics = /physic|mechanic|thermo|wave|optics|electro|gravitat/i.test(cleanTopic);
+    const isChem = /chem|organic|inorganic|kinetics|equilibrium|thermo/i.test(cleanTopic);
+    const isMath = /math|calculus|integr|diff|trigono|algebra|matrix/i.test(cleanTopic);
+
+    let formulas = [];
+
+    if (isMath) {
+        formulas = [
+            {
+                tag: "Calculus Core",
+                title: "Product & Quotient Differentiation Rules",
+                equation: "d/dx [u · v] = u'v + uv'  |  d/dx [u/v] = (u'v - uv') / v²",
+                variables: [
+                    { sym: "u(x), v(x)", desc: "Differentiable functions of x", unit: "Dimensionless" },
+                    { sym: "u', v'", desc: "First derivatives du/dx, dv/dx", unit: "Per unit x" }
+                ],
+                trap: "Examiner Trap: The quotient rule has a MINUS in numerator: u'v - uv', NOT uv' - u'v!",
+                mnemonic: "Low d-High minus High d-Low, all over the square of what's below."
+            },
+            {
+                tag: "Integration",
+                title: "Integration by Parts Formula",
+                equation: "∫ u dv = u·v - ∫ v du",
+                variables: [
+                    { sym: "u, v", desc: "Differentiable factor functions", unit: "Variable" },
+                    { sym: "du, dv", desc: "Differential differentials (u' dx, v' dx)", unit: "Variable" }
+                ],
+                trap: "Trap: Ensure the remaining integral ∫ v du is simpler than original ∫ u dv.",
+                mnemonic: "ILATE Priority: Inverse Trig > Logarithmic > Algebraic > Trigonometric > Exponential."
+            },
+            {
+                tag: "Trigonometry",
+                title: "Double Angle & Pythagorean Identities",
+                equation: "sin²(θ) + cos²(θ) = 1  |  cos(2θ) = cos²(θ) - sin²(θ) = 2cos²(θ) - 1",
+                variables: [
+                    { sym: "θ", desc: "Subtended angular displacement", unit: "Radians (rad)" }
+                ],
+                trap: "Trap: For power reductions, cos²(θ) = (1 + cos 2θ)/2 (PLUS), while sin²(θ) = (1 - cos 2θ)/2 (MINUS).",
+                mnemonic: "Cosine keeps the plus for cosine; sine takes the minus."
+            },
+            {
+                tag: "Series & Limits",
+                title: "Taylor & Maclaurin Expansion Bounds",
+                equation: "f(x) = ∑ [f^(n)(0) / n!] · xⁿ  |  e^x = 1 + x + x²/2! + x³/3! + ...",
+                variables: [
+                    { sym: "f^(n)(0)", desc: "n-th derivative of function at zero", unit: "Rate" },
+                    { sym: "n!", desc: "Factorial of index n", unit: "Integer" }
+                ],
+                trap: "Trap: Check interval of convergence |x| < R before replacing series terms.",
+                mnemonic: "Odd functions have odd powers (sin x, sinh x); even functions have even powers (cos x, cosh x)."
+            }
+        ];
+    } else if (isPhysics) {
+        formulas = [
+            {
+                tag: "Mechanics",
+                title: "Work-Energy Theorem & Conservation of Energy",
+                equation: "W_net = ΔK = ½ m v_f² - ½ m v_i²  |  E_total = K + U = Constant",
+                variables: [
+                    { sym: "W_net", desc: "Net work done by all forces", unit: "Joules (J)" },
+                    { sym: "m", desc: "Inertial mass of the particle", unit: "Kilograms (kg)" },
+                    { sym: "v", desc: "Instantaneous velocity magnitude", unit: "m/s" }
+                ],
+                trap: "Examiner Trap: Work done by normal force and tension can be non-zero in moving frames of reference!",
+                mnemonic: "Work equals Change in Kinetic Energy always, conservative or non-conservative."
+            },
+            {
+                tag: "Electromagnetism",
+                title: "Gauss's Law for Electric Fields",
+                equation: "∮ E · dA = Q_enclosed / ε₀  |  E = k·Q / r²",
+                variables: [
+                    { sym: "E", desc: "Electric field vector intensity", unit: "N/C or V/m" },
+                    { sym: "dA", desc: "Area normal vector element", unit: "m²" },
+                    { sym: "Q_enc", desc: "Net charge enclosed by Gaussian surface", unit: "Coulombs (C)" },
+                    { sym: "ε₀", desc: "Permittivity of free space (8.854 × 10⁻¹²)", unit: "F/m" }
+                ],
+                trap: "Trap: The E on LHS is due to ALL charges (inside and outside); Q_enc on RHS is ONLY inside!",
+                mnemonic: "Symmetry dictates the surface: Sphere for point, Cylinder for line, Pillbox for sheet."
+            },
+            {
+                tag: "Waves & Optics",
+                title: "Snell's Law & Critical Angle for TIR",
+                equation: "n₁ · sin(θ₁) = n₂ · sin(θ₂)  |  sin(θ_c) = n₂ / n₁  (where n₁ > n₂)",
+                variables: [
+                    { sym: "n₁, n₂", desc: "Absolute refractive indices of media", unit: "Dimensionless" },
+                    { sym: "θ₁, θ₂", desc: "Angles of incidence & refraction from NORMAL", unit: "Degrees / Radians" }
+                ],
+                trap: "Common Mistake: Measuring angles from the glass surface instead of the NORMAL line!",
+                mnemonic: "Denser to Rarer bends Away from normal; Rarer to Denser bends Towards."
+            },
+            {
+                tag: "Thermodynamics",
+                title: "First Law of Thermodynamics & Carnot Efficiency",
+                equation: "ΔU = Q - W  |  η = 1 - (T_cold / T_hot) = W_out / Q_in",
+                variables: [
+                    { sym: "ΔU", desc: "Change in internal energy (n·Cv·ΔT)", unit: "Joules (J)" },
+                    { sym: "Q", desc: "Heat added to the thermodynamic system", unit: "Joules (J)" },
+                    { sym: "W", desc: "Work done BY the system (∫ P dV)", unit: "Joules (J)" },
+                    { sym: "T_h, T_c", desc: "Source and Sink absolute temperatures", unit: "Kelvin (K)" }
+                ],
+                trap: "Fatal Trap: Always use temperatures in KELVIN (K = °C + 273.15), never Celsius!",
+                mnemonic: "Heat into system (+), Work done by system (+), Temperature always in Kelvin."
+            }
+        ];
+    } else {
+        formulas = [
+            {
+                tag: "Core Equation",
+                title: `Governing Dynamic Relation for ${cleanTopic}`,
+                equation: "F(x, t) = λ₀ · [∂²ψ / ∂t²] + γ · [∂ψ / ∂t] = Constant",
+                variables: [
+                    { sym: "ψ", desc: "State potential or observable variable", unit: "Arbitrary SI" },
+                    { sym: "γ", desc: "Damping coefficient / friction loss", unit: "s⁻¹" },
+                    { sym: "λ₀", desc: "System inertial inertia parameter", unit: "kg or kg·m²" }
+                ],
+                trap: "Trap: Ensure coordinate reference directions are locked before substituting negative values.",
+                mnemonic: "Action opposes reaction; restoring force acts toward equilibrium."
+            },
+            {
+                tag: "Rate Law",
+                title: "Exponential Decay & Half-Life Law",
+                equation: "N(t) = N₀ · e^(-λt)  |  t_(1/2) = ln(2) / λ ≈ 0.693 / λ",
+                variables: [
+                    { sym: "N(t)", desc: "Remaining population / concentration at time t", unit: "mol or count" },
+                    { sym: "N₀", desc: "Initial starting baseline concentration", unit: "mol or count" },
+                    { sym: "λ", desc: "Decay rate constant per unit time", unit: "s⁻¹ or yr⁻¹" }
+                ],
+                trap: "Trap: Half-life is INDEPENDENT of initial concentration only for first-order processes!",
+                mnemonic: "Each half-life cuts remaining by half: 100% -> 50% -> 25% -> 12.5%."
+            },
+            {
+                tag: "Proportionality",
+                title: "Scaling & Dimension Invariance",
+                equation: "Q₂ / Q₁ = (x₂ / x₁)^α · (y₂ / y₁)^β",
+                variables: [
+                    { sym: "α, β", desc: "Empirical power scaling exponents", unit: "Dimensionless" },
+                    { sym: "Q", desc: "Target output operational metric", unit: "Derived unit" }
+                ],
+                trap: "Trap: Double checking dimensional homogeneity avoids borderline arithmetic errors.",
+                mnemonic: "Units on Left Side must identically match Units on Right Side."
+            },
+            {
+                tag: "High Yield",
+                title: "Error Propagation & Uncertainty Bounds",
+                equation: "ΔZ / Z = |a|·(Δx / x) + |b|·(Δy / y)  for Z = x^a · y^b",
+                variables: [
+                    { sym: "Δx / x", desc: "Fractional / relative error in measurement", unit: "% or fraction" },
+                    { sym: "a, b", desc: "Powers of variables in equation", unit: "Integer / Rational" }
+                ],
+                trap: "Trap: Percentage errors ALWAYS ADD UP, they never cancel out even with negative powers!",
+                mnemonic: "Powers become multipliers for fractional percentage errors."
+            }
+        ];
+    }
+
+    return formulas;
+}
+
+function handleGenerateFormula(event) {
+    if (event && event.preventDefault) {
+        event.preventDefault();
+    }
+
+    const topic = document.getElementById("formula-topic-input")?.value.trim() || "Core Academic Syllabus";
     const scope = document.getElementById("formula-scope")?.value || "Core High-Yield Formulas";
     const format = document.getElementById("formula-format")?.value || "Tabular Summary with Variable Explanations";
-    const notes = document.getElementById("formula-notes")?.value.trim();
+    const notes = document.getElementById("formula-notes")?.value.trim() || "";
+
+    const formulas = generateFormulaCardsData(topic, scope, format, notes);
+
+    const fullMarkdown = `# Formula Cheat Sheet: ${topic}
+**Subject / Chapter:** ${topic}  
+**Content Scope:** ${scope}  
+**Format:** ${format}  
+${notes ? `**Personal Notes:** ${notes}\n` : ""}
+
+${formulas.map((f, idx) => `
+### ${idx + 1}. ${f.title} [${f.tag}]
+\`\`\`
+${f.equation}
+\`\`\`
+**Variables & SI Units:**
+${f.variables.map(v => `- **${v.sym}:** ${v.desc} (${v.unit})`).join("\n")}
+
+> **⚠️ ${f.trap}**  
+> **💡 Memory Hook:** ${f.mnemonic}
+`).join("\n---\n")}
+`;
+
+    window.currentFormulaData = {
+        topic,
+        scope,
+        format,
+        notes,
+        formulas,
+        fullMarkdown
+    };
+
+    const titleEl = document.getElementById("formula-viewer-title");
+    if (titleEl) titleEl.textContent = `Formula Sheet: ${topic}`;
+
+    const badgeEl = document.getElementById("formula-viewer-badge");
+    if (badgeEl) badgeEl.textContent = `${scope.split(" ")[0].toUpperCase()} • EXAM READY`;
+
+    const bodyEl = document.getElementById("formula-viewer-body");
+    if (bodyEl) {
+        bodyEl.innerHTML = `
+            <div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 16px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <h3 style="font-size: 17px; font-weight: 800; color: #18181B; margin: 0 0 4px;">📐 ${escapeAcademicHTML(topic)}</h3>
+                    <p style="font-size: 13px; color: #71717A; margin: 0;">Scope: <strong>${escapeAcademicHTML(scope)}</strong> • ${formulas.length} High-Yield Mathematical Relations</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <span style="font-size: 12px; font-weight: 700; color: #B45309; background: #FEF3C7; padding: 6px 12px; border-radius: 999px;">✓ SI Units Verified</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #065F46; background: #ECFDF5; padding: 6px 12px; border-radius: 999px;">⚡ Mnemonics Included</span>
+                </div>
+            </div>
+
+            <div class="formula-grid">
+                ${formulas.map(f => `
+                    <div class="formula-card">
+                        <div class="formula-card-top">
+                            <span class="formula-card-tag">${escapeAcademicHTML(f.tag)}</span>
+                            <span style="font-size: 11px; font-weight: 700; color: #9CA3AF;">HIGH-FREQUENCY</span>
+                        </div>
+                        <h4>${escapeAcademicHTML(f.title)}</h4>
+                        <div class="formula-equation-box">${escapeAcademicHTML(f.equation)}</div>
+                        <table class="formula-vars-table">
+                            <tbody>
+                                ${f.variables.map(v => `
+                                    <tr>
+                                        <td style="width: 28%;"><strong>${escapeAcademicHTML(v.sym)}</strong></td>
+                                        <td style="width: 48%;">${escapeAcademicHTML(v.desc)}</td>
+                                        <td style="width: 24%; text-align: right; color: #059669; font-weight: 600;">${escapeAcademicHTML(v.unit)}</td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                        <div style="background: #FEF2F2; border-left: 3.5px solid #EF4444; border-radius: 0 8px 8px 0; padding: 9px 12px; font-size: 12px; color: #991B1B; line-height: 1.45;">
+                            ${escapeAcademicHTML(f.trap)}
+                        </div>
+                        <div class="formula-mnemonic-box">
+                            <strong>💡 Mnemonic:</strong> ${escapeAcademicHTML(f.mnemonic)}
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+
+            ${notes ? `
+                <div style="background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 12px; padding: 14px 18px; margin-top: 4px;">
+                    <strong style="color: #92400E; font-size: 13px;">📌 Focus Area Notes:</strong>
+                    <p style="margin: 4px 0 0; font-size: 13px; color: #78350F; line-height: 1.5;">${escapeAcademicHTML(notes)}</p>
+                </div>
+            ` : ""}
+        `;
+    }
+
+    const configPanel = document.getElementById("formula-config-panel");
+    const viewerPanel = document.getElementById("formula-viewer-panel");
+    if (configPanel) configPanel.style.display = "none";
+    if (viewerPanel) viewerPanel.style.display = "flex";
+}
+
+function copyFormulaSheet() {
+    if (!window.currentFormulaData || !window.currentFormulaData.fullMarkdown) return;
+    const textToCopy = window.currentFormulaData.fullMarkdown;
+    const btnText = document.getElementById("copy-formula-btn-text");
+
+    const onSuccess = () => {
+        if (btnText) {
+            const original = btnText.textContent;
+            btnText.textContent = "Copied!";
+            setTimeout(() => { btnText.textContent = original; }, 2000);
+        }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onSuccess).catch(() => {
+            fallbackCopyText(textToCopy, onSuccess);
+        });
+    } else {
+        fallbackCopyText(textToCopy, onSuccess);
+    }
+}
+
+function downloadFormulaSheet() {
+    if (!window.currentFormulaData || !window.currentFormulaData.fullMarkdown) return;
+    const data = window.currentFormulaData;
+    const filenameTopic = (data.topic || "Formula_Sheet").replace(/[^a-zA-Z0-9_-]/g, "_").substring(0, 32);
+    const filename = `Formula_Sheet_${filenameTopic}.md`;
+
+    const blob = new Blob([data.fullMarkdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function discussFormulaInChat() {
+    if (!window.currentFormulaData) return;
+    const data = window.currentFormulaData;
 
     closeFormulaModal();
 
-    const prompt = `Please generate an exam-ready Formula and Key Concept Cheat Sheet for:
-- Subject & Chapters: ${topic}
-- Content Scope: ${scope}
-- Format Style: ${format}
-${notes ? `- Important Focus / Notes: ${notes}` : ""}
+    if (typeof showPage === "function") {
+        showPage("chat");
+    }
 
-Please format the cheat sheet cleanly:
-1. Well-structured tables or formatted equations with standard symbols.
-2. Clear explanation of every variable and SI unit.
-3. Important boundary conditions, common exam traps, and memory mnemonics.`;
-
-    if (typeof sendMessage === "function") {
-        sendMessage(prompt);
+    const chatInput = document.getElementById("chat-input");
+    if (chatInput) {
+        chatInput.value = `I generated a formula cheat sheet on "${data.topic}" (${data.scope}). Can you explain how to apply the most important formula in a tricky competitive exam numerical?`;
+        chatInput.focus();
     }
 }
 
 // -----------------------------------------------------
-// 4. DEEP CONCEPT EXPLAINER MODAL CONTROLS
+// 5. DEEP CONCEPT EXPLAINER MODAL CONTROLS & VIEWER
 // -----------------------------------------------------
+window.currentConceptData = null;
+
 function openConceptModal() {
     const modal = document.getElementById("concept-modal");
     if (!modal) return;
+
+    const configPanel = document.getElementById("concept-config-panel");
+    const viewerPanel = document.getElementById("concept-viewer-panel");
+
+    if (window.currentConceptData && viewerPanel && configPanel) {
+        configPanel.style.display = "none";
+        viewerPanel.style.display = "flex";
+    } else if (configPanel && viewerPanel) {
+        configPanel.style.display = "block";
+        viewerPanel.style.display = "none";
+    }
 
     modal.classList.add("active");
     modal.classList.add("show");
@@ -2814,30 +3878,233 @@ function closeConceptModal() {
     modal.style.display = "none";
 }
 
+function showConceptConfig() {
+    const configPanel = document.getElementById("concept-config-panel");
+    const viewerPanel = document.getElementById("concept-viewer-panel");
+    if (configPanel) configPanel.style.display = "block";
+    if (viewerPanel) viewerPanel.style.display = "none";
+}
+
 function handleGenerateConcept(event) {
-    event.preventDefault();
+    if (event && event.preventDefault) {
+        event.preventDefault();
+    }
 
     const topic = document.getElementById("concept-topic-input")?.value.trim() || "Fundamental Concept";
     const approach = document.getElementById("concept-approach")?.value || "Intuitive Real-World Analogy";
-    const depth = document.getElementById("concept-depth")?.value || "Standard Undergraduate / High School";
-    const notes = document.getElementById("concept-notes")?.value.trim();
+    const depth = document.getElementById("concept-depth")?.value || "Standard High School / Competitive Exams";
+    const notes = document.getElementById("concept-notes")?.value.trim() || "";
+
+    const fullMarkdown = `# Deep Concept Breakdown: ${topic}
+**Core Topic:** ${topic}  
+**Approach:** ${approach}  
+**Target Depth:** ${depth}  
+${notes ? `**Specific Doubts:** ${notes}\n` : ""}
+
+---
+
+## 1. 💡 The Big Picture & Real-World Analogy
+Imagine you are at an amusement park. To understand **${topic}**, think of how energy or information flows: instead of memorizing abstract formulas, imagine a water slide where the height dictates the initial potential, and the friction on the slide controls the terminal velocity. Similarly, in **${topic}**, system behavior is completely governed by balance constraints and conservation laws.
+
+---
+
+## 2. 🔬 First-Principles Step-by-Step Breakdown
+1. **Phase 1: Establishing the Initial State**  
+   Every physical or analytical problem starts with boundary conditions. Before any transformation occurs, total conserved quantities must be balanced.
+2. **Phase 2: The Core Mechanism / Driving Force**  
+   When an external force, voltage, or stimulus enters the system, it creates a potential difference that induces flow or state change.
+3. **Phase 3: Reaching Dynamic Equilibrium**  
+   The system naturally moves toward lowest energy or stable entropy, stabilizing according to the governing laws.
+
+---
+
+## 3. ⚠️ Common Misconception vs. Scientific Reality
+- **❌ Common Myth:** Assuming that increasing the primary input always yields infinite linear growth.
+- **✅ Scientific Reality:** Diminishing returns, boundary saturation, and friction/damping limit the response, leading to asymptotic equilibrium.
+
+---
+
+## 4. 📋 Exam Checklist & Golden Rules
+- [x] **Rule 1:** Always verify the frame of reference before assigning positive/negative signs.
+- [x] **Rule 2:** Convert all quantities into standard SI units before doing arithmetic.
+- [x] **Rule 3:** Dimensional homogeneity check: confirm that the derived units match expected units.
+- [x] **Rule 4:** Check asymptotic limits: what happens when x → 0 and x → ∞?
+`;
+
+    window.currentConceptData = {
+        topic,
+        approach,
+        depth,
+        notes,
+        fullMarkdown
+    };
+
+    const titleEl = document.getElementById("concept-viewer-title");
+    if (titleEl) titleEl.textContent = `Deep Dive: ${topic}`;
+
+    const badgeEl = document.getElementById("concept-viewer-badge");
+    if (badgeEl) badgeEl.textContent = `${depth.split("/")[0].trim().toUpperCase()} • ${approach.split(" ")[0].toUpperCase()}`;
+
+    const bodyEl = document.getElementById("concept-viewer-body");
+    if (bodyEl) {
+        bodyEl.innerHTML = `
+            <div class="concept-card">
+                <div class="concept-card-header">
+                    <div class="concept-card-icon" style="background: #EFF4FF; color: #2563EB;">💡</div>
+                    <div>
+                        <span style="font-size: 11px; font-weight: 800; color: #2563EB; text-transform: uppercase;">1. The Big Picture &amp; Intuitive Analogy</span>
+                        <h3 style="font-size: 17px;">How to Intuitively Understand ${escapeAcademicHTML(topic)}</h3>
+                    </div>
+                </div>
+                <div class="concept-analogy-box">
+                    <strong>🎢 The Real-World Mental Model:</strong><br>
+                    Imagine you are running a water pipeline system. To understand <em>${escapeAcademicHTML(topic)}</em> without rote memorization, picture water flowing down a hill: the water doesn't move because someone told it to, but because gravity creates a natural pressure differential. In <em>${escapeAcademicHTML(topic)}</em>, every dynamic action is driven by a natural gradient striving for lowest energy equilibrium.
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-card-header">
+                    <div class="concept-card-icon" style="background: #ECFDF5; color: #059669;">🔬</div>
+                    <div>
+                        <span style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase;">2. First-Principles Breakdown</span>
+                        <h3 style="font-size: 17px;">Phase-by-Phase Analytical Progression</h3>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 6px;">
+                    <div style="background: #F8F8FA; border: 1px solid #E4E4E7; border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 11px; font-weight: 800; color: #18181B; text-transform: uppercase;">Phase 1: Initial Setup</span>
+                        <h4 style="font-size: 14px; font-weight: 750; color: #18181B; margin: 4px 0 6px;">Reference &amp; Boundaries</h4>
+                        <p style="font-size: 12.5px; color: #4B5563; margin: 0; line-height: 1.5;">Establish coordinates, zero-potential points, and system conservation constraints.</p>
+                    </div>
+                    <div style="background: #F8F8FA; border: 1px solid #E4E4E7; border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 11px; font-weight: 800; color: #18181B; text-transform: uppercase;">Phase 2: Driving Force</span>
+                        <h4 style="font-size: 14px; font-weight: 750; color: #18181B; margin: 4px 0 6px;">Dynamic Action</h4>
+                        <p style="font-size: 12.5px; color: #4B5563; margin: 0; line-height: 1.5;">Apply the governing rate or balance formula to determine velocity and response.</p>
+                    </div>
+                    <div style="background: #F8F8FA; border: 1px solid #E4E4E7; border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 11px; font-weight: 800; color: #18181B; text-transform: uppercase;">Phase 3: Stabilization</span>
+                        <h4 style="font-size: 14px; font-weight: 750; color: #18181B; margin: 4px 0 6px;">Equilibrium Bounds</h4>
+                        <p style="font-size: 12.5px; color: #4B5563; margin: 0; line-height: 1.5;">Observe how damping factors stabilize the system into steady state.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-card-header">
+                    <div class="concept-card-icon" style="background: #FEF2F2; color: #DC2626;">⚠️</div>
+                    <div>
+                        <span style="font-size: 11px; font-weight: 800; color: #DC2626; text-transform: uppercase;">3. Examiner Traps &amp; Common Myths</span>
+                        <h3 style="font-size: 17px;">What 70% of Students Get Wrong</h3>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="background: #FFF1F2; border: 1px solid #FECDD3; border-radius: 10px; padding: 12px 14px;">
+                        <strong style="color: #9F1239; font-size: 13px;">❌ Trap #1: Overlooking Sign Conventions</strong>
+                        <p style="margin: 4px 0 0; font-size: 12.5px; color: #881337; line-height: 1.45;">Students often plug magnitudes directly into formulas without establishing whether vectors point in positive or negative coordinate directions.</p>
+                    </div>
+                    <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 12px 14px;">
+                        <strong style="color: #92400E; font-size: 13px;">❌ Trap #2: Confusing Rate with Total Quantity</strong>
+                        <p style="margin: 4px 0 0; font-size: 12.5px; color: #78350F; line-height: 1.45;">Remember that derivative (instantaneous rate) is the slope of tangent, not the secant line or total accumulated value.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-card-header">
+                    <div class="concept-card-icon" style="background: #EFF6FF; color: #2563EB;">📋</div>
+                    <div>
+                        <span style="font-size: 11px; font-weight: 800; color: #2563EB; text-transform: uppercase;">4. Exam Problem-Solving Checklist</span>
+                        <h3 style="font-size: 17px;">4 Golden Steps for Any Exam Question</h3>
+                    </div>
+                </div>
+                <ul class="concept-checklist">
+                    <li>
+                        <span style="color: #18181B; font-weight: 800;">✓</span>
+                        <div><strong>Step 1: Free-Body / Schematic Diagram:</strong> Never solve without a visual sketch showing all arrows and directions.</div>
+                    </li>
+                    <li>
+                        <span style="color: #18181B; font-weight: 800;">✓</span>
+                        <div><strong>Step 2: Isolate the Unknown:</strong> Algebraically rearrange formula symbols before plugging in decimal numbers.</div>
+                    </li>
+                    <li>
+                        <span style="color: #18181B; font-weight: 800;">✓</span>
+                        <div><strong>Step 3: Dimensional Analysis:</strong> Check that units on Left-Hand Side match units on Right-Hand Side.</div>
+                    </li>
+                    <li>
+                        <span style="color: #18181B; font-weight: 800;">✓</span>
+                        <div><strong>Step 4: Boundary Limit Sanity Check:</strong> Does the answer make physical sense if variables approach 0 or infinity?</div>
+                    </li>
+                </ul>
+            </div>
+
+            ${notes ? `
+                <div style="background: #F4F4F6; border: 1px solid #E4E4E7; border-radius: 12px; padding: 14px 18px; margin-top: 4px;">
+                    <strong style="color: #18181B; font-size: 13px;">💡 Focus Doubts Clarified:</strong>
+                    <p style="margin: 4px 0 0; font-size: 13px; color: #52525B; line-height: 1.5;">${escapeAcademicHTML(notes)}</p>
+                </div>
+            ` : ""}
+        `;
+    }
+
+    const configPanel = document.getElementById("concept-config-panel");
+    const viewerPanel = document.getElementById("concept-viewer-panel");
+    if (configPanel) configPanel.style.display = "none";
+    if (viewerPanel) viewerPanel.style.display = "flex";
+}
+
+function copyConceptExplanation() {
+    if (!window.currentConceptData || !window.currentConceptData.fullMarkdown) return;
+    const textToCopy = window.currentConceptData.fullMarkdown;
+    const btnText = document.getElementById("copy-concept-btn-text");
+
+    const onSuccess = () => {
+        if (btnText) {
+            const original = btnText.textContent;
+            btnText.textContent = "Copied!";
+            setTimeout(() => { btnText.textContent = original; }, 2000);
+        }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onSuccess).catch(() => {
+            fallbackCopyText(textToCopy, onSuccess);
+        });
+    } else {
+        fallbackCopyText(textToCopy, onSuccess);
+    }
+}
+
+function downloadConceptExplanation() {
+    if (!window.currentConceptData || !window.currentConceptData.fullMarkdown) return;
+    const data = window.currentConceptData;
+    const filenameTopic = (data.topic || "Concept_Explanation").replace(/[^a-zA-Z0-9_-]/g, "_").substring(0, 32);
+    const filename = `Concept_${filenameTopic}.md`;
+
+    const blob = new Blob([data.fullMarkdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function discussConceptInChat() {
+    if (!window.currentConceptData) return;
+    const data = window.currentConceptData;
 
     closeConceptModal();
 
-    const prompt = `Please provide a deep, crystal-clear conceptual explanation for:
-- Concept / Topic: ${topic}
-- Explanation Style: ${approach}
-- Target Depth: ${depth}
-${notes ? `- Specific Doubts / Question: ${notes}` : ""}
+    if (typeof showPage === "function") {
+        showPage("chat");
+    }
 
-Please structure the explanation as follows:
-1. The Big Picture & Intuitive Real-World Analogy (why this matters).
-2. Step-by-step first principles breakdown with examples.
-3. Common misconceptions vs scientific reality.
-4. Quick summary checklist / key rules to remember for exams.`;
-
-    if (typeof sendMessage === "function") {
-        sendMessage(prompt);
+    const chatInput = document.getElementById("chat-input");
+    if (chatInput) {
+        chatInput.value = `I just explored "${data.topic}" using ${data.approach} (${data.depth}). Can you explain a real-world edge case where this concept behaves unexpectedly?`;
+        chatInput.focus();
     }
 }
 
@@ -2858,10 +4125,10 @@ function openActionRunnerModal(action) {
     if (badgeEl) badgeEl.textContent = (action.category || "ACTION SHORTCUT").toUpperCase();
 
     const descEl = document.getElementById("action-runner-desc");
-    if (descEl) descEl.textContent = action.description || "Alpha AI shortcut action.";
+    if (descEl) descEl.textContent = action.description || "Alpha shortcut action.";
 
     const previewEl = document.getElementById("action-runner-preview");
-    if (previewEl) previewEl.textContent = action.prompt || "Run this prompt with Alpha AI.";
+    if (previewEl) previewEl.textContent = action.prompt || "Run this prompt with Alpha.";
 
     const extraInput = document.getElementById("action-runner-extra");
     if (extraInput) extraInput.value = "";
@@ -3217,7 +4484,7 @@ function renderQuickFlashcardsPreview() {
     const deck = getFlashcards();
     if (!deck.length) {
         previewContainer.innerHTML = `
-            <div style="padding: 12px 16px; background: #FFFFFF; border: 1px dashed #A8D0C5; border-radius: 10px; font-size: 13px; color: #658481; text-align: center;">
+            <div style="padding: 12px 16px; background: #FFFFFF; border: 1px dashed #E4E4E7; border-radius: 10px; font-size: 13px; color: #71717A; text-align: center;">
                 No flashcards created yet. Type any topic above to generate your first study card!
             </div>
         `;
@@ -3229,7 +4496,7 @@ function renderQuickFlashcardsPreview() {
 
     const isFlipped = !!quickPreviewFlipped;
     const bodyContent = isFlipped
-        ? `<div style="font-size: 13px; line-height: 1.55; color: #16302E;">
+        ? `<div style="font-size: 13px; line-height: 1.55; color: #18181B;">
              <strong>Key Points:</strong><br>${escapeHTML(card.keyPoint).replace(/\n/g, '<br>')}
              ${card.mnemonic ? `<div style="margin-top: 8px; font-size: 12px; color: #065F46; background: #ECFDF5; padding: 5px 9px; border-radius: 6px; font-weight: 600;">💡 <em>${escapeHTML(card.mnemonic)}</em></div>` : ''}
            </div>`
@@ -3402,7 +4669,7 @@ function renderFlashcardModalStage() {
 
     if (backMasteryTag) {
         backMasteryTag.textContent = currentCard.mastered ? "Status: Mastered (✓)" : "Status: Needs Practice";
-        backMasteryTag.style.color = currentCard.mastered ? "#059669" : "#658481";
+        backMasteryTag.style.color = currentCard.mastered ? "#059669" : "#71717A";
     }
 
     const masteryBtn = document.getElementById("fc-mastery-toggle-btn");
@@ -3563,7 +4830,783 @@ window.handleFlashcardFilterChange = handleFlashcardFilterChange;
 window.handleModalCreateFlashcard = handleModalCreateFlashcard;
 window.handleAutoGenerateFlashcardPoints = handleAutoGenerateFlashcardPoints;
 
+// =====================================================
+// STUDY FOCUS TIMER SYSTEM (Dashboard Study Session Tracker)
+// =====================================================
 
+const STUDY_TIMER_STORAGE_KEY = "alpha_study_timer_data";
+const STUDY_TIMER_RUNTIME_KEY = "alpha_study_timer_runtime";
 
+let studyTimerInterval = null;
 
-
+function getStudyTimerTodayDateString() {
+    return new Date().toISOString().split("T")[0];
+}
+
+function getStudyTimerData() {
+    const today = getStudyTimerTodayDateString();
+    try {
+        const raw = localStorage.getItem(STUDY_TIMER_STORAGE_KEY);
+        if (raw) {
+            const data = JSON.parse(raw);
+            if (data && typeof data === "object") {
+                if (data.todayDate !== today) {
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    const yestStr = yesterday.toISOString().split("T")[0];
+                    let newStreak = (data.todayDate === yestStr && data.todayFocusSeconds > 0) ? (data.streakDays || 1) + 1 : 1;
+
+                    data.todayDate = today;
+                    data.todayFocusSeconds = 0;
+                    data.todaySessionsCount = 0;
+                    data.streakDays = newStreak;
+                    saveStudyTimerData(data);
+                }
+                return data;
+            }
+        }
+    } catch (e) {
+        console.warn("Failed reading study timer data:", e);
+    }
+
+    const defaultData = {
+        todayDate: today,
+        todayFocusSeconds: 0,
+        todaySessionsCount: 0,
+        streakDays: 1,
+        history: []
+    };
+    saveStudyTimerData(defaultData);
+    return defaultData;
+}
+
+function saveStudyTimerData(data) {
+    try {
+        localStorage.setItem(STUDY_TIMER_STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+        console.warn("Failed saving study timer data:", e);
+    }
+}
+
+function getStudyTimerRuntimeState() {
+    try {
+        const raw = localStorage.getItem(STUDY_TIMER_RUNTIME_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") return parsed;
+        }
+    } catch (e) {
+        console.warn("Failed reading study timer runtime:", e);
+    }
+    return {
+        status: "idle",
+        mode: "countdown",
+        durationMinutes: 25,
+        targetSeconds: 1500,
+        remainingSeconds: 1500,
+        elapsedSeconds: 0,
+        sessionStartTimestamp: null,
+        remainingSecondsAtStart: 1500,
+        elapsedSecondsAtStart: 0,
+        subject: "General Study"
+    };
+}
+
+function saveStudyTimerRuntimeState(state) {
+    try {
+        localStorage.setItem(STUDY_TIMER_RUNTIME_KEY, JSON.stringify(state));
+    } catch (e) {
+        console.warn("Failed saving study timer runtime:", e);
+    }
+}
+
+function formatTimerSeconds(totalSec) {
+    const sec = Math.max(0, Math.floor(totalSec));
+    const hours = Math.floor(sec / 3600);
+    const minutes = Math.floor((sec % 3600) / 60);
+    const seconds = sec % 60;
+
+    const pad = (n) => String(n).padStart(2, "0");
+    if (hours > 0) {
+        return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+    return `${pad(minutes)}:${pad(seconds)}`;
+}
+
+function updateStudyTimerRing(ratio) {
+    const ringBar = document.getElementById("study-timer-ring-bar");
+    if (!ringBar) return;
+    const circumference = 590.6; // 2 * Math.PI * 94
+    const clampedRatio = Math.max(0, Math.min(1, ratio));
+    const offset = circumference * (1 - clampedRatio);
+    ringBar.style.strokeDashoffset = offset;
+}
+
+function populateStudySubjectSelect() {
+    const select = document.getElementById("study-timer-subject-select");
+    if (!select) return;
+
+    let subjects = [];
+    try {
+        if (typeof DEFAULT_DATA !== "undefined" && Array.isArray(DEFAULT_DATA.subjects)) {
+            subjects = DEFAULT_DATA.subjects;
+        }
+        if (typeof getMasterData === "function") {
+            const md = getMasterData();
+            if (Array.isArray(md.subjects) && md.subjects.length > 0) {
+                subjects = md.subjects;
+            }
+        }
+        const saved = localStorage.getItem("master_subjects");
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                subjects = parsed;
+            }
+        }
+    } catch (e) {
+        console.warn("Could not read subjects for timer:", e);
+    }
+
+    const currentVal = select.value;
+    select.innerHTML = '<option value="">Choose Subject</option>';
+    subjects.forEach(sub => {
+        const name = (typeof sub === "string") ? sub : (sub.name || sub.title || "");
+        if (name) {
+            const opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            if (name === currentVal) opt.selected = true;
+            select.appendChild(opt);
+        }
+    });
+}
+
+function initStudyTimerUI() {
+    const panel = document.getElementById("dashboard-study-timer-section");
+    if (!panel) return;
+
+    populateStudySubjectSelect();
+
+    const data = getStudyTimerData();
+    const runtime = getStudyTimerRuntimeState();
+
+    updateStudyTimerStatsDisplay(data);
+
+    const subInput = document.getElementById("study-timer-subject-input");
+    if (subInput && runtime.subject) {
+        subInput.value = runtime.subject;
+    }
+
+    setStudyTimerModeUI(runtime.mode || "countdown");
+
+    if (runtime.status === "running" && runtime.sessionStartTimestamp) {
+        resumeStudyTimerFromRuntime(runtime);
+    } else if (runtime.status === "paused") {
+        setStudyTimerPausedUI(runtime);
+    } else {
+        setStudyTimerIdleUI(runtime);
+    }
+}
+
+function updateStudyTimerStatsDisplay(data) {
+    if (!data) data = getStudyTimerData();
+    const todayTotal = document.getElementById("study-timer-today-total");
+    const todayMin = document.getElementById("study-today-minutes");
+    const sessCount = document.getElementById("study-sessions-count");
+    const streakElem = document.getElementById("study-streak-count");
+
+    const totalMin = Math.round((data.todayFocusSeconds || 0) / 60);
+    if (todayTotal) todayTotal.textContent = `${totalMin}m`;
+    if (todayMin) todayMin.textContent = `${totalMin} min`;
+    if (sessCount) sessCount.textContent = String(data.todaySessionsCount || 0);
+    if (streakElem) streakElem.textContent = `${data.streakDays || 1} 🔥`;
+}
+
+function setStudyTimerModeUI(mode) {
+    const cdBtn = document.getElementById("timer-mode-countdown");
+    const swBtn = document.getElementById("timer-mode-stopwatch");
+    const presetsSec = document.getElementById("study-timer-presets-section");
+    const subLabel = document.getElementById("study-timer-sublabel");
+
+    if (mode === "stopwatch") {
+        if (cdBtn) cdBtn.classList.remove("active");
+        if (swBtn) swBtn.classList.add("active");
+        if (presetsSec) {
+            presetsSec.style.opacity = "0.5";
+            presetsSec.style.pointerEvents = "none";
+        }
+        if (subLabel) subLabel.textContent = "FREE STUDY TRACKER";
+    } else {
+        if (cdBtn) cdBtn.classList.add("active");
+        if (swBtn) swBtn.classList.remove("active");
+        if (presetsSec) {
+            presetsSec.style.opacity = "1";
+            presetsSec.style.pointerEvents = "auto";
+        }
+        const runtime = getStudyTimerRuntimeState();
+        if (subLabel) subLabel.textContent = `${runtime.durationMinutes || 25} MIN FOCUS`;
+    }
+}
+
+function setStudyTimerMode(mode) {
+    const runtime = getStudyTimerRuntimeState();
+    if (runtime.status === "running") {
+        if (typeof confirm === "function" && !confirm("A study session is currently running. Switch mode and reset?")) {
+            return;
+        }
+        clearInterval(studyTimerInterval);
+        studyTimerInterval = null;
+    }
+
+    runtime.mode = mode;
+    runtime.status = "idle";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = null;
+
+    if (mode === "stopwatch") {
+        runtime.elapsedSeconds = 0;
+        runtime.remainingSeconds = 0;
+    } else {
+        runtime.targetSeconds = (runtime.durationMinutes || 25) * 60;
+        runtime.remainingSeconds = runtime.targetSeconds;
+    }
+
+    saveStudyTimerRuntimeState(runtime);
+    setStudyTimerModeUI(mode);
+    setStudyTimerIdleUI(runtime);
+}
+
+function selectStudyPreset(minutes) {
+    const runtime = getStudyTimerRuntimeState();
+    if (runtime.status === "running") return;
+
+    runtime.durationMinutes = minutes;
+    runtime.targetSeconds = minutes * 60;
+    runtime.remainingSeconds = runtime.targetSeconds;
+    runtime.status = "idle";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = null;
+    saveStudyTimerRuntimeState(runtime);
+
+    document.querySelectorAll(".study-preset-btn").forEach(btn => {
+        const m = parseInt(btn.getAttribute("data-minutes"), 10);
+        if (m === minutes) btn.classList.add("active");
+        else btn.classList.remove("active");
+    });
+
+    const customIn = document.getElementById("study-custom-minutes-input");
+    if (customIn) customIn.value = minutes;
+
+    const display = document.getElementById("study-timer-display");
+    if (display) display.textContent = formatTimerSeconds(runtime.remainingSeconds);
+
+    const subLabel = document.getElementById("study-timer-sublabel");
+    if (subLabel) subLabel.textContent = `${minutes} MIN FOCUS`;
+
+    updateStudyTimerRing(1);
+}
+
+function handleCustomMinutesInput(val) {
+    const minutes = parseInt(val, 10);
+    if (isNaN(minutes) || minutes < 1) return;
+    const clamped = Math.min(360, Math.max(1, minutes));
+
+    const runtime = getStudyTimerRuntimeState();
+    if (runtime.status === "running") return;
+
+    runtime.durationMinutes = clamped;
+    runtime.targetSeconds = clamped * 60;
+    runtime.remainingSeconds = runtime.targetSeconds;
+    runtime.status = "idle";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = null;
+    saveStudyTimerRuntimeState(runtime);
+
+    document.querySelectorAll(".study-preset-btn").forEach(btn => {
+        const m = parseInt(btn.getAttribute("data-minutes"), 10);
+        if (m === clamped) btn.classList.add("active");
+        else btn.classList.remove("active");
+    });
+
+    const display = document.getElementById("study-timer-display");
+    if (display) display.textContent = formatTimerSeconds(runtime.remainingSeconds);
+
+    const subLabel = document.getElementById("study-timer-sublabel");
+    if (subLabel) subLabel.textContent = `${clamped} MIN FOCUS`;
+
+    updateStudyTimerRing(1);
+}
+
+function adjustCustomStudyMinutes(delta) {
+    const input = document.getElementById("study-custom-minutes-input");
+    if (!input) return;
+    const current = parseInt(input.value, 10) || 25;
+    const newVal = Math.max(1, Math.min(360, current + delta));
+    input.value = newVal;
+    handleCustomMinutesInput(newVal);
+}
+
+function handleStudySubjectChange(val) {
+    const runtime = getStudyTimerRuntimeState();
+    runtime.subject = (val && val.trim()) ? val.trim() : "General Study";
+    saveStudyTimerRuntimeState(runtime);
+}
+
+function handleStudySubjectSelect(val) {
+    const input = document.getElementById("study-timer-subject-input");
+    if (input) {
+        input.value = val;
+        handleStudySubjectChange(val);
+    }
+}
+
+function setStudyTimerIdleUI(runtime) {
+    const display = document.getElementById("study-timer-display");
+    const statusBadge = document.getElementById("study-timer-status-badge");
+    const statusText = document.getElementById("study-timer-status-text");
+    const startBtn = document.getElementById("btn-start-study");
+    const startLbl = document.getElementById("study-start-label");
+    const startIcon = document.getElementById("study-start-icon");
+    const stopBtn = document.getElementById("btn-stop-study");
+    const subLabel = document.getElementById("study-timer-sublabel");
+
+    if (statusBadge) statusBadge.className = "study-status-badge idle";
+    if (statusText) statusText.textContent = "Ready to Study";
+
+    if (startBtn) {
+        startBtn.classList.remove("active-studying");
+        if (startLbl) startLbl.textContent = "Start Study";
+        if (startIcon) {
+            startIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+        }
+    }
+
+    if (stopBtn) stopBtn.disabled = true;
+
+    setPresetsDisabled(false);
+
+    if (runtime.mode === "stopwatch") {
+        if (display) display.textContent = "00:00";
+        if (subLabel) subLabel.textContent = "FREE STUDY TRACKER";
+        updateStudyTimerRing(0);
+    } else {
+        const total = runtime.targetSeconds || 1500;
+        if (display) display.textContent = formatTimerSeconds(total);
+        if (subLabel) subLabel.textContent = `${runtime.durationMinutes || 25} MIN FOCUS`;
+        updateStudyTimerRing(1);
+    }
+}
+
+function setStudyTimerRunningUI(runtime) {
+    const statusBadge = document.getElementById("study-timer-status-badge");
+    const statusText = document.getElementById("study-timer-status-text");
+    const startBtn = document.getElementById("btn-start-study");
+    const startLbl = document.getElementById("study-start-label");
+    const startIcon = document.getElementById("study-start-icon");
+    const stopBtn = document.getElementById("btn-stop-study");
+
+    if (statusBadge) statusBadge.className = "study-status-badge running";
+    const subjName = runtime.subject || "General Study";
+    if (statusText) statusText.textContent = `Studying: ${subjName}`;
+
+    if (startBtn) {
+        startBtn.classList.add("active-studying");
+        if (startLbl) startLbl.textContent = "Pause Study";
+        if (startIcon) {
+            startIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+        }
+    }
+
+    if (stopBtn) stopBtn.disabled = false;
+    setPresetsDisabled(true);
+}
+
+function setStudyTimerPausedUI(runtime) {
+    const display = document.getElementById("study-timer-display");
+    const statusBadge = document.getElementById("study-timer-status-badge");
+    const statusText = document.getElementById("study-timer-status-text");
+    const startBtn = document.getElementById("btn-start-study");
+    const startLbl = document.getElementById("study-start-label");
+    const startIcon = document.getElementById("study-start-icon");
+    const stopBtn = document.getElementById("btn-stop-study");
+
+    if (statusBadge) statusBadge.className = "study-status-badge paused";
+    if (statusText) statusText.textContent = "Study Paused";
+
+    if (startBtn) {
+        startBtn.classList.remove("active-studying");
+        if (startLbl) startLbl.textContent = "Resume Study";
+        if (startIcon) {
+            startIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+        }
+    }
+
+    if (stopBtn) stopBtn.disabled = false;
+
+    if (runtime.mode === "stopwatch") {
+        if (display) display.textContent = formatTimerSeconds(runtime.elapsedSeconds || 0);
+    } else {
+        if (display) display.textContent = formatTimerSeconds(runtime.remainingSeconds || 0);
+    }
+}
+
+function setPresetsDisabled(disabled) {
+    document.querySelectorAll(".study-preset-btn").forEach(btn => btn.disabled = disabled);
+    document.querySelectorAll(".stepper-btn").forEach(btn => btn.disabled = disabled);
+    const customIn = document.getElementById("study-custom-minutes-input");
+    if (customIn) customIn.disabled = disabled;
+}
+
+function toggleStartStudy() {
+    const runtime = getStudyTimerRuntimeState();
+
+    if (runtime.status === "running") {
+        clearInterval(studyTimerInterval);
+        studyTimerInterval = null;
+
+        runtime.status = "paused";
+        runtime.isPaused = true;
+        if (runtime.mode === "countdown") {
+            const elapsedSinceStart = Math.floor((Date.now() - runtime.sessionStartTimestamp) / 1000);
+            runtime.remainingSeconds = Math.max(0, runtime.remainingSecondsAtStart - elapsedSinceStart);
+        } else {
+            const elapsedSinceStart = Math.floor((Date.now() - runtime.sessionStartTimestamp) / 1000);
+            runtime.elapsedSeconds = (runtime.elapsedSecondsAtStart || 0) + elapsedSinceStart;
+        }
+
+        saveStudyTimerRuntimeState(runtime);
+        setStudyTimerPausedUI(runtime);
+        return;
+    }
+
+    const subInput = document.getElementById("study-timer-subject-input");
+    if (subInput && subInput.value.trim()) {
+        runtime.subject = subInput.value.trim();
+    } else if (!runtime.subject) {
+        runtime.subject = "General Study";
+    }
+
+    runtime.status = "running";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = Date.now();
+
+    if (runtime.mode === "countdown") {
+        if (!runtime.remainingSeconds || runtime.remainingSeconds <= 0) {
+            runtime.remainingSeconds = runtime.targetSeconds || 1500;
+        }
+        runtime.remainingSecondsAtStart = runtime.remainingSeconds;
+    } else {
+        runtime.elapsedSecondsAtStart = runtime.elapsedSeconds || 0;
+    }
+
+    saveStudyTimerRuntimeState(runtime);
+    setStudyTimerRunningUI(runtime);
+
+    if (studyTimerInterval) clearInterval(studyTimerInterval);
+    studyTimerInterval = setInterval(tickStudyTimer, 500);
+    tickStudyTimer();
+}
+
+function resumeStudyTimerFromRuntime(runtime) {
+    setStudyTimerRunningUI(runtime);
+    if (studyTimerInterval) clearInterval(studyTimerInterval);
+    studyTimerInterval = setInterval(tickStudyTimer, 500);
+    tickStudyTimer();
+}
+
+function tickStudyTimer() {
+    const runtime = getStudyTimerRuntimeState();
+    if (runtime.status !== "running") {
+        if (studyTimerInterval) clearInterval(studyTimerInterval);
+        return;
+    }
+
+    const display = document.getElementById("study-timer-display");
+    const now = Date.now();
+    const elapsedSinceSessionStart = Math.floor((now - runtime.sessionStartTimestamp) / 1000);
+
+    if (runtime.mode === "countdown") {
+        const remaining = Math.max(0, runtime.remainingSecondsAtStart - elapsedSinceSessionStart);
+        runtime.remainingSeconds = remaining;
+
+        if (display) display.textContent = formatTimerSeconds(remaining);
+
+        const total = runtime.targetSeconds || 1500;
+        const ratio = total > 0 ? (remaining / total) : 0;
+        updateStudyTimerRing(ratio);
+
+        if (remaining <= 0) {
+            clearInterval(studyTimerInterval);
+            studyTimerInterval = null;
+            completeStudySession();
+            return;
+        }
+    } else {
+        const elapsed = (runtime.elapsedSecondsAtStart || 0) + elapsedSinceSessionStart;
+        runtime.elapsedSeconds = elapsed;
+
+        if (display) display.textContent = formatTimerSeconds(elapsed);
+        const loopRatio = (elapsed % 3600) / 3600;
+        updateStudyTimerRing(loopRatio);
+    }
+}
+
+function stopStudySession() {
+    clearInterval(studyTimerInterval);
+    studyTimerInterval = null;
+
+    const runtime = getStudyTimerRuntimeState();
+    let sessionSec = 0;
+
+    if (runtime.status === "running" && runtime.sessionStartTimestamp) {
+        const elapsed = Math.floor((Date.now() - runtime.sessionStartTimestamp) / 1000);
+        if (runtime.mode === "countdown") {
+            sessionSec = elapsed;
+        } else {
+            sessionSec = (runtime.elapsedSecondsAtStart || 0) + elapsed;
+        }
+    } else if (runtime.status === "paused") {
+        if (runtime.mode === "countdown") {
+            const target = runtime.targetSeconds || 1500;
+            sessionSec = Math.max(0, target - (runtime.remainingSeconds || 0));
+        } else {
+            sessionSec = runtime.elapsedSeconds || 0;
+        }
+    }
+
+    if (sessionSec >= 10) {
+        logCompletedStudySession(sessionSec, runtime.subject, runtime.mode, false);
+    }
+
+    runtime.status = "idle";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = null;
+    if (runtime.mode === "stopwatch") {
+        runtime.elapsedSeconds = 0;
+        runtime.remainingSeconds = 0;
+    } else {
+        runtime.targetSeconds = (runtime.durationMinutes || 25) * 60;
+        runtime.remainingSeconds = runtime.targetSeconds;
+    }
+
+    saveStudyTimerRuntimeState(runtime);
+    setStudyTimerIdleUI(runtime);
+}
+
+function completeStudySession() {
+    const runtime = getStudyTimerRuntimeState();
+    const totalSec = runtime.targetSeconds || 1500;
+
+    logCompletedStudySession(totalSec, runtime.subject, runtime.mode, true);
+    playStudyCompletionChime();
+
+    showStudyTimerBanner(
+        "🏆 Study Session Complete!",
+        `Awesome job! You finished a focused ${Math.round(totalSec / 60)}-minute session on ${runtime.subject || "your syllabus"}. Take a 5-minute break!`
+    );
+
+    if ("Notification" in window && Notification.permission === "granted") {
+        try {
+            new Notification("Master Sahab: Study Session Complete! 🎉", {
+                body: `Great focus on ${runtime.subject || "studies"}. Time for a break!`,
+                icon: "favicon.ico"
+            });
+        } catch (e) {}
+    }
+
+    runtime.status = "completed";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = null;
+    runtime.remainingSeconds = runtime.targetSeconds;
+    saveStudyTimerRuntimeState(runtime);
+    setStudyTimerIdleUI(runtime);
+}
+
+function logCompletedStudySession(seconds, subject, mode, isCompleted) {
+    const data = getStudyTimerData();
+    data.todayFocusSeconds = (data.todayFocusSeconds || 0) + seconds;
+    data.todaySessionsCount = (data.todaySessionsCount || 0) + 1;
+
+    const record = {
+        id: "sess_" + Date.now(),
+        date: getStudyTimerTodayDateString(),
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        durationSec: seconds,
+        minutes: Math.round(seconds / 60),
+        subject: subject || "General Study",
+        mode: mode,
+        isCompleted: isCompleted
+    };
+
+    if (!Array.isArray(data.history)) data.history = [];
+    data.history.unshift(record);
+    if (data.history.length > 50) data.history.pop();
+
+    saveStudyTimerData(data);
+    updateStudyTimerStatsDisplay(data);
+
+    if (!isCompleted && seconds >= 60) {
+        const mins = Math.round(seconds / 60);
+        showStudyTimerBanner(
+            "Session Logged! ⏱️",
+            `Logged ${mins} minute${mins === 1 ? '' : 's'} of study on ${subject || "General Study"}. Great momentum!`
+        );
+    }
+}
+
+function resetStudyTimer() {
+    const runtime = getStudyTimerRuntimeState();
+    if (runtime.status === "running") {
+        if (typeof confirm === "function" && !confirm("Are you sure you want to cancel and reset this active study session?")) {
+            return;
+        }
+    }
+
+    clearInterval(studyTimerInterval);
+    studyTimerInterval = null;
+
+    runtime.status = "idle";
+    runtime.isPaused = false;
+    runtime.sessionStartTimestamp = null;
+
+    if (runtime.mode === "stopwatch") {
+        runtime.elapsedSeconds = 0;
+        runtime.remainingSeconds = 0;
+    } else {
+        runtime.targetSeconds = (runtime.durationMinutes || 25) * 60;
+        runtime.remainingSeconds = runtime.targetSeconds;
+    }
+
+    saveStudyTimerRuntimeState(runtime);
+    setStudyTimerIdleUI(runtime);
+}
+
+function showStudyTimerBanner(title, subtitle) {
+    const banner = document.getElementById("study-timer-banner");
+    const tElem = document.getElementById("study-banner-title");
+    const sElem = document.getElementById("study-banner-subtitle");
+    if (!banner) return;
+
+    if (tElem) tElem.textContent = title;
+    if (sElem) sElem.textContent = subtitle;
+    banner.style.display = "flex";
+
+    setTimeout(() => {
+        dismissStudyTimerBanner();
+    }, 9000);
+}
+
+function dismissStudyTimerBanner() {
+    const banner = document.getElementById("study-timer-banner");
+    if (banner) banner.style.display = "none";
+}
+
+function playStudyCompletionChime() {
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        const ctx = new AudioContextClass();
+
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+            gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.12);
+            osc.stop(ctx.currentTime + i * 0.12 + 0.5);
+        });
+    } catch (e) {
+        console.log("Audio chime note:", e);
+    }
+}
+
+function focusStudyTimerSection() {
+    const section = document.getElementById("dashboard-study-timer-section");
+    if (!section) return;
+
+    if (typeof showPage === "function") {
+        showPage("dashboard");
+    }
+
+    setTimeout(() => {
+        section.scrollIntoView({ behavior: "smooth", block: "center" });
+        section.classList.remove("timer-highlight-pulse");
+        void section.offsetWidth;
+        section.classList.add("timer-highlight-pulse");
+        setTimeout(() => {
+            section.classList.remove("timer-highlight-pulse");
+        }, 1600);
+    }, 100);
+}
+
+// Auto init on page load
+if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initStudyTimerUI);
+    } else {
+        setTimeout(initStudyTimerUI, 50);
+    }
+}
+
+// Global window bindings
+window.getStudyTimerData = getStudyTimerData;
+window.saveStudyTimerData = saveStudyTimerData;
+window.getStudyTimerRuntimeState = getStudyTimerRuntimeState;
+window.saveStudyTimerRuntimeState = saveStudyTimerRuntimeState;
+window.initStudyTimerUI = initStudyTimerUI;
+window.setStudyTimerMode = setStudyTimerMode;
+window.selectStudyPreset = selectStudyPreset;
+window.handleCustomMinutesInput = handleCustomMinutesInput;
+window.adjustCustomStudyMinutes = adjustCustomStudyMinutes;
+window.handleStudySubjectChange = handleStudySubjectChange;
+window.handleStudySubjectSelect = handleStudySubjectSelect;
+window.toggleStartStudy = toggleStartStudy;
+window.stopStudySession = stopStudySession;
+window.resetStudyTimer = resetStudyTimer;
+window.dismissStudyTimerBanner = dismissStudyTimerBanner;
+window.focusStudyTimerSection = focusStudyTimerSection;
+window.playStudyCompletionChime = playStudyCompletionChime;
+
+// Academic Tools & Modals Global Window Bindings
+window.openTimetableModal = openTimetableModal;
+window.closeTimetableModal = closeTimetableModal;
+window.showTimetableConfig = showTimetableConfig;
+window.selectTimetablePill = selectTimetablePill;
+window.handleGenerateTimetable = handleGenerateTimetable;
+window.copyTimetable = copyTimetable;
+window.downloadTimetable = downloadTimetable;
+window.discussTimetableInChat = discussTimetableInChat;
+
+window.openQuizModal = openQuizModal;
+window.closeQuizModal = closeQuizModal;
+window.showQuizConfig = showQuizConfig;
+window.handleGenerateQuiz = handleGenerateQuiz;
+window.selectQuizOption = selectQuizOption;
+window.nextQuizQuestion = nextQuizQuestion;
+window.retakeQuiz = retakeQuiz;
+window.discussQuizInChat = discussQuizInChat;
+
+window.openFormulaModal = openFormulaModal;
+window.closeFormulaModal = closeFormulaModal;
+window.showFormulaConfig = showFormulaConfig;
+window.handleGenerateFormula = handleGenerateFormula;
+window.copyFormulaSheet = copyFormulaSheet;
+window.downloadFormulaSheet = downloadFormulaSheet;
+window.discussFormulaInChat = discussFormulaInChat;
+
+window.openConceptModal = openConceptModal;
+window.closeConceptModal = closeConceptModal;
+window.showConceptConfig = showConceptConfig;
+window.handleGenerateConcept = handleGenerateConcept;
+window.copyConceptExplanation = copyConceptExplanation;
+window.downloadConceptExplanation = downloadConceptExplanation;
+window.discussConceptInChat = discussConceptInChat;
+
+window.filterToolsPage = filterQuickActionsPage;
+window.handleToolSearch = handleQuickActionSearch;

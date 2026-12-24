@@ -17,9 +17,9 @@
 }
 
 .sync-badge {
-    background: #EAF7F2;
-    border: 1px solid #AEEED3;
-    color: #154541;
+    background: #F4F4F6;
+    border: 1px solid #F4F4F6;
+    color: #18181B;
     border-radius: 99px;
     padding: 5px 12px;
     font-size: 12px;
@@ -32,18 +32,18 @@
 .sync-dot {
     width: 7px;
     height: 7px;
-    background: #287A74;
+    background: #18181B;
     border-radius: 50%;
 }
 
 .refresh-progress-btn {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 8px;
     padding: 6px 14px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #375451;
+    color: #52525B;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -52,9 +52,9 @@
 }
 
 .refresh-progress-btn:hover {
-    background: #EDF6F3;
-    border-color: #A8D0C5;
-    color: #16302E;
+    background: #F2F2F5;
+    border-color: #E4E4E7;
+    color: #18181B;
 }
 
 /* Top 4 KPI Cards Grid */
@@ -67,22 +67,22 @@
 
 .progress-kpi-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 4px 14px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .progress-kpi-card:hover {
     transform: translateY(-2px);
-    border-color: #A8D0C5;
-    box-shadow: 0 8px 24px rgba(40, 122, 116, 0.08);
+    border-color: #E4E4E7;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
 }
 
 .mastery-card {
-    background: linear-gradient(180deg, #FFFFFF 0%, #EDF6F3 100%);
-    border-left: 4px solid #287A74;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F2F2F5 100%);
+    border-left: 4px solid #18181B;
 }
 
 .kpi-card-header {
@@ -104,15 +104,15 @@
 }
 
 .primary-gradient-bg {
-    background: linear-gradient(135deg, #287A74, #1E615C);
+    background: linear-gradient(135deg, #18181B, #27272A);
 }
 
 .emerald-gradient-bg {
-    background: linear-gradient(135deg, #154541, #287A74);
+    background: linear-gradient(135deg, #18181B, #18181B);
 }
 
 .violet-gradient-bg {
-    background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+    background: #18181B;
 }
 
 .amber-gradient-bg {
@@ -129,21 +129,21 @@
 }
 
 .rank-explorer {
-    background: #EAF7F2;
-    color: #154541;
-    border: 1px solid #AEEED3;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #F4F4F6;
 }
 
 .rank-apprentice {
-    background: #EAF7F2;
-    color: #287A74;
-    border: 1px solid #D0E5DF;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #E4E4E7;
 }
 
 .rank-scholar {
-    background: #F5F3FF;
-    color: #7C3AED;
-    border: 1px solid #DDD6FE;
+    background: #F4F4F6;
+    color: #2563EB;
+    border: 1px solid #E4E4E7;
 }
 
 .rank-master {
@@ -153,8 +153,8 @@
 }
 
 .kpi-sub-pill {
-    background: #EAF7F2;
-    color: #375451;
+    background: #F4F4F6;
+    color: #52525B;
     font-size: 11px;
     font-weight: 700;
     padding: 3px 8px;
@@ -172,7 +172,7 @@
 .kpi-metric-title {
     font-size: 12px;
     font-weight: 600;
-    color: #658481;
+    color: #71717A;
     margin-top: 4px;
     display: block;
 }
@@ -180,7 +180,7 @@
 .kpi-mini-bar-track {
     width: 100%;
     height: 7px;
-    background: #D0E5DF;
+    background: #E4E4E7;
     border-radius: 99px;
     overflow: hidden;
     margin: 12px 0 8px;
@@ -188,13 +188,13 @@
 
 .kpi-mini-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #287A74, #287A74);
+    background: linear-gradient(90deg, #18181B, #18181B);
     border-radius: 99px;
     transition: width 0.4s ease;
 }
 
 .kpi-mini-bar-fill.emerald {
-    background: linear-gradient(90deg, #154541, #287A74);
+    background: linear-gradient(90deg, #18181B, #18181B);
 }
 
 .kpi-mini-bar-fill.amber {
@@ -203,7 +203,7 @@
 
 .kpi-footer-note {
     font-size: 11px;
-    color: #7E9D99;
+    color: #71717A;
     display: block;
 }
 
@@ -216,7 +216,7 @@
 .sub-stat-item {
     font-size: 12px;
     font-weight: 600;
-    color: #375451;
+    color: #52525B;
 }
 
 /* Academic Journey & Smart Recommendation Split Row */
@@ -229,10 +229,10 @@
 
 .progress-journey-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 4px 16px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
 .journey-header {
@@ -253,9 +253,9 @@
     font-size: 12px;
     font-weight: 750;
     padding: 4px 12px;
-    background: #EAF7F2;
-    color: #287A74;
-    border: 1px solid #D0E5DF;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #E4E4E7;
     border-radius: 99px;
 }
 
@@ -278,8 +278,8 @@
 .stage-node-circle {
     width: 44px;
     height: 44px;
-    background: #EAF7F2;
-    border: 2px solid #A8D0C5;
+    background: #F4F4F6;
+    border: 2px solid #E4E4E7;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -289,55 +289,55 @@
 }
 
 .stage-step.active .stage-node-circle {
-    background: #EAF7F2;
-    border-color: #287A74;
-    box-shadow: 0 0 0 4px rgba(40, 122, 116, 0.15);
+    background: #F4F4F6;
+    border-color: #18181B;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
 }
 
 .stage-step.completed .stage-node-circle {
-    background: #EAF7F2;
-    border-color: #154541;
+    background: #F4F4F6;
+    border-color: #18181B;
 }
 
 .stage-info strong {
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #375451;
+    color: #52525B;
 }
 
 .stage-step.active .stage-info strong {
-    color: #287A74;
+    color: #18181B;
 }
 
 .stage-info span {
     font-size: 10.5px;
-    color: #7E9D99;
+    color: #71717A;
 }
 
 .stage-connector {
     height: 3px;
     flex: 0.6;
-    background: #D0E5DF;
+    background: #E4E4E7;
     margin-bottom: 22px;
     border-radius: 99px;
     transition: all 0.25s ease;
 }
 
 .stage-connector.active {
-    background: linear-gradient(90deg, #154541, #287A74);
+    background: linear-gradient(90deg, #18181B, #18181B);
 }
 
 .journey-encouragement {
-    background: #EDF6F3;
-    border: 1px solid #D0E5DF;
+    background: #F2F2F5;
+    border: 1px solid #E4E4E7;
     border-radius: 12px;
     padding: 12px 16px;
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 12.5px;
-    color: #375451;
+    color: #52525B;
     font-weight: 500;
 }
 
@@ -347,7 +347,7 @@
 
 /* Smart Focus Recommendation Card */
 .progress-focus-recommendation-card {
-    background: linear-gradient(135deg, #1E3A8A 0%, #154541 60%, #287A74 100%);
+    background: linear-gradient(135deg, #1E3A8A 0%, #18181B 60%, #18181B 100%);
     color: #FFFFFF;
     border-radius: 16px;
     padding: 24px;
@@ -456,7 +456,7 @@
 }
 
 .focus-action-btn:hover {
-    background: #EDF6F3;
+    background: #F2F2F5;
     transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
@@ -508,7 +508,7 @@
 .view-all-subjects-btn {
     background: transparent;
     border: none;
-    color: #287A74;
+    color: #18181B;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -517,13 +517,13 @@
 
 .view-all-subjects-btn:hover {
     text-decoration: underline;
-    color: #1E615C;
+    color: #27272A;
 }
 
 .achievements-unlocked-summary {
-    background: #EAF7F2;
-    border: 1px solid #AEEED3;
-    color: #154541;
+    background: #F4F4F6;
+    border: 1px solid #F4F4F6;
+    color: #18181B;
     border-radius: 99px;
     padding: 4px 12px;
     font-size: 12px;
@@ -539,10 +539,10 @@
 
 .progress-subject-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 4px 14px rgba(22, 48, 46, 0.04);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     display: flex;
     flex-direction: column;
@@ -550,8 +550,8 @@
 }
 
 .progress-subject-card:hover {
-    border-color: #D0E5DF;
-    box-shadow: 0 8px 24px rgba(40, 122, 116, 0.08);
+    border-color: #E4E4E7;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
     transform: translateY(-2px);
 }
 
@@ -572,7 +572,7 @@
 .prog-card-icon {
     width: 42px;
     height: 42px;
-    background: #EAF7F2;
+    background: #F4F4F6;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -584,12 +584,12 @@
 .prog-card-name {
     font-size: 15px;
     font-weight: 750;
-    color: #16302E;
+    color: #18181B;
 }
 
 .prog-card-units {
     font-size: 11.5px;
-    color: #658481;
+    color: #71717A;
     display: block;
     margin-top: 2px;
 }
@@ -603,21 +603,21 @@
 }
 
 .prog-status-pill.in-progress {
-    background: #EAF7F2;
-    color: #287A74;
-    border: 1px solid #D0E5DF;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #E4E4E7;
 }
 
 .prog-status-pill.completed {
-    background: #EAF7F2;
-    color: #154541;
-    border: 1px solid #AEEED3;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #F4F4F6;
 }
 
 .prog-status-pill.pending {
-    background: #EAF7F2;
-    color: #658481;
-    border: 1px solid #A8D0C5;
+    background: #F4F4F6;
+    color: #71717A;
+    border: 1px solid #E4E4E7;
 }
 
 .prog-bar-section {
@@ -633,33 +633,33 @@
 }
 
 .prog-bar-label {
-    color: #658481;
+    color: #71717A;
     font-weight: 600;
 }
 
 .prog-bar-val {
-    color: #287A74;
+    color: #18181B;
     font-weight: 800;
 }
 
 .prog-track {
     width: 100%;
     height: 8px;
-    background: #D0E5DF;
+    background: #E4E4E7;
     border-radius: 99px;
     overflow: hidden;
 }
 
 .prog-fill {
     height: 100%;
-    background: linear-gradient(90deg, #287A74, #287A74);
+    background: linear-gradient(90deg, #18181B, #18181B);
     border-radius: 99px;
     transition: width 0.4s ease;
 }
 
 .prog-card-topics-info {
-    background: #EDF6F3;
-    border: 1px solid #EAF7F2;
+    background: #F2F2F5;
+    border: 1px solid #F4F4F6;
     border-radius: 10px;
     padding: 10px 12px;
     margin-bottom: 16px;
@@ -668,7 +668,7 @@
 .prog-topic-count {
     font-size: 12px;
     font-weight: 700;
-    color: #16302E;
+    color: #18181B;
     display: block;
 }
 
@@ -681,8 +681,8 @@
 }
 
 .next-tag {
-    background: #FFF8B0;
-    color: #1E615C;
+    background: #F4F4F6;
+    color: #27272A;
     font-weight: 750;
     padding: 1px 6px;
     border-radius: 4px;
@@ -690,7 +690,7 @@
 }
 
 .next-title {
-    color: #375451;
+    color: #52525B;
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -698,7 +698,7 @@
 }
 
 .prog-all-mastered {
-    color: #154541;
+    color: #18181B;
     font-size: 12px;
     font-weight: 700;
     margin-top: 4px;
@@ -706,22 +706,22 @@
 
 .prog-view-subject-btn {
     width: 100%;
-    background: #EAF7F2;
-    border: 1px solid #D0E5DF;
+    background: #F4F4F6;
+    border: 1px solid #E4E4E7;
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 12.5px;
     font-weight: 700;
-    color: #287A74;
+    color: #18181B;
     cursor: pointer;
     transition: all 0.18s ease;
     text-align: center;
 }
 
 .prog-view-subject-btn:hover {
-    background: #EAF7F2;
-    border-color: #D0E5DF;
-    color: #1E615C;
+    background: #F4F4F6;
+    border-color: #E4E4E7;
+    color: #27272A;
 }
 
 /* Achievements Grid */
@@ -733,7 +733,7 @@
 
 .achievement-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 14px;
     padding: 16px;
     display: flex;
@@ -743,9 +743,9 @@
 }
 
 .achievement-card.is-unlocked {
-    background: linear-gradient(135deg, #FFFFFF 0%, #EDF6F3 100%);
-    border-color: #A8D0C5;
-    box-shadow: 0 4px 14px rgba(22, 48, 46, 0.05);
+    background: #FFFFFF;
+    border-color: #E4E4E7;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
 .achievement-card.is-unlocked:hover {
@@ -755,7 +755,7 @@
 }
 
 .achievement-card.is-locked {
-    background: #EDF6F3;
+    background: #F2F2F5;
     opacity: 0.72;
 }
 
@@ -768,7 +768,7 @@
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    background: #EAF7F2;
+    background: #F4F4F6;
     flex-shrink: 0;
 }
 
@@ -800,7 +800,7 @@
 .achievement-title {
     font-size: 13.5px;
     font-weight: 750;
-    color: #16302E;
+    color: #18181B;
 }
 
 .achievement-status-tag {
@@ -812,19 +812,19 @@
 }
 
 .achievement-status-tag.tag-unlocked {
-    background: #EAF7F2;
-    color: #154541;
-    border: 1px solid #AEEED3;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #F4F4F6;
 }
 
 .achievement-status-tag.tag-locked {
-    background: #D0E5DF;
-    color: #658481;
+    background: #E4E4E7;
+    color: #71717A;
 }
 
 .achievement-desc {
     font-size: 11.5px;
-    color: #658481;
+    color: #71717A;
     margin-top: 3px;
     line-height: 1.35;
 }
@@ -855,7 +855,7 @@
 .large-progress {
     height: 10px;
     overflow: hidden;
-    background: #D0E5DF;
+    background: #E4E4E7;
     border-radius: 20px;
 }
 
@@ -889,7 +889,7 @@
 
 .progress-bar-graph-card {
     background: #FFFFFF;
-    border: 1px solid #D0E5DF;
+    border: 1px solid #E4E4E7;
     border-radius: 16px;
     padding: 22px 24px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -909,7 +909,7 @@
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.8px;
-    color: #287A74;
+    color: #18181B;
     display: block;
     margin-bottom: 2px;
 }
@@ -917,7 +917,7 @@
 .graph-kpi-summary h3 {
     font-size: 17px;
     font-weight: 700;
-    color: #16302E;
+    color: #18181B;
     margin: 0;
 }
 
@@ -936,9 +936,9 @@
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #EAF7F2;
-    color: #154541;
-    border: 1px solid #AEEED3;
+    background: #F4F4F6;
+    color: #18181B;
+    border: 1px solid #F4F4F6;
 }
 
 .graph-chip.secondary {
@@ -952,7 +952,7 @@
     align-items: center;
     gap: 16px;
     font-size: 12px;
-    color: #658481;
+    color: #71717A;
     font-weight: 600;
 }
 
@@ -966,7 +966,7 @@
     width: 14px;
     height: 14px;
     border-radius: 3px;
-    background: linear-gradient(180deg, #287A74, #287A74);
+    background: linear-gradient(180deg, #18181B, #18181B);
 }
 
 .legend-line-box.benchmark-dashed {
@@ -1000,7 +1000,7 @@
     width: 38px;
     font-size: 11px;
     font-weight: 600;
-    color: #7E9D99;
+    color: #71717A;
     text-align: right;
     padding-right: 6px;
     flex-shrink: 0;
@@ -1024,7 +1024,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: #D0E5DF;
+    background: #E4E4E7;
 }
 
 .chart-benchmark-line {
@@ -1093,11 +1093,11 @@
 }
 
 .bar-fill.bar-emerald {
-    background: linear-gradient(180deg, #287A74 0%, #154541 100%);
+    background: linear-gradient(180deg, #18181B 0%, #18181B 100%);
 }
 
 .bar-fill.bar-blue {
-    background: linear-gradient(180deg, #287A74 0%, #287A74 100%);
+    background: #18181B;
 }
 
 .bar-fill.bar-amber {
@@ -1112,9 +1112,9 @@
     position: absolute;
     font-size: 11px;
     font-weight: 700;
-    color: #16302E;
+    color: #18181B;
     background: #FFFFFF;
-    border: 1px solid #A8D0C5;
+    border: 1px solid #E4E4E7;
     border-radius: 6px;
     padding: 2px 5px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -1131,7 +1131,7 @@
     bottom: calc(100% - 10px);
     left: 50%;
     transform: translateX(-50%) translateY(8px);
-    background: #16302E;
+    background: #18181B;
     color: #FFFFFF;
     padding: 8px 12px;
     border-radius: 8px;
@@ -1157,7 +1157,7 @@
     transform: translateX(-50%);
     border-width: 5px;
     border-style: solid;
-    border-color: #16302E transparent transparent transparent;
+    border-color: #18181B transparent transparent transparent;
 }
 
 .chart-bar-column:hover .bar-tooltip {
@@ -1175,12 +1175,12 @@
 .tooltip-score {
     font-size: 13px;
     font-weight: 800;
-    color: #55A9A0;
+    color: #2563EB;
 }
 
 .tooltip-sub {
     font-size: 10.5px;
-    color: #7E9D99;
+    color: #71717A;
 }
 
 .tooltip-tag {
@@ -1192,13 +1192,13 @@
 }
 
 .tooltip-tag.bar-emerald {
-    background: #154541;
+    background: #18181B;
     color: #6EE7B7;
 }
 
 .tooltip-tag.bar-blue {
     background: #1E3A8A;
-    color: #AEEED3;
+    color: #F4F4F6;
 }
 
 .tooltip-tag.bar-amber {
@@ -1231,7 +1231,7 @@
 .x-sub-title {
     font-size: 11px;
     font-weight: 600;
-    color: #375451;
+    color: #52525B;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1240,7 +1240,7 @@
 }
 
 .chart-bar-column:hover .x-sub-title {
-    color: #287A74;
+    color: #18181B;
 }
 
 /* Graph Footer */
@@ -1250,10 +1250,10 @@
     justify-content: space-between;
     gap: 16px;
     padding-top: 16px;
-    border-top: 1px solid #EAF7F2;
+    border-top: 1px solid #F4F4F6;
     margin-top: 20px;
     font-size: 12px;
-    color: #658481;
+    color: #71717A;
     flex-wrap: wrap;
 }
 
@@ -1266,9 +1266,9 @@
 .graph-average-badge {
     font-size: 12px;
     font-weight: 700;
-    color: #1E615C;
-    background: #EAF7F2;
-    border: 1px solid #D0E5DF;
+    color: #27272A;
+    background: #F4F4F6;
+    border: 1px solid #E4E4E7;
     padding: 3px 10px;
     border-radius: 999px;
 }
@@ -1291,13 +1291,13 @@
 .graph-empty-state h4 {
     font-size: 16px;
     font-weight: 700;
-    color: #16302E;
+    color: #18181B;
     margin-bottom: 4px;
 }
 
 .graph-empty-state p {
     font-size: 12.5px;
-    color: #658481;
+    color: #71717A;
     margin-bottom: 14px;
 }
 

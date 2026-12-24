@@ -1,39 +1,37 @@
- 🎨 UI/UX Design System — Alpha AI
+🎨 UI/UX Design System — Alpha AI Student Assistant (Editorial SaaS)
 
 ---
 
-1. 📌 Design Philosophy (UI Ka Mukhya Soch Aur Concept)
+1. 📌 Design Philosophy (Minimal, Editorial, Professional SaaS UI)
 
-Alpha AI ka UI design **"Clean Academic SaaS"** ke model par banaya gaya hai. Iska prathmik uddeshya yeh hai ki student jab app open kare, toh use bina kisi distraction ke padhai ka focused environment mile:
+Alpha AI Student Assistant ka UI design **"Minimal Editorial SaaS"** (Linear, Notion, Raycast model) par banaya gaya hai:
 
-**Distraction-Free Environment**: Traditional education websites me bohot saare flashing banners, unnecessary advertisements ya loud gradients hote hain jo student ka dhyan bhatkate hain. Alpha AI me ek calm **White + Royal Blue** theme use ki gayi hai taaki student ghanton tak bina aankhon me thakan huye screen par padh sake.
-**Modern Aur Premium Feel**: Iska look and feel Notion, Linear aur modern AI interfaces jaisa minimalist hai. Har ek widget aur button ko specific purpose ke sath place kiya gaya hai.
-* **Instant Clarity (Visual Hierarchy)**: Student ko dashboard dekhte hi ek nazar me samajh aa jata hai ki aaj ka pending homework kya hai, target hours kitne poore huye hain, aur AI se doubt kahan poochna hai.
+- **Restrained Palette**: White, Warm Grey, Charcoal aur ek single Muted Accent colour (`#2563EB`).
+- **Solid Backgrounds & Zero Gradients**: Kahi bhi neon colors, glowing borders, gradients ya AI stock imagery nahi hai. Solid, clean, deliberate surfaces.
+- **Thin Neutral Borders**: 1px subtle neutral lines (`#E4E4E7`) structural division provide karti hain bina visual noise ke.
+- **Subtle Shadows Only When Necessary**: Excessive dropshadows ko eliminate karke subtle, grounded depth (`0 1px 2px rgba(0, 0, 0, 0.04)`) lagaya gaya hai.
+- **8px Spacing Grid & Crisp Typography**: Clean Inter typography with sharp mathematical hierarchy.
 
 ---
 
-## 2. 🌈 Color Palette (Rang Aur Unka Psychological Use)
+## 2. 🌈 Color Palette (Restrained Editorial Architecture)
 
-Alpha AI ke sabhi rang CSS custom properties (variables) ke jariye `frontend/css/main.css` me define kiye gaye hain:
+Alpha AI Student Assistant ke colors `frontend/css/main.css` aur `frontend/build.js` me define kiye gaye hain:
 
-### 2.1. Core Brand Colors:
-* **Primary Royal Blue (`--primary: #2563EB`)**: Yeh main brand color hai jo trust, intelligence aur focus ko darshata hai. Yeh primary action buttons, active navigation links aur branding elements me use hota hai.
-* **Primary Hover Deep Blue (`--primary-hover: #1D4ED8`)**: Jab mouse button ke upar le jaya jata hai, tab yeh thoda gehra blue shade deta hai taaki click ka tactile feedback mile.
-* **Primary Light Tint (`--primary-light: #EFF6FF`)**: Yeh ek bohot hi halka ice-blue tint hai jo selected subject cards aur active background pills me use hota hai.
+### 2.1. Surfaces & Canvas:
+* **White Surface (`--surface: #FFFFFF`)**: Cards, panels, inputs aur modal windows pure white solid background use karte hain.
+* **Warm Grey Canvas (`--background: #F8F8FA`)**: Eye-strain free neutral warm grey canvas.
+* **Warm Grey Subtle (`--neutral: #F2F2F5`)**: Sidebar navigation, composer container aur subtle active backgrounds.
+* **Thin Neutral Border (`--border: #E4E4E7`)**: Crisp 1px solid dividing line.
 
-### 2.2. Canvas Aur Surface Colors:
-* **Main Background (`--background: #F8FAFC`)**: Poore screen ka canvas pure 100% white nahi hai, balki soft slate gray hai. Iska scientific faayda yeh hai ki screen ki excessive blue-white glare aankhon ko nahi chubhati.
-* **Card Surfaces (`--surface: #FFFFFF`)**: Sabhi widgets, modal popups aur AI chat bubbles pure white surface par float karte hain, jisse content clearly stand-out hota hai.
-* **Subtle Borders (`--border: #E5E7EB`)**: Elements ko separate karne ke liye halki gray lines use hoti hain taaki layout organized dikhe.
+### 2.2. Charcoal Hierarchy:
+* **Deep Charcoal Primary (`--primary: #18181B`)**: Headings, primary action buttons, active navigation indicator aur brand mark.
+* **Zinc Secondary Text (`--text-secondary: #52525B`)**: Body paragraphs aur concept explanations.
+* **Muted Caption Text (`--text-light: #71717A`)**: Meta info, timestamps aur tags.
 
-### 2.3. Typography Colors:
-* **Dark Charcoal Heading (`--text-primary: #111827`)**: Main titles aur student ke questions ke liye deep charcoal black text use hota hai jo maximum readability deta hai.
-* **Slate Secondary Text (`--text-secondary: #374151`)**: Padhai ke lambe concept explanations aur paragraphs ke liye use hota hai.
-* **Muted Light Gray (`--text-light: #6B7280`)**: Timestamps, subject tags aur placeholder text ke liye use hota hai.
-
-### 2.4. Semantic Status Colors:
-* **Success Emerald Green (`--success: #059669`)**: Completed homework, high quiz scores (80% se upar), aur achieved targets ko celebrate karne ke liye use hota hai.
-* **Urgent Crimson Red (`--danger: #DC2626`)**: Kal aane wali urgent homework deadlines aur pending syllabus warnings ko highlight karne ke liye use hota hai.
+### 2.3. Single Muted Accent:
+* **Refined Muted Blue (`--accent: #2563EB`)**: Focus outlines, live active states, keyboard accessibility rings aur subtle interactive cues.
+* **Accent Soft Tint (`--accent-soft: #EFF4FF`)**: Light indicator background.
 
 ---
 
@@ -59,22 +57,25 @@ Padhai ke app me fonts sabse critical element hote hain taaki complex mathematic
 
 * **Sidebar Navigation (280px Fixed Width)**:
   Left side me ek clean 280px ka drawer hai jisme Alpha AI ka logo aur saare section icons vertically aligned hain (Dashboard, Assistant, YouTube Analyzer, Subjects, Assignments, Progress). Sabhi icons professional stroke SVGs me render hote hain bina dated emojis ke, aur active page par blue indicator highlight rehta hai.
-* **Corner Radius Hierarchy**:
-  - Small Elements (`--radius-sm: 8px`): Input boxes, search bars aur status badges ke liye.
-  - Medium Components (`--radius-md: 12px`): Action buttons, chat message bubbles aur subject cards ke liye.
-  - Large Containers (`--radius-lg: 18px`): Main widgets, dashboard analytics blocks, flashcard stage aur modal popups ke liye.
+* **Corner Radius & Smooth Rounded Architecture**:
+  - Unified Rounded Box Hierarchy: Sabhi UI containers, cards, widgets, panels, modal dialogs, buttons, search bars, text inputs aur badges smooth rounded curves par aligned hain:
+    - Containers & Cards (`--radius-lg: 16px`, `--radius-xl: 18px`): Cards, panels, modal windows, quick action cards, workspace interactive banner, assignment feed cards, academic document reader aur flashcards.
+    - Pill Controls & Badges (`--radius-pill: 999px`): Action buttons, primary/secondary buttons, filter pills, quick action tags, subject chips, status badges aur progress tracks.
+    - Form Elements (`--radius-sm: 8px` / 10px): Inputs, textareas, selects, search boxes aur composer wrapper.
+    - Icons & Marks (`--radius-md: 12px`): Stat icon boxes, logo badge, tool icons aur small avatars.
+    - Circular Controls (`50%`): Dialog close buttons, icon buttons aur status indicators.
 * **Layered Drop Shadows**:
-  - Small Shadow (`--shadow-sm`): Resting card par halka sa lift deta hai (`rgba(15, 23, 42, 0.06)`).
-  - Medium Shadow (`--shadow-md`): Card par mouse le jane (hover) par card thoda upar utha hua dikhta hai.
-  - Large Shadow (`--shadow-lg`): Modal dialogs aur popups ke liye deep shadow create karta hai.
+  - Small Shadow (`--shadow-sm`): Resting card par halka sa lift deta hai (`0 1px 2px rgba(0, 0, 0, 0.04)`).
+  - Medium Shadow (`--shadow-md`): Card par hover karne par card subtle lift leta hai (`0 4px 12px rgba(0, 0, 0, 0.05)`).
+  - Large Shadow (`--shadow-lg`): Modal dialogs aur popups ke liye deep neutral shadow (`0 12px 28px rgba(0, 0, 0, 0.08)`).
 
 ---
 
 ## 5. 🧩 Component Design Details
 
 * **Assistant Chat Bubbles**:
-  - Student Message (Right-aligned): Vibrant blue gradient background (`linear-gradient(135deg, #2563EB, #1D4ED8)`) aur crisp white text ke sath right side me align hota hai.
-  - Assistant Message (Left-aligned): Pure white background card with light gray border, jisme formatted markdown, bullet points aur syntax-highlighted code blocks hote hain.
+  - Student Message (Right-aligned): Solid charcoal background (`#18181B`) aur crisp white text ke sath right side me align hota hai with rounded chat bubble corners (`16px 16px 4px 16px`).
+  - Assistant Message (Left-aligned): Pure white background card with light neutral border (`#E4E4E7`), rounded bubble corners (`16px 16px 16px 4px`), jisme formatted markdown, bullet points aur syntax-highlighted code blocks hote hain.
   - Live Blinking Cursor: Jab Assistant answer stream kar raha hota hai, toh ek vertical blue line `|` typewriter ki tarah blink karti rehti hai, jisse student ko pata chalta hai ki AI live soch raha hai aur likh raha hai.
 * **Active Recall Flashcard Studio (3D Flip Card)**:
   - Hardware-Accelerated 3D Flipping: CSS `perspective: 1000px` aur `transform: rotateY(180deg)` ke sath interactive card stage.
